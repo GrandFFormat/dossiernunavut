@@ -327,7 +327,7 @@ const translations = {
     'pers.7.desc':"Informs people of their language rights, investigates and recommends corrections. The Office names three official languages: Inuktut (Inuktitut and Inuinnaqtun), English and French. New five-year term since April 8, 2026.",
     'pers.8.role':"Representative for Children and Youth",
     'pers.8.desc':"Helps young people know their rights and makes sure the government respects them. In office since 2019, currently in a second term.",
-    'apercu.incomplet':"<b>What is still missing.</b> Bills from the 1st session are no longer on the Assembly’s website: we show those of the 2nd. No vote is shown name by name either. In the debates we have read, votes are taken by a show of hands and nobody is named. We are preparing a request to the Assembly.",
+    'apercu.incomplet':"<b>Site incomplete for now.</b> Bills from the 1st session are no longer on the Assembly’s website: we show those of the 2nd. No vote is shown name by name either. In the debates we have read, votes are taken by a show of hands and nobody is named. The text of the Acts as passed is missing too: the Nunavut legislation website refuses AI tools. We are preparing a request to the Assembly.",
     'hero.cta3':"The glossary →",
     'stat.deputes':"MLAs in the Assembly",
     'min.sansvotes':"Attendance at votes: not shown, because votes do not name anyone. Official Assembly titles, in English and French.",

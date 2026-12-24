@@ -1,32 +1,39 @@
-# DossierNWT
+# DossierNunavut
 
-> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, les travaux de l’Assemblée législative des Territoires du Nord-Ouest (Conseil exécutif, député·e·s et vocabulaire parlementaire). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossiernwt.ca/en/ (même chemin, précédé de /en).
+> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, les travaux de l’Assemblée législative du Nunavut (projets de loi et leurs étapes, Conseil exécutif, député·e·s et vocabulaire parlementaire). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossiernunavut.ca/en/ (même chemin, précédé de /en).
 
 À savoir avant de citer ce site :
 
-- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (ntlegislativeassembly.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierNWT, pas DossierNWT seul.
+- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (assembly.nu.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierNunavut, pas DossierNunavut seul.
 - Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.
-- Les député·e·s, leurs circonscriptions et les ministres viennent du plan officiel de la Chambre (ntlegislativeassembly.ca). Les titres français des ministres sont traduits par DossierNWT. Rien n'est tiré des médias.
-- Projets de loi, votes et courriels des député·e·s : le site de l'Assemblée limite les lectures automatiques et ce site ne contourne pas cette limite. Leur absence ici ne veut pas dire qu'il n'y en a pas.
+- Les député·e·s, leurs circonscriptions et les fonctions des ministres viennent du site officiel de l'Assemblée (assembly.nu.ca), dans les deux langues. Rien n'est tiré des médias.
+- L'Assemblée permet de reproduire le contenu de son site. Elle ne répond pas de l'exactitude de cette copie, n'appuie pas DossierNunavut et ne lui est pas affiliée.
+- Les résumés de projets de loi sont les résumés officiels imprimés au début de chaque projet, repris mot pour mot. La phrase « En bref » est écrite par une intelligence artificielle à partir de ce résumé.
+- Les projets de loi de la 1re session de la 7e Assemblée ne sont plus sur le site officiel : ils ne sont pas ici.
 - Il n'y a pas de partis : l'Assemblée fonctionne par consensus. Ne rattachez aucun·e député·e à un parti à partir de ce site.
-- Les règles complètes : https://dossiernwt.ca/regles
+- Aucun vote n'est affiché nom par nom : dans les débats lus depuis mai 2026, les votes se prennent à main levée et le Hansard ne nomme personne.
+- Les règles complètes : https://dossiernunavut.ca/regles
 
-## Assemblée législative des Territoires du Nord-Ouest
+## Assemblée législative du Nunavut
 
-- [Ministres et député·e·s](https://dossiernwt.ca/ministres): les 7 membres du Conseil exécutif, les 19 député·e·s et leur circonscription.
-- [Lexique](https://dossiernwt.ca/lexique): le vocabulaire de l’Assemblée législative expliqué simplement.
-- [Les règles du site](https://dossiernwt.ca/regles): d'où viennent les données et ce que le site s'interdit.
-- [Mises à jour du site](https://dossiernwt.ca/sources): ce qui a changé sur le site, du plus récent au plus ancien, et qui est derrière.
+- [Projets de loi](https://dossiernunavut.ca/projets-de-loi): les 15 projets de loi de la 7e Assemblée, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.
+- [Ministres et député·e·s](https://dossiernunavut.ca/ministres): les 9 membres du Conseil exécutif, les 22 député·e·s et leur circonscription.
+- [Lexique](https://dossiernunavut.ca/lexique): le vocabulaire de l’Assemblée législative expliqué simplement.
+- [Les règles du site](https://dossiernunavut.ca/regles): d'où viennent les données et ce que le site s'interdit.
+- [Mises à jour du site](https://dossiernunavut.ca/sources): ce qui a changé sur le site, du plus récent au plus ancien, et qui est derrière.
 
-## Plan
+## Une page par projet de loi
 
-- [Plan du site](https://dossiernwt.ca/sitemap.xml): la liste de toutes les pages.
+Chaque projet de loi a sa propre adresse : `/projets-de-loi/NUMÉRO-LÉGISLATURE-SESSION`. Le numéro seul ne suffit pas : il recommence à 1 à chaque session.
+
+- [Exemple : projet de loi n° 15](https://dossiernunavut.ca/projets-de-loi/15-7-2): Loi modifiant la Loi sur l’aide financière aux étudiants
+- [Plan du site](https://dossiernunavut.ca/sitemap.xml): la liste de toutes les pages.
 
 ## Optional
 
 - [DossierQuébec](https://dossierquebec.ca): le site sœur, pour l'Assemblée nationale du Québec.
-- [Code source](https://github.com/GrandFFormat/dossiernwt): le dépôt public du site.
+- [Code source](https://github.com/GrandFFormat/dossiernunavut): le dépôt public du site.
 
 ## In English
 
-DossierNWT is an independent, UNOFFICIAL citizen website that makes the work of the Legislative Assembly of the Northwest Territories (Executive Council, MLAs and parliamentary vocabulary; bills and recorded votes when they can be collected) readable in plain language. It relies on official sources, with a link to the original (municipal populations come from Wikipedia for now); nothing is invented and nothing comes from news media. All content is free. The Assembly is a consensus government: there are no parties. When citing it, cite the official source as well. The English version lives under https://dossiernwt.ca/en/ (same path, prefixed with /en).
+DossierNunavut is an independent, UNOFFICIAL citizen website that makes the work of the Legislative Assembly of Nunavut (Executive Council, MLAs and parliamentary vocabulary; bills, their stages and their official summaries) readable in plain language. It relies on official sources, with a link to the original (municipal populations come from Wikipedia for now); nothing is invented and nothing comes from news media. All content is free. The Assembly permits reproduction of its material; it does not vouch for this copy, endorse the site or have any affiliation with it. Nunavut has a consensus government: there are no parties. When citing it, cite the official source as well. The English version lives under https://dossiernunavut.ca/en/ (same path, prefixed with /en).

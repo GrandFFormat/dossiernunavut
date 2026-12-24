@@ -39,26 +39,19 @@ const doPetitions = false;
 // 1) Scrapers (source -> data/*.json) — TOLÉRANT. L'ordre compte : les projets de loi rattachent
 // leur parrain à la liste des député·e·s, et les votes ont besoin des deux. Le Conseil exécutif vient
 // des fiches des député·e·s (deputes.js écrit aussi data/ministers.json).
-// Dix secondes entre deux lectures : la source a répondu 429 à 2 ou 3 s (nt-commun.js, coupe-circuit compris).
+// Dix secondes entre deux lectures (nu-commun.js, coupe-circuit au premier 429).
 const SCRAPERS = [
-  ['Scrape : député·e·s et Conseil exécutif (ntlegislativeassembly.ca)', ['scrapers/deputes.js']],
-  // Le Hansard d'abord : il donne les votes ET le parrain des projets (la fiche ne le nomme pas).
-  ['Scrape : Hansard (votes nominatifs, parrains)', ['scrapers/hansard.js']],
-  ['Scrape : projets de loi (ntlegislativeassembly.ca)', ['scrapers/bills.js']],
-  // Le texte officiel bilingue : titre français de la couverture, longueur, cache pour les résumés.
-  ['Textes officiels bilingues (titre français)', ['scrapers/textes.js'], { soft: true }],
-  // Résumés en langage clair : seulement ceux qui manquent. Après textes.js, dont il lit le cache
-  // HTML. bills.js les verse dans les projets au passage suivant. Doux : une panne de l'API ne
-  // bloque pas le reste.
-  ['Résumés IA des projets qui n’en ont pas', ['scrapers/nt-resumes.js'], { soft: true }],
+  ['Scrape : député·e·s et Conseil exécutif (assembly.nu.ca)', ['scrapers/deputes.js']],
+  // Le Hansard d'abord : il donne le parrain des projets (la liste ne le nomme pas).
+  ['Scrape : Hansard (parrains, motions, guet des votes nominatifs)', ['scrapers/hansard.js']],
+  ['Scrape : projets de loi (assembly.nu.ca)', ['scrapers/bills.js']],
   // « En bref » : la phrase claire qui remplace le titre sur la carte. Juste après les résumés, dont
   // elle est le récap : un projet sans résumé est sauté, on n'invente pas depuis le seul titre.
   // Seuls les projets qui n'ont pas encore leur phrase sont envoyés au modèle, alors un passage
   // sans nouveau projet de loi ne coûte rien. Avant build-frontend-data.js, qui lit le fichier
   // produit (data/bills-enbref.json) et pose enBref sur chaque projet de la page.
   // Doux, comme les résumés : une panne de l'API laisse les cartes afficher le titre officiel.
-  ['« En bref » des projets qui n’en ont pas', ['scrapers/nt-enbref.js'], { soft: true }],
-  ['Votes : du Hansard aux personnes', ['scrapers/votes.js']],
+  ['« En bref » des projets qui n’en ont pas', ['scrapers/nu-enbref.js'], { soft: true }],
 ];
 
 const failed = [];      // sources critiques → déclenchent l'alerte (run rouge)
@@ -89,26 +82,26 @@ function sanityCheck() {
   // suit donc la veille (git HEAD) : 1 le jour où la législature change, sinon min(50, veille).
   // Une législature qui recule, ou absente, reste suspecte.
   const bills = arr('data/bills.json', 'bills');
-  let plancherBills = 50;
+  let plancherBills = 10;   // Nunavut : une quinzaine de projets par session
   let plancherParrains = 0;
   try {
     const veille = JSON.parse(execFileSync('git', ['show', 'HEAD:data/bills.json'], { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 })).bills || [];
     const leg = bills[0]?.legislature, legVeille = veille[0]?.legislature;
     if (!leg || (legVeille && leg < legVeille)) plancherBills = Infinity;
-    else if (legVeille && leg > legVeille) plancherBills = 1;
+    else if (legVeille && (leg > legVeille || bills[0].introSession !== veille[0].introSession)) plancherBills = 1;   // nouvelle législature ou nouvelle session
     else plancherBills = Math.max(1, Math.min(50, veille.length));
     // Les parrains suivent la veille, avec 3 de jeu : un projet tout neuf dont le PDF n'est pas
     // encore publié n'a pas de parrain, et c'est normal. Une chute plus franche veut dire que
     // textes.js n'a pas tourné ou ne sait plus lire le PDF. Législature neuve : on repart à 0.
     const veilleParrains = veille.filter((x) => x.sponsor).length;
-    if (!(legVeille && leg > legVeille)) plancherParrains = Math.max(0, Math.min(veilleParrains, bills.length) - 3);
-  } catch { /* pas de veille lisible : on garde 50 */ }
+    if (!(legVeille && (leg > legVeille || bills[0]?.introSession !== veille[0]?.introSession))) plancherParrains = Math.max(0, Math.min(veilleParrains, bills.length) - 3);
+  } catch { /* pas de veille lisible : on garde 10 */ }
   const checks = [
     ['projets de loi', bills.length, plancherBills],
-    // T.N.‑O. : 19 sièges, 3 vacances tolérées ; pas de partis ; sept personnes au Conseil exécutif.
-    ['député·e·s', deputes.length, 16],
-    ['circonscriptions lues', deputes.filter((d) => d.riding).length, 16],
-    ['ministres', arr('data/ministers.json', 'ministers').length, 5],
+    // Nunavut : 22 sièges, 3 vacances tolérées ; pas de partis ; neuf personnes au Conseil exécutif.
+    ['député·e·s', deputes.length, 19],
+    ['circonscriptions lues', deputes.filter((d) => d.riding).length, 19],
+    ['ministres', arr('data/ministers.json', 'ministers').length, 6],
     ['projets avec parrain', bills.filter((b) => b.sponsor).length, plancherParrains],
   ];
   const failures = checks.filter(([, n, min]) => n < min);

@@ -47,7 +47,7 @@ const HTML_PATH = 'gabarit.html';   // le MODÈLE, jamais servi : les pages en s
 const START_MARKER = '/* VOTES_DATA_START */';
 const END_MARKER = '/* VOTES_DATA_END */';
 
-// T.N.‑O. (23 déc. 2026) : pas de partis. Un vote « divise » quand il a au moins une voix pour et une
+// Nunavut (23 déc. 2026) : pas de partis. Un vote « divise » quand il a au moins une voix pour et une
 // voix contre.
 const voteDivise = (n) => n.pour.length > 0 && n.contre.length > 0;
 

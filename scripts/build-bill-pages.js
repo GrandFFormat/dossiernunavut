@@ -22,7 +22,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync
 import { PAGES_EN } from './pages-en.js';
 import { slugMinistre, norm } from './build-minister-pages.js';
 
-const SITE = 'https://dossiernwt.ca';
+const SITE = 'https://dossiernunavut.ca';
 const DOSSIER = 'projets-de-loi';
 const echapper = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const texte = (html) => String(html ?? '').replace(/<details[\s\S]*?<\/details>/g, '').replace(/([^.!?])\s*<\/li>/g, '$1. ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -55,7 +55,7 @@ function archiverLegislature(bills) {
 }
 
 // AUCUN LOBBYING ÉCRIT DANS LES PAGES : aucune source officielle ne rattache une déclaration de lobbyiste à
-// un projet de loi des T.N.‑O. La fonction rend une chaîne vide ; c'est ici que ça se remplirait.
+// un projet de loi du Nunavut La fonction rend une chaîne vide ; c'est ici que ça se remplirait.
 function lobbyEcrit(id, en) {   // eslint-disable-line no-unused-vars
   return '';
 }
@@ -67,7 +67,7 @@ export function construirePagesProjets() {
   // sur ces pages, mais seulement après le chargement : le HTML que Google lit portait le titre
   // officiel seul. La fiche pré-rendue montre donc maintenant la même chose que l'écran, dans le
   // même ordre, ce qui supprime aussi le saut du premier affichage.
-  // Indexé par b.id (2001020 = 20e Assemblée, 1re session, projet 20), comme scrapers/nt-enbref.js.
+  // Indexé par b.id (702014 = 7e Assemblée, 2e session, projet 14), comme scrapers/nu-enbref.js.
   const enbref = lire('data/bills-enbref.json', {});
   const archive = archiverLegislature(enDirect);
   // Les projets en direct d'abord, puis ceux des législatures archivées, chacun avec ses résumés.
@@ -133,13 +133,13 @@ export function construirePagesProjets() {
     // Un numéro repris d'une session à l'autre porte sa session, sinon deux pages auraient le même titre.
     const nomFr = `Projet de loi ${b.num}`;
     const nomEn = `Bill ${b.num}`;
-    const titre = `${nomFr} (T.N.‑O.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(titreFr, 60)} — DossierNWT`;
-    const titreEnPage = `${nomEn} (N.W.T.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierNWT`;
+    const titre = `${nomFr} (Nunavut${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(titreFr, 60)} — DossierNunavut`;
+    const titreEnPage = `${nomEn} (Nunavut${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierNunavut`;
     const parrain = nomDuParrain(b.sponsor);
     const etapeFr = (b.note || '').replace(/ le (\d{4}-\d{2}-\d{2})/g, (_, d) => ` le ${dateFr(d)}`);
     const etapeEn = (b.noteEn || '').replace(/ on (\d{4}-\d{2}-\d{2})/g, (_, d) => ` on ${dateEn(d)}`);
-    const baseFr = resume || [`${titreFr}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Assemblée législative des Territoires du Nord-Ouest.'].filter(Boolean).join(' ');
-    const baseEn = resumeEn || [`${titreEn}.`, etapeEn ? `${etapeEn}.` : '', parrain ? `Sponsor: ${parrain}.` : '', 'Legislative Assembly of the Northwest Territories.'].filter(Boolean).join(' ');
+    const baseFr = resume || [`${titreFr}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Assemblée législative du Nunavut.'].filter(Boolean).join(' ');
+    const baseEn = resumeEn || [`${titreEn}.`, etapeEn ? `${etapeEn}.` : '', parrain ? `Sponsor: ${parrain}.` : '', 'Legislative Assembly of Nunavut.'].filter(Boolean).join(' ');
     const desc = couper(`${nomFr} : ${baseFr}`, 160);
     const descEn = couper(`${nomEn}: ${baseEn}`, 160);
     const lienParrain = ficheDuParrain(b.sponsor);
@@ -149,7 +149,7 @@ export function construirePagesProjets() {
       name: en ? titreEn : titreFr,
       alternateName: en ? nomEn : nomFr,
       legislationIdentifier: `${b.legislature}-${b.introSession}-${b.num}`,
-      legislationJurisdiction: en ? 'Northwest Territories' : 'Territoires du Nord-Ouest',
+      legislationJurisdiction: en ? 'Nunavut' : 'Nunavut',
       legislationType: en ? (b.typeEn || 'Bill') : (b.type || 'Projet de loi'),
       inLanguage: en ? 'en-CA' : 'fr-CA',
       ...(b.presentedOn ? { legislationDate: b.presentedOn } : {}),
@@ -198,7 +198,7 @@ export function construirePagesProjets() {
       const etape = echapper(en ? etapeEn : etapeFr);
       const ligneParrain = parrain ? `${etape ? ' · ' : ''}${en ? 'Sponsor: ' : 'Parrain : '}${p}` : '';
       // Le titre de la fiche : le titre officiel en petit d'abord, la phrase claire dessous, comme
-      // billCard() et openBillFromQuery() dans commun/dq.js. Aux T.N.‑O. le titre
+      // billCard() et openBillFromQuery() dans commun/dq.js. Au Nunavut, le titre
       // français est officiel lui aussi : la mention « en anglais » ne sort que s'il n'a pas pu être lu.
       const court = enbref[b.id] && (en ? enbref[b.id].en : enbref[b.id].fr);
       const nomComplet = echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${titreFr}`);
@@ -210,7 +210,7 @@ export function construirePagesProjets() {
 ${tete}
 <p>${etape}${ligneParrain}</p>
 ${en ? resumePageEn : resumePage}
-${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the Legislative Assembly website (ntlegislativeassembly.ca)' : 'Le projet de loi sur le site de l\'Assemblée législative (ntlegislativeassembly.ca)'}</a></p>
+${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the Legislative Assembly website (assembly.nu.ca)' : 'Le projet de loi sur le site de l\'Assemblée législative (assembly.nu.ca)'}</a></p>
 </article></div>`;
     };
     remplacer(/<div id="billsList"><\/div>/, fiche(false));

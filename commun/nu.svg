@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DossierNunavut">
+  <!--
+    Monogramme NU, la marque de DossierNunavut (24 décembre 2026).
+      tuile   #6B2D8C  violet saxifrage
+      lettres #ffffff  blanc : 9:1 sur le violet
+      bandeau #EBDDF3  le violet pâle de la charte
+    Refait par scripts/fabriquer-images.mjs, pas à la main.
+  -->
+  <rect width="64" height="64" fill="#6B2D8C"/>
+  <g fill="#ffffff" transform="translate(6,10)">
+    <!-- N et U : tracés à la main, sans police, pour tenir à 16 px. -->
+    <path d="M2,0 H9.5 L17,17.5 V0 H24 V32 H16.5 L9,14.5 V32 H2 Z"/>
+    <path d="M29,0 H36 V21.5 Q36,26 39.5,26 Q43,26 43,21.5 V0 H50 V21.5 Q50,32 39.5,32 Q29,32 29,21.5 Z"/>
+  </g>
+  <rect y="52" width="64" height="12" fill="#EBDDF3"/>
+</svg>

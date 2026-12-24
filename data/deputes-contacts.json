@@ -1,122 +1,140 @@
 {
- "source": "https://www.ntlegislativeassembly.ca/file/chamber-seating-plan",
- "scrapedAt": "2026-12-23T12:00:00.000Z",
- "note": "Aucun courriel : la source les protège contre les robots.",
- "count": 19,
+ "source": "https://www.assembly.nu.ca/members/mla",
+ "scrapedAt": "2026-12-24T08:39:47.515Z",
+ "note": "Courriel et téléphone du bureau à l’Assemblée, tels que publiés sur la fiche officielle.",
+ "count": 22,
  "contacts": [
   {
-   "name": "Caitlin Cleveland",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/caitlin-cleveland"
+   "name": "Gwen Healey Akearok",
+   "email": "ghealeyakearok7@gov.nu.ca",
+   "telephone": "(867) 975-5020",
+   "fiche": "https://www.assembly.nu.ca/node/6489"
   },
   {
-   "name": "Richard Edjericon",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/richard-edjericon"
+   "name": "David Akeeagok",
+   "email": "dakeeagok7@gov.nu.ca",
+   "telephone": "(867) 975-5026",
+   "fiche": "https://www.assembly.nu.ca/node/9703"
   },
   {
-   "name": "Mataya Gillis",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/mataya-gillis"
+   "name": "Hannah Angootealuk",
+   "email": "HAngootealuk@assembly.nu.ca",
+   "telephone": "(867) 975-5035",
+   "fiche": "https://www.assembly.nu.ca/node/9691"
   },
   {
-   "name": "Robert Hawkins",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/robert-hawkins"
+   "name": "Edward Attagutaluk",
+   "email": "EAttagutaluk@assembly.nu.ca",
+   "telephone": "(867) 975-5019",
+   "fiche": "https://www.assembly.nu.ca/node/9687"
   },
   {
-   "name": "Lucy Kuptana",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/lucy-kuptana"
+   "name": "Janet Pitsiulaaq Brewster",
+   "email": "jbrewster7@gov.nu.ca",
+   "telephone": "(867) 975-5151",
+   "fiche": "https://www.assembly.nu.ca/node/9716"
   },
   {
-   "name": "Jay Macdonald",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/jay-macdonald"
+   "name": "George Hickes",
+   "email": "ghickes7@gov.nu.ca",
+   "telephone": "(867) 975-5023",
+   "fiche": "https://www.assembly.nu.ca/node/2668"
   },
   {
-   "name": "Vince McKay",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/vince-mckay"
+   "name": "Jason Iqaluq",
+   "email": "jiqaluq@assembly.nu.ca",
+   "telephone": "(867) 975-5027",
+   "fiche": "https://www.assembly.nu.ca/node/9699"
   },
   {
-   "name": "Daniel McNeely",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/daniel-mcneely"
+   "name": "David Joanasie",
+   "email": "djoanasie@assembly.nu.ca",
+   "telephone": "(867) 975-5014",
+   "fiche": "https://www.assembly.nu.ca/node/2669"
   },
   {
-   "name": "Shauna Morgan",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/shauna-morgan"
+   "name": "Jamie Kablutsiak",
+   "email": "jkablutsiak@assembly.nu.ca",
+   "telephone": "(867) 975-5139",
+   "fiche": "https://www.assembly.nu.ca/node/2681"
   },
   {
-   "name": "Julian Morse",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/julian-morse"
+   "name": "Gordon Kautuk",
+   "email": "gkautuk@assembly.nu.ca",
+   "telephone": "(867) 975-5017",
+   "fiche": "https://www.assembly.nu.ca/node/9718"
   },
   {
-   "name": "George Nerysoo",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/george-nerysoo"
+   "name": "Brian Koonoo",
+   "email": "bkoonoo@assembly.nu.ca",
+   "telephone": "(867) 975-5141",
+   "fiche": "https://www.assembly.nu.ca/node/9717"
   },
   {
-   "name": "Kate Reid",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/kate-reid"
+   "name": "Simon Kuliktana",
+   "email": "skuliktana@assembly.nu.ca",
+   "telephone": "(867) 975-5031",
+   "fiche": "https://www.assembly.nu.ca/node/9711"
   },
   {
-   "name": "Denny Rodgers",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/denny-rodgers"
+   "name": "Cecile Nelvana Lyall",
+   "email": "clyall7@gov.nu.ca",
+   "telephone": "(867) 975-5028",
+   "fiche": "https://www.assembly.nu.ca/node/9715"
   },
   {
-   "name": "R.J. Simpson",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/rj-simpson"
+   "name": "John Main",
+   "email": "jmain7@gov.nu.ca",
+   "telephone": "(867) 975-5050",
+   "fiche": "https://www.assembly.nu.ca/node/6485"
   },
   {
-   "name": "Kieron Testart",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/kieron-testart"
+   "name": "Johnny Mike",
+   "email": "jmike@assembly.nu.ca",
+   "telephone": "(867) 975-5135",
+   "fiche": "https://www.assembly.nu.ca/node/6490"
   },
   {
-   "name": "Shane Thompson",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/shane-thompson"
+   "name": "Fred Pedersen",
+   "email": "fpedersen@assembly.nu.ca",
+   "telephone": "(867) 975-5127",
+   "fiche": "https://www.assembly.nu.ca/node/9695"
   },
   {
-   "name": "Caroline Wawzonek",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/caroline-wawzonek"
+   "name": "David Porter",
+   "email": "dporter@assembly.nu.ca",
+   "telephone": "(867) 975-5032",
+   "fiche": "https://www.assembly.nu.ca/node/2664"
   },
   {
-   "name": "Jane Weyallon Armstrong",
-   "email": null,
-   "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/jane-weyallon-armstrong"
+   "name": "Abraham Qammaniq",
+   "email": "aqammaniq@assembly.nu.ca",
+   "telephone": "(867) 975-5148",
+   "fiche": "https://www.assembly.nu.ca/node/6486"
   },
   {
-   "name": "Sheryl Yakeleya",
-   "email": null,
+   "name": "Alexander Sammurtok",
+   "email": "asammurtok@assembly.nu.ca",
+   "telephone": "(867) 975-5045",
+   "fiche": "https://www.assembly.nu.ca/node/2753"
+  },
+  {
+   "name": "Craig Simailak",
+   "email": "csimailak7@gov.nu.ca",
    "telephone": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/sheryl-yakeleya"
+   "fiche": "https://www.assembly.nu.ca/node/10921"
+  },
+  {
+   "name": "Steven Taqtu",
+   "email": "staqtu@assembly.nu.ca",
+   "telephone": "(867) 975-5015",
+   "fiche": "https://www.assembly.nu.ca/node/6492"
+  },
+  {
+   "name": "Annie Tattuinee",
+   "email": "atattuinee7@gov.nu.ca",
+   "telephone": "(867) 975-5070",
+   "fiche": "https://www.assembly.nu.ca/node/6495"
   }
  ]
 }

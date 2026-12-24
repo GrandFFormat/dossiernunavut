@@ -1,21 +1,21 @@
-# Rafraîchissement automatique des données de DossierNWT.
+# Rafraîchissement automatique des données de DossierNunavut.
 #
 # Repris du robot des sites Dossier, avec le garde-fou des horodatages.
 #
 # Une fois par semaine, le lundi, en un seul lot : relance les scrapers et les builds (npm run refresh),
-# puis, s'il y a un VRAI changement, committe et pousse. La poussée sur `main` déclenche le
+# puis, s'il y a un VRAI changement, committe et pousse. La poussée sur `master` déclenche le
 # redéploiement du site sur Vercel — donc un projet de loi déposé la veille se retrouve en ligne
 # tout seul.
 #
 # CE QUE LE ROBOT LIT
-# ntlegislativeassembly.ca seulement : projets de loi, textes officiels, Hansard (votes, parrains), plan de la
-# Chambre et fiches des membres. scrapers/nt-commun.js refuse tout autre hôte. 10 s entre deux lectures, et un
-# coupe-circuit : au premier refus répété (429), le robot s'arrête au lieu d'insister.
+# assembly.nu.ca seulement : projets de loi, couverture des textes, Hansard (parrains, motions) et fiches des
+# membres. scrapers/nu-commun.js refuse tout autre hôte. 10 s entre deux lectures, et un coupe-circuit : au
+# premier 429, le robot s'arrête au lieu d'insister.
 #
-# Clé API des résumés IA : dans le dépôt, sous
+# Clé API des phrases « En bref » : dans le dépôt, sous
 #   Settings > Secrets and variables > Actions > New repository secret
 #   Nom : ANTHROPIC_API_KEY
-# Sans ce secret, tout tourne quand même, sauf les nouveaux résumés.
+# Sans ce secret, tout tourne quand même : un nouveau projet garde son titre officiel.
 #
 # Après une publication, IndexNow annonce à Bing (et aux autres moteurs du protocole) les pages dont
 # le <lastmod> est du jour (scripts/indexnow.js --du-jour ; clé publique dans <clé>.txt à la racine).
@@ -41,8 +41,8 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     # Filet de sécurité : un job ne doit jamais s'emballer (par défaut GitHub le laisserait tourner
-    # jusqu'à 6 h). Le passage est long (10 s entre deux pages) : 90 min laissent de la marge.
-    timeout-minutes: 90
+    # jusqu'à 6 h). Une quarantaine de lectures à 10 s : 45 min laissent de la marge.
+    timeout-minutes: 45
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v5
@@ -57,7 +57,6 @@ jobs:
       - name: Installer les dépendances
         run: npm ci --omit=dev
 
-      # Les procès-verbaux (motions) et les textes de projets de loi (résumés) sont des PDF.
       - name: Rafraîchir toutes les données
         id: refresh
         env:
@@ -69,13 +68,13 @@ jobs:
       # anti-corruption a cassé — auquel cas l'étape ci-dessus a déjà échoué et le commit est sauté.
       #
       # `git add -A` et pas `git add -u` : un projet de loi déposé la veille crée des fichiers NEUFS
-      # (projets-de-loi/N-20-1.html, en/bills/N-20-1.html). Vercel ne construit rien pour ce
+      # (projets-de-loi/N-7-2.html, en/bills/N-7-2.html). Vercel ne construit rien pour ce
       # dépôt : une page non commitée n'existe pas en ligne, et elle serait quand même annoncée dans
       # sitemap.xml, donc un 404 offert à Google.
       - name: Committer et pousser s'il y a des changements
         id: publication
         run: |
-          git config user.name "dossier-nwt-bot"
+          git config user.name "dossier-nunavut-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then

@@ -21,7 +21,7 @@ const FEED_PATH = 'api/feed-data.xml';
 // L'adresse PUBLIQUE du flux, celle que les agregateurs lisent dans <atom:link rel="self">.
 // Elle differe du chemin d'ecriture : vercel.json sert api/feed-data.xml sous /feed.xml.
 const FEED_URL = 'feed.xml';
-const SITE = 'https://dossiernwt.ca';
+const SITE = 'https://dossiernunavut.ca';
 const START_MARKER = '/* NEWS_DATA_START';
 const END_MARKER = '/* NEWS_DATA_END */';
 const MAX_ITEMS = 80; // le front paginera par fenêtres de 7 jours
@@ -68,7 +68,7 @@ function main() {
   const sujet = (t, langue) => {
     const debut = langue === 'fr'
       ? /^que (?:(?:l’Assemblée législative|la Chambre)\s+exhorte le gouvernement(?: du Nouveau[- ]Brunswick)?\s+(?:à|d’|de)\s*:?\s*)?/i
-      : /^that (?:(?:the Legislative Assembly|this House)\s+urges? the Government(?: of the Northwest Territories)?\s+to\s*:?\s*)?/i;
+      : /^that (?:(?:the Legislative Assembly|this House)\s+urges? the Government(?: of Nunavut)?\s+to\s*:?\s*)?/i;
     const mots = String(t || '').replace(debut, '').replace(/^[•\s:]+/, '').split(/\s+/).filter(Boolean);
     if (!mots.length) return '';
     return mots.join(' ').replace(/[,;:.]+$/, '');
@@ -78,16 +78,13 @@ function main() {
     if (!st) continue;
     const date = m.statut === 'aDebattre' ? m.premiereParution : m.dateStatut;
     if (!date) continue;
-    // Alberta : « Government Motions » ou « Motions Other Than Government Motions » (simples député·e·s,
-    // de tout parti). Le texte officiel n'existe qu'en anglais : la ligne française le cite tel quel.
-    const typeFr = m.type === 'gouvernement' ? 'gouvernement' : 'député·e';
-    const typeEn = m.type === 'gouvernement' ? 'Government' : 'Private Member';
-    const sEn = court(sujet(m.dispositifEn, 'en').replace(/^the Legislative Assembly\s+/i, '').replace(/^\(a\)\s*/, ''), 150);
+    // Nunavut : le titre de la motion et le nom de son auteur·e viennent des intertitres du Hansard, en anglais.
+    const sEn = court(m.titreEn, 150);
     items.push({
       date,
-      text: `Motion ${m.num} (${typeFr}), ${st[0]}${sEn ? ` : « ${sEn} » (en anglais)` : ''}`,
-      textEn: `Motion ${m.num} (${typeEn}), ${st[1]}${sEn ? `: ${sEn}` : ''}`,
-      link: m.sourceEn || 'https://www.ntlegislativeassembly.ca/legislative-business/hansard-debates',
+      text: `Motion ${m.num}${m.auteurEn ? ` (${m.auteurEn})` : ''}, ${st[0]}${sEn ? ` : « ${sEn} » (en anglais)` : ''}`,
+      textEn: `Motion ${m.num}${m.auteurEn ? ` (${m.auteurEn})` : ''}, ${st[1]}${sEn ? `: ${sEn}` : ''}`,
+      link: m.sourceEn || 'https://www.assembly.nu.ca/hansard',
       guid: `motion-${m.type}-${m.num}-${m.statut}-${date}`,
       motion: { sourceFr: m.sourceEn || '', sourceEn: m.sourceEn || '', auteur: m.auteurEn || '', texte: m.texteEn || '' },
     });
@@ -118,7 +115,7 @@ function main() {
 
   // Martin (3 déc. 2026) : la page ne montre que les 14 derniers jours (2 semaines). Le robot passe chaque jour ;
   // le flux RSS garde tout l'historique.
-  const depuis = new Date(Date.now() - 14 * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Yellowknife' });
+  const depuis = new Date(Date.now() - 14 * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Iqaluit' });
   const semaine = retenus.filter((it) => it.date >= depuis);
 
   const block =
@@ -139,7 +136,7 @@ function main() {
 }
 
 // Le strict nécessaire de RSS 2.0, sans dépendance. Dates au format RFC 822
-// exigé par le standard, à midi heure des Territoires du Nord-Ouest pour ne pas glisser d'un jour
+// exigé par le standard, à midi heure du Nunavut pour ne pas glisser d'un jour
 // en UTC. Le décalage était resté celui de l'Alberta (−07:00, 17 déc. 2026) : chaque
 // date du flux annonçait un midi des Rocheuses. Tout texte passe par xml() : un « & »
 // dans un titre de loi (fréquent) suffirait sinon à rendre le flux illisible.
@@ -147,7 +144,7 @@ function xml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 function rfc822(iso) {
-  return new Date(`${iso}T12:00:00-03:30`).toUTCString();
+  return new Date(`${iso}T12:00:00-05:00`).toUTCString();
 }
 function rss(items) {
   const entries = items.map((it) => `    <item>
@@ -160,10 +157,10 @@ function rss(items) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>DossierNWT — Quoi de neuf</title>
+    <title>DossierNunavut — Quoi de neuf</title>
     <link>${SITE}/</link>
     <atom:link href="${SITE}/${FEED_URL}" rel="self" type="application/rss+xml"/>
-    <description>Les motions de l’Assemblée législative des Territoires du Nord-Ouest : inscrites au Feuilleton, adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
+    <description>Les motions de l’Assemblée législative du Nunavut : adoptées, rejetées ou retirées. Site citoyen indépendant, données publiques officielles.</description>
     <language>fr-CA</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${entries}

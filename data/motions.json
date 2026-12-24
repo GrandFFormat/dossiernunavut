@@ -1,4 +1,50 @@
 {
- "_pourquoi": "Aucun scraper de motions aux T.N.-O. : la bande « Quoi de neuf » est masquée dans gabarit.html.",
- "motions": []
+ "source": "https://www.assembly.nu.ca/hansard",
+ "motions": [
+  {
+   "num": "2-7(2)",
+   "type": "assemblee",
+   "titreEn": "Extended Adjournment",
+   "auteurEn": "Taqtu",
+   "statut": "adoptee",
+   "dateStatut": "2026-06-08",
+   "sourceEn": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260608_Blues_English_0.pdf"
+  },
+  {
+   "num": "3-7(2)",
+   "type": "assemblee",
+   "titreEn": "Legislative Assembly Appointments",
+   "auteurEn": "Porter",
+   "statut": null,
+   "dateStatut": "2026-06-08",
+   "sourceEn": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260608_Blues_English_0.pdf"
+  },
+  {
+   "num": "5-7(2)",
+   "type": "assemblee",
+   "titreEn": "Legislative Assembly Appointments",
+   "auteurEn": "Porter",
+   "statut": "adoptee",
+   "dateStatut": "2026-10-22",
+   "sourceEn": "https://www.assembly.nu.ca/sites/default/files/2026-10/20261022_Blues_%20English_0.pdf"
+  },
+  {
+   "num": "6-7(2)",
+   "type": "assemblee",
+   "titreEn": "Legislative Assembly Appointments and Revocations",
+   "auteurEn": "Taqtu",
+   "statut": "adoptee",
+   "dateStatut": "2026-11-05",
+   "sourceEn": "https://www.assembly.nu.ca/sites/default/files/2026-11/20261105_Blues_English_0.pdf"
+  },
+  {
+   "num": "7-7(2)",
+   "type": "assemblee",
+   "titreEn": "Extended Adjournment",
+   "auteurEn": "Taqtu",
+   "statut": "adoptee",
+   "dateStatut": "2026-11-05",
+   "sourceEn": "https://www.assembly.nu.ca/sites/default/files/2026-11/20261105_Blues_English_0.pdf"
+  }
+ ]
 }

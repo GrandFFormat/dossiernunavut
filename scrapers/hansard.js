@@ -1,192 +1,106 @@
-// Le Hansard des Territoires du Nord-Ouest, séance par séance (23 déc. 2026).
+// Le Hansard du Nunavut, séance par séance (24 déc. 2026).
 //
-// LA SOURCE : le fichier Word de chaque séance (/documents-proceedings/hansard). Le PDF est en deux
-// colonnes entrelacées et la page web est coupée en dix : le Word se lit d'un trait, en une lecture.
+// LA SOURCE : /hansard, un PDF par séance. Pour la session en cours, ce sont les « Blues » : la
+// transcription NON RÉVISÉE. L'adresse change quand une version corrigée paraît, la séance est alors relue.
 //
 // CE QU'ON EN TIRE, et rien d'autre :
-//   1. LES VOTES PAR APPEL NOMINAL. Titre « Recorded Vote », puis la personne au greffe nomme les
-//      membres debout PAR CIRCONSCRIPTION (« The Member for Range Lake. »), en groupes : pour, contre,
-//      abstentions. La présidence annonce ensuite les totaux. Un vote n'est gardé que si les groupes
-//      lus donnent EXACTEMENT les totaux annoncés ; sinon il est listé comme non publié, avec la raison.
-//   2. LE PARRAIN. La fiche d'un projet ne le nomme pas. Le Hansard, oui : « HON. X: I wish to present
-//      to the House Bill 67 … to be read for the first time ».
-//   3. LES PRÉSENCES (« Members Present »), qui servent à vérifier les votes.
+//   1. LE PARRAIN : sous « Bill 14 - … - First Reading », la personne qui dit « I move … that Bill 14 ».
+//      Le nom doit être celui de l'intertitre du même numéro, sinon rien (null).
+//   2. LES MOTIONS : « Motion 7-7(2): Extended Adjournment (Taqtu) », puis l'issue annoncée.
+//   3. UN GUET DES VOTES NOMINATIFS. À la lecture du 24 déc. 2026, les votes se prennent à main levée et
+//      personne n'est nommé. Si « recorded vote » apparaît un jour dans la bouche de la présidence, le
+//      robot échoue EXPRÈS : il faut alors écrire la lecture des noms, pas la deviner.
 //
-// data/hansard.json garde le relevé de chaque séance et reste dans le dépôt : une séance lue n'est relue
-// que si son fichier change d'adresse (la version révisée en a une nouvelle).
+// data/hansard.json garde le relevé et reste dans le dépôt : une séance lue n'est pas relue.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { inflateRawSync } from 'node:zlib';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
-import { lire, document, texte, absolue, LEGISLATURE, SESSION, HOTE } from './nt-commun.js';
+import pdf from 'pdf-parse/lib/pdf-parse.js';
+import { lire, document, texte, absolue, sansTitres, LEGISLATURE, SESSION, DEBUT_SESSION, HOTE } from './nu-commun.js';
 
+const INDEX = '/hansard';
 const SORTIE = 'data/hansard.json';
-const GRAMMAIRE = 1;   // à augmenter quand la lecture change : tout est relu (depuis data/cache/ s'il est là)
+const MOTIONS = 'data/motions.json';
+const GRAMMAIRE = 1;   // à augmenter quand la lecture change : tout est relu
+const lireJson = (p) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf-8')) : null);
 
-/** Un fichier dans un zip (le .docx), sans dépendance. */
-export function duZip(buf, nom) {
-  let e = buf.length - 22;
-  while (e >= 0 && buf.readUInt32LE(e) !== 0x06054b50) e--;
-  if (e < 0) throw new Error('pas un fichier Word');
-  let p = buf.readUInt32LE(e + 16);
-  for (let n = buf.readUInt16LE(e + 10); n > 0; n--) {
-    const [methode, taille, ln, lx, lc, debut] = [buf.readUInt16LE(p + 10), buf.readUInt32LE(p + 20), buf.readUInt16LE(p + 28), buf.readUInt16LE(p + 30), buf.readUInt16LE(p + 32), buf.readUInt32LE(p + 42)];
-    if (buf.toString('utf8', p + 46, p + 46 + ln) === nom) {
-      const d = debut + 30 + buf.readUInt16LE(debut + 26) + buf.readUInt16LE(debut + 28);
-      const brut = buf.subarray(d, d + taille);
-      return (methode === 0 ? brut : inflateRawSync(brut)).toString('utf8');
-    }
-    p += 46 + ln + lx + lc;
+export function seancesDe(html) {
+  const $ = load(html);
+  const s = new Map();
+  $('a[href$=".pdf"]').each((_, a) => {
+    const href = $(a).attr('href'), m = href.match(/\/(\d{4})(\d{2})(\d{2})_/);
+    if (!m || /Leadership/i.test(href)) return;      // le Forum n'est pas une séance de l'Assemblée
+    const date = `${m[1]}-${m[2]}-${m[3]}`;
+    if (date < DEBUT_SESSION) return;
+    const x = { date, url: absolue(href), langue: /Inuktitut/i.test(href) ? 'iu' : 'en', titre: texte($(a).html()) };
+    if (!s.has(date) || s.get(date).langue === 'iu') s.set(date, x);
+  });
+  return [...s.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+const ligne = (t) => t.replace(/\s+/g, ' ').trim();
+const PIED = /^\s*(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, \w+ \d{1,2}, \d{4}\s+Nunavut Hansard.*$/gm;
+
+export function relever(brut) {
+  const t = brut.replace(PIED, '').replace(/\r/g, '');
+  const corps = t.slice(Math.max(0, t.search(/>>\s*House commenced|Item 1\s*:/i)));   // après la table des matières
+  const parrains = {};
+  for (const m of corps.matchAll(/^\s*Bill (\d+)\b[^\n]*(?:\n[^\n:]*)?First\s*\n?\s*Reading\s*$/gim)) {
+    const suite = corps.slice(m.index + m[0].length, m.index + m[0].length + 900);
+    const p = suite.match(/(?:^|\n)\s*((?:Hon\.|Mr\.|Ms\.|Mrs\.|Premier)\s[^:\n(]{2,40}?)\s*(?:\([^)]*\))?:([\s\S]*?)(?=\n\s*(?:Speaker|Chair))/i);
+    if (!p) continue;
+    if (/I move/i.test(p[2]) && new RegExp(`that\\s+Bill\\s+${m[1]}\\b`, 'i').test(p[2])) parrains[m[1]] = sansTitres(ligne(p[1]));
   }
-  throw new Error(`${nom} absent du fichier Word`);
-}
-
-/** Les paragraphes d'un Word : { style, t }, sans la table des matières. */
-export function paragraphes(buf) {
-  const xml = duZip(buf, 'word/document.xml');
-  return [...xml.matchAll(/<w:p[ >][\s\S]*?<\/w:p>/g)].map((m) => ({
-    style: m[0].match(/<w:pStyle w:val="([^"]+)"/)?.[1] ?? '',
-    t: texte(m[0].replace(/<w:instrText[\s\S]*?<\/w:instrText>/g, '').replace(/<w:(?:tab|br)\/>/g, ' ')
-      .replace(/<w:noBreakHyphen\/>/g, '-').replace(/<w:softHyphen\/>/g, '').replace(/<\/?w:[^>]+>/g, '')),
-  })).filter((p) => p.t && !/^TOC/i.test(p.style));
-}
-
-const MOTS = { zero: 0, none: 0, nil: 0, no: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
-const NB = `(\\d+|${Object.keys(MOTS).join('|')})`;
-const nombre = (s) => (s == null ? null : /^\d+$/.test(s) ? +s : MOTS[s.toLowerCase()]);
-function totaux(t) {
-  const pour = t.match(new RegExp(`\\b${NB}\\s+(?:members?\\s+)?(?:are\\s+|were\\s+)?(?:in\\s+favou?r|for\\b)`, 'i')) ?? t.match(new RegExp(`\\bin favou?r,?\\s+${NB}\\b`, 'i'));
-  const contre = t.match(new RegExp(`\\b${NB}\\s+(?:members?\\s+)?(?:are\\s+|were\\s+)?(?:opposed|opposing|against)`, 'i')) ?? t.match(new RegExp(`\\b(?:opposed|against),?\\s+${NB}\\b`, 'i'));
-  const abst = t.match(new RegExp(`\\b${NB}\\s+(?:members?\\s+)?(?:are\\s+|were\\s+)?(?:abstentions?|abstained|abstaining|abstain)`, 'i')) ?? t.match(new RegExp(`\\babst\\w+,?\\s+${NB}\\b`, 'i'));
-  return pour ? { pour: nombre(pour[1]), contre: nombre(contre?.[1]), abstentions: nombre(abst?.[1]) } : null;
-}
-const CIRCO = /\bMembers?\s+(?:for|from|of)\s+(?:the\s+)?([A-Z][^.,;:]*?)(?=\s*(?:[.,;:]|$|\bThe Member))/g;
-const circosDe = (t) => [...t.matchAll(CIRCO)].map((m) => m[1].trim());
-const GREFFE = /^(?:(?:DEPUTY|ACTING|LAW|COMMITTEE|PRINCIPAL)\s+)*CLERK\b[^:]*:/i;
-
-/** Les façons de ranger les groupes lus qui donnent les totaux annoncés. Une seule = sûr. */
-function ranger(groupes, tot) {
-  const essais = [];
-  const aller = (i, r) => {
-    if (i === groupes.length) {
-      const ok = tot
-        ? r.pour.length === tot.pour && (tot.contre == null ? !r.contre.length : r.contre.length === tot.contre) && (tot.abstentions == null ? !r.abstentions.length : r.abstentions.length === tot.abstentions)
-        : true;
-      if (ok) essais.push(r);
-      return;
-    }
-    for (const camp of groupes[i].camps) aller(i + 1, { ...r, [camp]: [...r[camp], ...groupes[i].noms] });
-  };
-  aller(0, { pour: [], contre: [], abstentions: [] });
-  return essais;
-}
-
-export function lireSeance(ps) {
-  const debut = Math.max(0, ps.findIndex((p) => /^Members Present/i.test(p.t)));
-  const presents = ps[debut + 1]?.t ?? null;
-  const votes = [], rates = [], parrains = {};
-  let h1 = null, h2 = null, ouvert = null;
-  const fermer = () => {
-    if (!ouvert) return;
-    const o = ouvert; ouvert = null;
-    if (!o.groupes.length) { rates.push(`${o.sujet ?? o.section ?? '?'} : aucun nom lu`); return; }
-    const essais = ranger(o.groupes, o.tot);
-    const distincts = [...new Map(essais.map((r) => [JSON.stringify(r), r])).values()];
-    if (distincts.length !== 1) {
-      rates.push(`${o.sujet ?? o.section ?? '?'} : ${o.groupes.map((g) => g.noms.length).join(' + ')} noms lus, annoncé ${o.tot ? `${o.tot.pour}/${o.tot.contre}/${o.tot.abstentions}` : 'rien'}`);
-      return;
-    }
-    votes.push({ section: o.section, sujet: o.sujet, annonce: o.tot, issue: o.issue, ...distincts[0] });
-  };
-  for (let i = debut; i < ps.length; i++) {
-    const { style, t } = ps[i];
-    if (/^Recorded Vote\b/i.test(t) && t.length < 30) {
-      // Un deuxième titre au milieu du même vote (6 nov. 2026, projet 66) : on continue.
-      if (!ouvert) ouvert = { section: h1, sujet: h2, groupes: [], camps: ['pour'], tot: null, issue: null, depuis: i };
-      continue;
-    }
-    if (/^Heading1$/i.test(style)) { fermer(); h1 = t; h2 = null; continue; }
-    if (/^Heading2$/i.test(style)) { fermer(); h2 = t; continue; }
-    if (ouvert) {
-      const noms = circosDe(t);
-      if (GREFFE.test(t) || (noms.length > 2 && !/^(?:MR|MADAM|MS)\.?\s+(?:DEPUTY\s+)?SPEAKER/i.test(t))) {
-        if (noms.length) { ouvert.groupes.push({ noms, camps: ouvert.camps }); ouvert.camps = []; }
-      } else {
-        const camps = new Set(ouvert.camps);
-        if (/oppos|against/i.test(t)) camps.add('contre');
-        if (/abst/i.test(t)) camps.add('abstentions');
-        if (/those in favou?r/i.test(t) && !ouvert.groupes.length) camps.add('pour');
-        ouvert.camps = [...camps];
-      }
-      const tot = totaux(t);
-      if (tot && ouvert.groupes.length) ouvert.tot = tot;
-      if (/\b(?:carried|passed)\b/i.test(t)) ouvert.issue ??= 'adopte';
-      if (/\bdefeated\b|\bnot carried\b/i.test(t)) ouvert.issue = 'rejete';
-      if ((ouvert.tot && (ouvert.issue || i - ouvert.depuis > 6)) || i - ouvert.depuis > 14) {
-        // l'issue suit parfois au paragraphe d'après : « ---Carried »
-        if (!ouvert.issue && /^-*\s*(Carried|Defeated)/i.test(ps[i + 1]?.t ?? '')) ouvert.issue = /Carried/i.test(ps[i + 1].t) ? 'adopte' : 'rejete';
-        fermer();
-      }
-    }
-    const m = t.match(/^([A-Z][A-Za-z.'\- ]{3,60}?):[\s\S]*?\bBill\s+(\d+)\b[\s\S]{0,260}?\b(?:for|a)\s+(?:the\s+)?first time/i);
-    if (m) parrains[m[2]] = m[1].trim();
+  const motions = [];
+  const RE = new RegExp(`^\\s*Motion\\s+(\\d+)\\s*[-–]\\s*${LEGISLATURE}\\(${SESSION}\\)\\s*:\\s*([^\\n]*(?:\\n(?![^\\n]*:)[^\\n]+)?)`, 'gim');
+  const tetes = [...corps.matchAll(RE)];
+  for (const m of tetes) {
+    const tete = ligne(m[2]);
+    if (/Notices? of/i.test(tete) || !/\(([^)]+)\)$/.test(tete)) continue;
+    const apres = tetes.find((x) => x.index > m.index)?.index ?? corps.length;
+    const bloc = corps.slice(m.index + m[0].length, Math.min(apres, m.index + 20000));
+    const issue = bloc.match(/motion\s+(?:is|has\s+been)\s+(?:now\s+)?(carried|defeated|withdrawn)/i)?.[1]?.toLowerCase() ?? null;
+    const fin = bloc.search(/Thank\s+you,\s+Mr\.\s+Speaker\.\s*\n\s*\n?\s*Speaker/i);
+    motions.push({ num: +m[1], titreEn: tete.replace(/\s*\([^)]+\)$/, ''), auteur: tete.match(/\(([^)]+)\)$/)[1], issue, longueur: fin });
   }
-  fermer();
-  return { presents, votes, rates, parrains };
-}
-
-/** Les séances de la session : { jour, date, page, word }. */
-async function seances() {
-  const vues = new Map();
-  for (let page = 0; page < 12; page++) {
-    const $ = load(await lire(`/documents-proceedings/hansard${page ? `?page=${page}` : ''}`));
-    let autres = false;
-    $('table').each((_, tab) => {
-      const cap = texte($(tab).find('caption').html());
-      const m = cap.match(/(\d+)\w*\s+Assembly,\s*(\d+)\w*\s+Session/i);
-      if (!m) throw new Error(`légende de tableau inconnue : « ${cap} »`);
-      if (+m[1] !== LEGISLATURE || +m[2] !== SESSION) { autres = true; return; }
-      $(tab).find('tbody tr').each((_i, tr) => {
-        const a = $(tr).find('a[href^="/hansard/"]').first().attr('href');
-        const word = $(tr).find('a[href$=".docx"], a[href$=".DOCX"]').attr('href') ?? null;
-        const date = $(tr).find('time').attr('datetime')?.slice(0, 10) ?? null;
-        if (a && date) vues.set(a, { jour: +texte($(tr).find('td').first().html()) || null, date, page: HOTE + a, word: word ? absolue(word) : null });
-      });
-    });
-    if (autres || !$('.pager a[href*="page=' + (page + 1) + '"]').length) break;
-  }
-  return [...vues.values()].sort((a, b) => a.date.localeCompare(b.date) || a.page.localeCompare(b.page));
+  const nominal = /\brecorded vote\b|\b(?:in favour|opposed|abstentions?)\s*[:,]\s*\d+\b/i.exec(corps);
+  return { parrains, motions, voteNominatif: nominal ? ligne(corps.slice(Math.max(0, nominal.index - 200), nominal.index + 200)) : null };
 }
 
 async function main() {
-  const avant = existsSync(SORTIE) ? JSON.parse(readFileSync(SORTIE, 'utf-8')) : { seances: {} };
-  const liste = await seances();
-  if (liste.length < Object.keys(avant.seances).length) throw new Error(`${liste.length} séances contre ${Object.keys(avant.seances).length} hier — on n’écrase pas`);
-  const sorties = { ...avant.seances };
-  const ecrire = () => { mkdirSync('data', { recursive: true }); writeFileSync(SORTIE, JSON.stringify({ source: `${HOTE}/documents-proceedings/hansard`, scrapedAt: new Date().toISOString(), annoncees: liste.length, seances: sorties }, null, 1) + '\n'); };
-  let lues = 0, rates = 0;
-  for (const s of liste) {
-    const cle = s.page.split('/').pop();
-    const c = sorties[cle];
-    if (c && c.word === s.word && c.grammaire === GRAMMAIRE && !c.erreur) continue;
-    if (!s.word) { sorties[cle] = { ...s, erreur: 'pas de fichier Word' }; rates++; continue; }
-    try {
-      sorties[cle] = { ...s, grammaire: GRAMMAIRE, ...lireSeance(paragraphes(await document(s.word))) };
-      lues++;
-    } catch (e) {
-      rates++;
-      if (!c) sorties[cle] = { ...s, erreur: e.message.slice(0, 200) };
-      console.log(`  ${cle} : ${e.message.slice(0, 140)}`);
-      if (/HTTP 429|demandé d'arrêter/.test(e.message)) break;   // le reste au prochain passage
-    }
-    if (lues % 10 === 0) ecrire();
+  const seances = seancesDe(await lire(INDEX));
+  if (!seances.length) throw new Error('aucune séance lue — la page a changé de forme');
+  const garde = lireJson(SORTIE) ?? { seances: {} };
+  let lues = 0;
+  for (const s of seances) {
+    const a = garde.seances[s.date];
+    if (a?.url === s.url && a.grammaire === GRAMMAIRE) continue;
+    if (s.langue === 'iu') { garde.seances[s.date] = { url: s.url, grammaire: GRAMMAIRE, langue: 'iu', parrains: {}, motions: [], voteNominatif: null }; continue; }
+    const r = relever((await pdf(await document(s.url))).text);
+    garde.seances[s.date] = { url: s.url, grammaire: GRAMMAIRE, langue: 'en', ...r }; lues++;
+    writeFileSync(SORTIE, JSON.stringify(garde, null, 1) + '\n');
   }
-  ecrire();
-  const t = Object.values(sorties);
-  console.log(`${liste.length} séances annoncées, ${t.filter((x) => x.votes).length} lues (${lues} ce passage, ${rates} en échec)`);
-  console.log(`  ${t.reduce((n, x) => n + (x.votes?.length ?? 0), 0)} votes par appel nominal sûrs, ${t.reduce((n, x) => n + (x.rates?.length ?? 0), 0)} écartés`);
-  for (const x of t) for (const r of x.rates ?? []) console.log(`    ⚠ ${x.date} — ${r}`);
-  if (t.filter((x) => x.votes).length < liste.length) process.exitCode = 1;
+  garde.source = HOTE + INDEX; garde.scrapedAt = new Date().toISOString();
+  writeFileSync(SORTIE, JSON.stringify(garde, null, 1) + '\n');
+
+  // Une motion peut paraître à deux séances (avis, puis débat) : la dernière issue connue l'emporte.
+  const motions = new Map();
+  for (const [date, s] of Object.entries(garde.seances).sort()) for (const m of s.motions ?? []) {
+    const avant = motions.get(m.num);
+    if (avant?.statut && !m.issue) continue;
+    motions.set(m.num, {
+      num: `${m.num}-${LEGISLATURE}(${SESSION})`, type: 'assemblee', titreEn: m.titreEn, auteurEn: m.auteur,
+      statut: { carried: 'adoptee', defeated: 'rejetee', withdrawn: 'retiree' }[m.issue] ?? null, dateStatut: date, sourceEn: s.url,
+    });
+  }
+  writeFileSync(MOTIONS, JSON.stringify({ source: HOTE + INDEX, motions: [...motions.values()] }, null, 1) + '\n');
+  const parrains = Object.assign({}, ...Object.values(garde.seances).map((s) => s.parrains));
+  console.log(`${seances.length} séances depuis le ${DEBUT_SESSION}, ${lues} lues · parrains ${Object.keys(parrains).length} · motions ${motions.size} (${[...motions.values()].filter((m) => m.statut).length} avec issue)`);
+  const iu = Object.entries(garde.seances).filter(([, s]) => s.langue === 'iu').map(([d]) => d);
+  if (iu.length) console.log(`  en inuktitut seulement, non lues : ${iu.join(', ')}`);
+  const nominatifs = Object.entries(garde.seances).filter(([, s]) => s.voteNominatif && !s.nominatifVu);
+  for (const [d, s] of nominatifs) console.error(`  ⚠ vote nominatif possible le ${d} : ${s.voteNominatif}`);
+  if (nominatifs.length) process.exitCode = 1;
 }
-if (process.argv[2] === '--essai') console.log(JSON.stringify(lireSeance(paragraphes(readFileSync(process.argv[3]))), null, 1));
+if (process.argv[2] === '--essai') for (const p of process.argv.slice(3)) console.log(p, JSON.stringify(relever((await pdf(readFileSync(p))).text), null, 1));
 else main().catch((e) => { console.error('hansard.js :', e.message); process.exitCode = 1; });

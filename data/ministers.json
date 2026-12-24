@@ -1,133 +1,235 @@
 {
- "source": "https://www.ntlegislativeassembly.ca/file/chamber-seating-plan",
- "sourceFr": null,
- "scrapedAt": "2026-12-23T12:00:00.000Z",
- "avis": "Responsabilités lues au plan officiel de la Chambre ; titres français traduits par DossierNWT.",
- "count": 7,
- "crochetsCabinet": 7,
+ "source": "https://www.assembly.nu.ca/members/mla",
+ "sourceFr": "https://www.assembly.nu.ca/fr/members/mla",
+ "scrapedAt": "2026-12-24T08:39:47.515Z",
+ "avis": "Fonctions lues sur la fiche officielle de chaque ministre, dans les deux langues.",
+ "count": 9,
+ "crochetsCabinet": 9,
  "nonJoints": 0,
  "ministers": [
   {
-   "name": "Caitlin Cleveland",
-   "cle": "caitlin cleveland",
-   "slug": "caitlin-cleveland",
-   "role": "Ministre de l’Industrie, du Tourisme et de l’Investissement · Ministre de l’Éducation, de la Culture et de la Formation",
-   "roleEn": "Minister of Industry, Tourism and Investment · Minister of Education, Culture and Employment",
+   "name": "Gwen Healey Akearok",
+   "cle": "gwen akearok",
+   "slug": "gwen-healey-akearok",
+   "role": "Ministre des Services à la famille · Ministre responsable du Collège de l’Arctique du Nunavut · Ministre responsable de la Condition féminine · Ministre responsable du Sans‑abrisme · Ministre responsable de la Réduction de la pauvreté",
+   "roleEn": "Minister of Family Services · Minister responsible for Nunavut Arctic College · Minister responsible for the Status of Women · Minister responsible for Homelessness · Minister responsible for Poverty Reduction",
    "rolesEn": [
-    "Minister of Industry, Tourism and Investment",
-    "Minister of Education, Culture and Employment"
+    "Minister of Family Services",
+    "Minister responsible for Nunavut Arctic College",
+    "Minister responsible for the Status of Women",
+    "Minister responsible for Homelessness",
+    "Minister responsible for Poverty Reduction"
+   ],
+   "rolesFr": [
+    "Ministre des Services à la famille",
+    "Ministre responsable du Collège de l’Arctique du Nunavut",
+    "Ministre responsable de la Condition féminine",
+    "Ministre responsable du Sans‑abrisme",
+    "Ministre responsable de la Réduction de la pauvreté"
    ],
    "premier": false,
    "party": null,
-   "riding": "Kam Lake",
-   "courriel": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/caitlin-cleveland",
+   "riding": "Iqaluit-Manirajak",
+   "courriel": "ghealeyakearok7@gov.nu.ca",
+   "fiche": "https://www.assembly.nu.ca/node/6489",
    "photo": null
   },
   {
-   "name": "Lucy Kuptana",
-   "cle": "lucy kuptana",
-   "slug": "lucy-kuptana",
-   "role": "Ministre responsable d’Habitation TNO · Ministre responsable de la Condition féminine",
-   "roleEn": "Minister Responsible for Housing Northwest Territories · Minister Responsible for the Status of Women",
+   "name": "David Akeeagok",
+   "cle": "david akeeagok",
+   "slug": "david-akeeagok",
+   "role": "Leadeur du gouvernement à la Chambre · Ministre de l’Éducation",
+   "roleEn": "Government House Leader · Minister of Education",
    "rolesEn": [
-    "Minister Responsible for Housing Northwest Territories",
-    "Minister Responsible for the Status of Women"
+    "Government House Leader",
+    "Minister of Education"
+   ],
+   "rolesFr": [
+    "Leadeur du gouvernement à la Chambre",
+    "Ministre de l’Éducation"
    ],
    "premier": false,
    "party": null,
-   "riding": "Nunakput",
-   "courriel": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/lucy-kuptana",
+   "riding": "Iqaluit-Niaqunnguu",
+   "courriel": "dakeeagok7@gov.nu.ca",
+   "fiche": "https://www.assembly.nu.ca/node/9703",
    "photo": null
   },
   {
-   "name": "Jay Macdonald",
-   "cle": "jay macdonald",
-   "slug": "jay-macdonald",
-   "role": "Ministre de l’Environnement et du Changement climatique · Ministre de la Justice · Leader du gouvernement à l’Assemblée",
-   "roleEn": "Minister of Environment and Climate Change · Minister of Justice · Government House Leader",
+   "name": "Janet Pitsiulaaq Brewster",
+   "cle": "janet brewster",
+   "slug": "janet-pitsiulaaq-brewster",
+   "role": "Ministre de la Santé · Ministre responsable de la Prévention du suicide",
+   "roleEn": "Minister of Health · Minister responsible for Suicide Prevention",
    "rolesEn": [
-    "Minister of Environment and Climate Change",
+    "Minister of Health",
+    "Minister responsible for Suicide Prevention"
+   ],
+   "rolesFr": [
+    "Ministre de la Santé",
+    "Ministre responsable de la Prévention du suicide"
+   ],
+   "premier": false,
+   "party": null,
+   "riding": "Iqaluit-Sinaa",
+   "courriel": "jbrewster7@gov.nu.ca",
+   "fiche": "https://www.assembly.nu.ca/node/9716",
+   "photo": null
+  },
+  {
+   "name": "George Hickes",
+   "cle": "george hickes",
+   "slug": "george-hickes",
+   "role": "Vice-première ministre du Nunavut · Ministre de la Justice · Ministre des Transports et de l’Infrastructure du Nunavut · Ministre responsable du Travail · Ministre responsable du Tribunal des droits de la personne",
+   "roleEn": "Deputy Premier of Nunavut · Minister of Justice · Minister of Transportation and Infrastructure Nunavut · Minister responsible for the Labour Standards Board · Minister responsible for the Human Rights Tribunal",
+   "rolesEn": [
+    "Deputy Premier of Nunavut",
     "Minister of Justice",
-    "Government House Leader"
+    "Minister of Transportation and Infrastructure Nunavut",
+    "Minister responsible for the Labour Standards Board",
+    "Minister responsible for the Human Rights Tribunal"
+   ],
+   "rolesFr": [
+    "Vice-première ministre du Nunavut",
+    "Ministre de la Justice",
+    "Ministre des Transports et de l’Infrastructure du Nunavut",
+    "Ministre responsable du Travail",
+    "Ministre responsable du Tribunal des droits de la personne"
    ],
    "premier": false,
    "party": null,
-   "riding": "Thebacha",
-   "courriel": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/jay-macdonald",
+   "riding": "Iqaluit-Tasiluk",
+   "courriel": "ghickes7@gov.nu.ca",
+   "fiche": "https://www.assembly.nu.ca/node/2668",
    "photo": null
   },
   {
-   "name": "Vince McKay",
-   "cle": "vince mckay",
-   "slug": "vince-mckay",
-   "role": "Ministre de l’Infrastructure · Ministre des Affaires municipales et communautaires · Ministre responsable de la Commission de la sécurité au travail et de l’indemnisation des travailleurs · Ministre responsable de la Régie des entreprises de service public",
-   "roleEn": "Minister of Infrastructure · Minister of Municipal and Community Affairs · Minister Responsible for the Workers’ Safety and Compensation Commission · Minister Responsible for the Public Utilities Board",
+   "name": "Cecile Nelvana Lyall",
+   "cle": "cecile lyall",
+   "slug": "cecile-nelvana-lyall",
+   "role": "Ministre responsable de la Société d’habitation du Nunavut",
+   "roleEn": "Minister responsible for the Nunavut Housing Corporation",
    "rolesEn": [
-    "Minister of Infrastructure",
-    "Minister of Municipal and Community Affairs",
-    "Minister Responsible for the Workers’ Safety and Compensation Commission",
-    "Minister Responsible for the Public Utilities Board"
+    "Minister responsible for the Nunavut Housing Corporation"
+   ],
+   "rolesFr": [
+    "Ministre responsable de la Société d’habitation du Nunavut"
    ],
    "premier": false,
    "party": null,
-   "riding": "Hay River South",
-   "courriel": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/vince-mckay",
+   "riding": "Netsilik",
+   "courriel": "clyall7@gov.nu.ca",
+   "fiche": "https://www.assembly.nu.ca/node/9715",
    "photo": null
   },
   {
-   "name": "Denny Rodgers",
-   "cle": "denny rodgers",
-   "slug": "denny-rodgers",
-   "role": "Ministre de la Santé et des Services sociaux",
-   "roleEn": "Minister of Health and Social Services",
+   "name": "John Main",
+   "cle": "john main",
+   "slug": "john-main",
+   "role": "Premier ministre du Nunavut · Ministre de l’Exécutif et Affaires intergouvernementales · Ministre des Finances · Ministre des Affaires autochtones · Ministre responsable de l’Immigration · Ministre responsable du Conseil d’examen des tarifs des services publics · Ministre responsable des Ainés · Ministre responsable de la Commission des alcools et du cannabis du Nunavut · Ministre responsable de l’Office des alcools et du cannabis du Nunavut",
+   "roleEn": "Premier of Nunavut · Minister of Executive and Intergovernmental Affairs · Minister of Finance · Minister responsible for Indigenous Affairs · Minister responsible for Immigration · Minister responsible for the Utility Rates Review Council · Minister responsible for Seniors · Minister responsible for the Nunavut Liquor and Cannabis Commission · Minister responsible for the Nunavut Liquor and Cannabis Board",
    "rolesEn": [
-    "Minister of Health and Social Services"
+    "Premier of Nunavut",
+    "Minister of Executive and Intergovernmental Affairs",
+    "Minister of Finance",
+    "Minister responsible for Indigenous Affairs",
+    "Minister responsible for Immigration",
+    "Minister responsible for the Utility Rates Review Council",
+    "Minister responsible for Seniors",
+    "Minister responsible for the Nunavut Liquor and Cannabis Commission",
+    "Minister responsible for the Nunavut Liquor and Cannabis Board"
    ],
-   "premier": false,
-   "party": null,
-   "riding": "Inuvik Boot Lake",
-   "courriel": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/denny-rodgers",
-   "photo": null
-  },
-  {
-   "name": "R.J. Simpson",
-   "cle": "rj simpson",
-   "slug": "rj-simpson",
-   "role": "Premier ministre · Ministre de l’Exécutif et des Affaires autochtones",
-   "roleEn": "Premier · Minister of Executive and Indigenous Affairs",
-   "rolesEn": [
-    "Premier",
-    "Minister of Executive and Indigenous Affairs"
+   "rolesFr": [
+    "Premier ministre du Nunavut",
+    "Ministre de l’Exécutif et Affaires intergouvernementales",
+    "Ministre des Finances",
+    "Ministre des Affaires autochtones",
+    "Ministre responsable de l’Immigration",
+    "Ministre responsable du Conseil d’examen des tarifs des services publics",
+    "Ministre responsable des Ainés",
+    "Ministre responsable de la Commission des alcools et du cannabis du Nunavut",
+    "Ministre responsable de l’Office des alcools et du cannabis du Nunavut"
    ],
    "premier": true,
    "party": null,
-   "riding": "Hay River North",
-   "courriel": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/rj-simpson",
+   "riding": "Arviat Nord-Whale Cove",
+   "courriel": "jmain7@gov.nu.ca",
+   "fiche": "https://www.assembly.nu.ca/node/6485",
    "photo": null
   },
   {
-   "name": "Caroline Wawzonek",
-   "cle": "caroline wawzonek",
-   "slug": "caroline-wawzonek",
-   "role": "Vice-première ministre · Ministre des Finances · Ministre des Infrastructures stratégiques, de l’Énergie et des Chaînes d’approvisionnement · Ministre responsable de la Société d’énergie des Territoires du Nord-Ouest",
-   "roleEn": "Deputy Premier · Minister of Finance · Minister of Strategic Infrastructure, Energy and Supply Chains · Minister Responsible for the Northwest Territories Power Corporation",
+   "name": "Fred Pedersen",
+   "cle": "fred pedersen",
+   "slug": "fred-pedersen",
+   "role": "Ministre de l’Environnement · Ministre responsable de l’Énergie · Ministre responsable de la Société d’énergie Qulliq",
+   "roleEn": "Minister of Environment · Minister responsible for Energy · Minister responsible for Qulliq Energy Corporation",
    "rolesEn": [
-    "Deputy Premier",
-    "Minister of Finance",
-    "Minister of Strategic Infrastructure, Energy and Supply Chains",
-    "Minister Responsible for the Northwest Territories Power Corporation"
+    "Minister of Environment",
+    "Minister responsible for Energy",
+    "Minister responsible for Qulliq Energy Corporation"
+   ],
+   "rolesFr": [
+    "Ministre de l’Environnement",
+    "Ministre responsable de l’Énergie",
+    "Ministre responsable de la Société d’énergie Qulliq"
    ],
    "premier": false,
    "party": null,
-   "riding": "Yellowknife South",
-   "courriel": null,
-   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/caroline-wawzonek",
+   "riding": "Cambridge Bay",
+   "courriel": "fpedersen@assembly.nu.ca",
+   "fiche": "https://www.assembly.nu.ca/node/9695",
+   "photo": null
+  },
+  {
+   "name": "Craig Simailak",
+   "cle": "craig simailak",
+   "slug": "craig-simailak",
+   "role": "Ministre des Services communautaires · Ministre responsable de la Société de crédit commercial du Nunavut · Ministre responsable de la Société de développement du Nunavut · Ministre responsable des Mines · Ministre responsable du Commerce",
+   "roleEn": "Minister of Community Services · Minister responsible for the Nunavut Business Credit Corporation · Minister responsible for the Nunavut Development Corporation · Minister responsible for Mines · Minister responsible for Trade",
+   "rolesEn": [
+    "Minister of Community Services",
+    "Minister responsible for the Nunavut Business Credit Corporation",
+    "Minister responsible for the Nunavut Development Corporation",
+    "Minister responsible for Mines",
+    "Minister responsible for Trade"
+   ],
+   "rolesFr": [
+    "Ministre des Services communautaires",
+    "Ministre responsable de la Société de crédit commercial du Nunavut",
+    "Ministre responsable de la Société de développement du Nunavut",
+    "Ministre responsable des Mines",
+    "Ministre responsable du Commerce"
+   ],
+   "premier": false,
+   "party": null,
+   "riding": "Baker Lake",
+   "courriel": "csimailak7@gov.nu.ca",
+   "fiche": "https://www.assembly.nu.ca/node/10921",
+   "photo": null
+  },
+  {
+   "name": "Annie Tattuinee",
+   "cle": "annie tattuinee",
+   "slug": "annie-tattuinee",
+   "role": "Ministre des Ressources humaines · Ministre de la Culture et du Patrimoine · Ministre des Langues · Ministre responsable de la Commission de la sécurité au travail et de l’indemnisation des travailleurs",
+   "roleEn": "Minister of Human Resources · Minister of Culture and Heritage · Minister of Languages · Minister responsible for the Workers’ Safety and Compensation Commission",
+   "rolesEn": [
+    "Minister of Human Resources",
+    "Minister of Culture and Heritage",
+    "Minister of Languages",
+    "Minister responsible for the Workers’ Safety and Compensation Commission"
+   ],
+   "rolesFr": [
+    "Ministre des Ressources humaines",
+    "Ministre de la Culture et du Patrimoine",
+    "Ministre des Langues",
+    "Ministre responsable de la Commission de la sécurité au travail et de l’indemnisation des travailleurs"
+   ],
+   "premier": false,
+   "party": null,
+   "riding": "Rankin Inlet Sud",
+   "courriel": "atattuinee7@gov.nu.ca",
+   "fiche": "https://www.assembly.nu.ca/node/6495",
    "photo": null
   }
  ]

@@ -22,7 +22,7 @@ import * as cheerio from 'cheerio';
 import { PAGES_EN } from './pages-en.js';
 import { SEGMENTS_EN, enAnglais, corrigerAdresses } from './adresses-en.js';
 
-const SITE = 'https://dossiernwt.ca';
+const SITE = 'https://dossiernunavut.ca';
 const DOSSIER = 'en';
 
 // « index.html » → « / », « ministres/susan-holt.html » → « /ministres/susan-holt ».
@@ -108,7 +108,7 @@ export function construirePagesAnglaises() {
     $('#mapleFlip').attr('title', 'Go to the federal site: DossierCanada').attr('aria-label', 'Go to the federal site: DossierCanada');
     $('#backToTop').attr('title', 'Back to top').attr('aria-label', 'Back to top');
     $('nav.footer-nav').attr('aria-label', 'Site map');
-    $('.ticker-text').html('● DossierNWT — independent citizen site · real public data&nbsp;&nbsp;&nbsp;');
+    $('.ticker-text').html('● DossierNunavut — independent citizen site · real public data&nbsp;&nbsp;&nbsp;');
     $('#accountStatusNote').text('Sign in to sync the ministers, MLAs and bills you follow across devices.');
     $('#magicLinkBtn').text('Send me a sign-in link');
     if (en['footer.left']) $('#footerLeft').text(en['footer.left']);

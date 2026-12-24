@@ -1,0 +1,277 @@
+{
+ "seances": {
+  "2026-05-21": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-05/20260521_Blues_English_0.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-05-22": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-05/20260522_Blues_English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-05-25": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-05/20260525_Blues_English_0.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {
+    "1": "John Main",
+    "2": "John Main",
+    "3": "George Hickes",
+    "4": "John Main"
+   },
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-05-26": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260526_Blues_English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-05-27": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260527_Blues_English_1.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-05-28": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260528_Blues_English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-05-29": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260529_Blues_English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-06-01": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260601_Blues_English_1.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-06-02": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260602_Blues_English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-06-03": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260603_Blues_English_0.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-06-04": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260604_Blues_English_0.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-06-05": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260605_Blues_English_0.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-06-08": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260608_Blues_English_0.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [
+    {
+     "num": 2,
+     "titreEn": "Extended Adjournment",
+     "auteur": "Taqtu",
+     "issue": "carried",
+     "longueur": 445
+    },
+    {
+     "num": 3,
+     "titreEn": "Legislative Assembly Appointments",
+     "auteur": "Porter",
+     "issue": null,
+     "longueur": 93
+    }
+   ],
+   "voteNominatif": null
+  },
+  "2026-06-09": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260609_Blues_English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-06-10": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260610_Blues_English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-06-11": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-06/20260611_Blues_English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-10-22": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-10/20261022_Blues_%20English_0.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [
+    {
+     "num": 5,
+     "titreEn": "Legislative Assembly Appointments",
+     "auteur": "Porter",
+     "issue": "carried",
+     "longueur": 623
+    }
+   ],
+   "voteNominatif": null
+  },
+  "2026-10-23": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-11/20261023_Blues_%20English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {
+    "5": "John Main",
+    "6": "John Main",
+    "7": "John Main",
+    "8": "John Main",
+    "9": "John Main",
+    "10": "John Main",
+    "11": "John Main",
+    "12": "John Main",
+    "13": "John Main",
+    "14": "Brewster",
+    "15": "David Akeeagok"
+   },
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-10-26": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-11/20261026_Blues_%20English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-10-27": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-10/20261027_Blues_English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-10-28": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-10/20261028_Blues_English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-10-29": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-10/20261029_Blues_English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-10-30": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-11/20261030_Blues_English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-11-02": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-11/20261102_Blues_Inuktitut_0.pdf",
+   "grammaire": 1,
+   "langue": "iu",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-11-03": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-11/20261103_Blues_English_0.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-11-04": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-11/20261104_Blues_English.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [],
+   "voteNominatif": null
+  },
+  "2026-11-05": {
+   "url": "https://www.assembly.nu.ca/sites/default/files/2026-11/20261105_Blues_English_0.pdf",
+   "grammaire": 1,
+   "langue": "en",
+   "parrains": {},
+   "motions": [
+    {
+     "num": 6,
+     "titreEn": "Legislative Assembly Appointments and Revocations",
+     "auteur": "Taqtu",
+     "issue": "carried",
+     "longueur": 92
+    },
+    {
+     "num": 7,
+     "titreEn": "Extended Adjournment",
+     "auteur": "Taqtu",
+     "issue": "carried",
+     "longueur": 242
+    }
+   ],
+   "voteNominatif": null
+  }
+ },
+ "source": "https://www.assembly.nu.ca/hansard",
+ "scrapedAt": "2026-12-24T08:44:55.986Z"
+}

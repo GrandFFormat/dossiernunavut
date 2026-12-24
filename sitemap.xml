@@ -2,157 +2,368 @@
 <!-- Écrit par scripts/build-section-pages.js (PAGES, puis VILLES et PAGES_VILLE) : ne pas modifier à la main. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://dossiernwt.ca/</loc>
+    <loc>https://dossiernunavut.ca/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/en/</loc>
+    <loc>https://dossiernunavut.ca/en/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/ministres</loc>
+    <loc>https://dossiernunavut.ca/ministres</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/en/ministers</loc>
+    <loc>https://dossiernunavut.ca/en/ministers</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/represente-ta-ville</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://dossiernunavut.ca/projets-de-loi</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/bills</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/represente-ta-ville</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/en/represent-your-city</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://dossiernunavut.ca/en/represent-your-city</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/lexique</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://dossiernunavut.ca/lexique</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/en/glossary</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://dossiernunavut.ca/en/glossary</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/regles</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://dossiernunavut.ca/regles</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/en/rules</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://dossiernunavut.ca/en/rules</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/benevoles</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://dossiernunavut.ca/benevoles</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/en/volunteers</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://dossiernunavut.ca/en/volunteers</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/sources</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://dossiernunavut.ca/sources</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/en/sources</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://dossiernunavut.ca/en/sources</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
-
   <url>
-    <loc>https://dossiernwt.ca/ministres/r-j-simpson</loc>
+    <loc>https://dossiernunavut.ca/projets-de-loi/15-7-2</loc>
+    <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/en/ministers/r-j-simpson</loc>
+    <loc>https://dossiernunavut.ca/en/bills/15-7-2</loc>
+    <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/ministres/caitlin-cleveland</loc>
+    <loc>https://dossiernunavut.ca/projets-de-loi/14-7-2</loc>
+    <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/en/ministers/caitlin-cleveland</loc>
+    <loc>https://dossiernunavut.ca/en/bills/14-7-2</loc>
+    <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/ministres/lucy-kuptana</loc>
+    <loc>https://dossiernunavut.ca/projets-de-loi/13-7-2</loc>
+    <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/en/ministers/lucy-kuptana</loc>
+    <loc>https://dossiernunavut.ca/en/bills/13-7-2</loc>
+    <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/ministres/jay-macdonald</loc>
+    <loc>https://dossiernunavut.ca/projets-de-loi/12-7-2</loc>
+    <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/en/ministers/jay-macdonald</loc>
+    <loc>https://dossiernunavut.ca/en/bills/12-7-2</loc>
+    <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/ministres/vince-mckay</loc>
+    <loc>https://dossiernunavut.ca/projets-de-loi/11-7-2</loc>
+    <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/en/ministers/vince-mckay</loc>
+    <loc>https://dossiernunavut.ca/en/bills/11-7-2</loc>
+    <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/ministres/denny-rodgers</loc>
+    <loc>https://dossiernunavut.ca/projets-de-loi/10-7-2</loc>
+    <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/en/ministers/denny-rodgers</loc>
+    <loc>https://dossiernunavut.ca/en/bills/10-7-2</loc>
+    <lastmod>2026-11-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/ministres/caroline-wawzonek</loc>
+    <loc>https://dossiernunavut.ca/projets-de-loi/9-7-2</loc>
+    <lastmod>2026-10-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://dossiernwt.ca/en/ministers/caroline-wawzonek</loc>
+    <loc>https://dossiernunavut.ca/en/bills/9-7-2</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/projets-de-loi/8-7-2</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/bills/8-7-2</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/projets-de-loi/7-7-2</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/bills/7-7-2</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/projets-de-loi/6-7-2</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/bills/6-7-2</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/projets-de-loi/5-7-2</loc>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/bills/5-7-2</loc>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/projets-de-loi/4-7-2</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/bills/4-7-2</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/projets-de-loi/3-7-2</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/bills/3-7-2</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/projets-de-loi/2-7-2</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/bills/2-7-2</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/projets-de-loi/1-7-2</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/bills/1-7-2</loc>
+    <lastmod>2026-06-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/ministres/john-main</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/ministers/john-main</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/ministres/gwen-healey-akearok</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/ministers/gwen-healey-akearok</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/ministres/david-akeeagok</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/ministers/david-akeeagok</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/ministres/janet-pitsiulaaq-brewster</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/ministers/janet-pitsiulaaq-brewster</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/ministres/george-hickes</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/ministers/george-hickes</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/ministres/cecile-nelvana-lyall</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/ministers/cecile-nelvana-lyall</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/ministres/fred-pedersen</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/ministers/fred-pedersen</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/ministres/craig-simailak</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/ministers/craig-simailak</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/ministres/annie-tattuinee</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://dossiernunavut.ca/en/ministers/annie-tattuinee</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

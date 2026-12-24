@@ -1,54 +1,52 @@
-// Les 19 député·e·s et le Conseil exécutif des Territoires du Nord-Ouest (23 déc. 2026).
+// Les 22 député·e·s, la présidence et le Conseil exécutif du Nunavut (24 déc. 2026).
 //
-// LA LISTE. /meet-members/all arrive vide (le contenu n'est pas dans le HTML). La liste des membres EN
-// POSTE vient donc du plan de la Chambre (/file/chamber-seating-plan, PDF officiel : chaque siège, son
-// nom et sa circonscription). Les adresses des fiches viennent du sitemap officiel, qui mêle membres
-// en poste et anciens : on ne garde que les personnes nommées au plan.
-// LE CONTRÔLE. La circonscription lue sur la fiche doit être aussi au plan, et le nombre de membres ne
-// peut pas tomber d'un passage à l'autre sans arrêter le scraper.
-// LES MINISTRES. Les responsabilités viennent de la fiche (« Minister of … »). Le plan de la Chambre
-// les donne aussi ; quand les deux diffèrent, la fiche du scraper le signale dans son journal.
-// PAS DE PARTIS : gouvernement de consensus. PAS DE COURRIELS : la source les brouille contre les robots.
+// LA LISTE. /members/mla, en anglais et en français : quatre groupes (présidence, premier ministre,
+// Cabinet, député·e·s), chacun avec le nom, la circonscription et l'adresse de la fiche.
+// LA FICHE. /node/N et /fr/node/N : fonctions officielles dans les deux langues, téléphone, courriel.
+// LE CONTRÔLE. 22 sièges (loi électorale) : au-delà, ou deux personnes pour une circonscription, on
+// n'écrit rien. La liste française doit compter les mêmes fiches que l'anglaise.
+// PAS DE PARTIS : gouvernement de consensus. PAS DE PHOTOS : on ne les copie pas tant que le greffe ne
+// l'a pas confirmé (la permission de reproduire est écrite sous la liste des projets de loi seulement).
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { load } from 'cheerio';
-import { lire, texte, plierNom, cleNom, cleCirco, absolue, HOTE } from './nt-commun.js';
-import { titresFr } from './titres-ministres.js';
-const pdfParse = createRequire(import.meta.url)('pdf-parse/lib/pdf-parse.js');
+import { lire, texte, plierNom, cleNom, cleCirco, absolue, apostropheFr, HOTE } from './nu-commun.js';
 
-const PLAN = '/file/chamber-seating-plan';
+const LISTE = '/members/mla';
 const IDS_PATH = 'data/deputes-ids.json';
-const PROFILS = 'data/deputes-profils.json';
-const TITRE_EXECUTIF = /^(Premier|Deputy Premier|Minister|Government House Leader|Attorney General)\b/i;
+const SIEGES = 22;
+const sansHonorable = (n) => n.replace(/^(The\s+)?Hon(ourable|\.)\s+/i, '').replace(/^L[’']honorable\s+/i, '').trim();
 
-/** Les fiches que le sitemap annonce : slug → adresse. */
-async function fichesDuSitemap() {
-  const index = await lire('/sitemap.xml');
-  const pages = [...index.matchAll(/sitemap\.xml\?page=(\d+)/g)].map((m) => m[1]);
-  const slugs = new Set();
-  for (const p of pages) {
-    const xml = await lire(`/sitemap.xml?page=${p}`);
-    for (const m of xml.matchAll(/ntlegislativeassembly\.ca\/meet-members\/mla\/([a-z0-9-]+)</g)) slugs.add(m[1]);
-  }
-  return [...slugs];
-}
-
-function lireProfil(html) {
+/** Une page de liste : [{ groupe, nom, circo, node }]. */
+function lireListe(html) {
   const $ = load(html);
-  const nom = texte($('h1').first().html());
-  const riding = texte($('.contact-sidebar .field--name-field-constituency').first().html());
-  // Les titres : l'intertitre de la biographie et la ligne « Minister » de la barre de côté.
-  const corps = $('.field--name-body');
-  const h3 = corps.find('h2, h3').map((i, e) => $(e).html().split(/<br\s*\/?>/i).map(texte)).get().filter(Boolean);
-  const cote = texte($('.field--name-field-supplementary-info').first().html());
-  const tel = texte($('.field--name-field-phone-number a[href^="tel:"]').first().html()) || null;
-  const poste = texte($('.field--name-field-phone-extension .field__item').first().html()) || null;
-  const photo = $('.field--name-field-picture img').first().attr('src') || null;
-  return { nom, riding, intertitres: h3, cote: cote || null, telephone: tel ? tel + (poste ? `, poste ${poste}` : '') : null, photo: photo ? absolue(photo) : null };
+  const gens = [];
+  let groupe = null;
+  $('.view-member .view-content').children().each((_, e) => {
+    if (e.tagName === 'h3') { groupe = texte($(e).html()); return; }
+    const node = ($(e).find('a[href*="/node/"]').first().attr('href') || '').match(/\/node\/(\d+)$/)?.[1];
+    const nom = texte($(e).find('.views-field-field-member-name').html());
+    const circo = texte($(e).find('.views-field-field-member-mla .field-content').html());
+    if (node && nom) gens.push({ groupe, nom: sansHonorable(nom), circo, node: +node });
+  });
+  return gens;
 }
 
-function attribuerIds(deputes) {   // table APPEND-ONLY : les votes y sont liés, ne jamais renuméroter
+function lireFiche(html) {
+  const $ = load(html);
+  const lignes = (s) => $(s).find('.field__item').map((_, e) => $(e).html().split(/<br\s*\/?>|<\/p>/i).map(texte)).get().filter(Boolean);
+  const bureau = lignes('.field--name-field-member-legislative').join(' ');
+  const comte = lignes('.field--name-field-member-constituency').join(' ');
+  const courriel = (t) => t.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/)?.[0] ?? null;
+  return {
+    nom: sansHonorable(texte($('h1').first().html())),
+    postes: lignes('.field--name-field-member-duties').map((p) => p.replace(/[;,.]+$/, '')),
+    telephone: bureau.match(/\(\d{3}\)\s*\d{3}-\d{4}/)?.[0] ?? null,
+    courriel: courriel(bureau) ?? courriel(comte),
+  };
+}
+
+function attribuerIds(deputes) {   // table APPEND-ONLY : les votes y seraient liés, ne jamais renuméroter
   const table = existsSync(IDS_PATH) ? JSON.parse(readFileSync(IDS_PATH, 'utf-8')) : {};
   let max = Math.max(0, ...Object.values(table));
   for (const d of deputes) d.assnatId = (table[d.slug] ??= ++max);
@@ -57,74 +55,61 @@ function attribuerIds(deputes) {   // table APPEND-ONLY : les votes y sont liés
 
 async function main() {
   mkdirSync('data', { recursive: true });
-  const planBrut = (await pdfParse(await lire(PLAN, { binaire: true }))).text;
-  const plan = plierNom(planBrut.replace(/\./g, ''));
-  const planColle = cleCirco(planBrut);
-  const slugs = await fichesDuSitemap();
-  // Les ancien·ne·s de cette législature : leurs votes comptent encore. Ajouté·e·s à la main, avec la source.
-  const ANCIENS = { 'lesa-semmler': { jusquAu: '2026-09-17', source: `${HOTE}/news/mataya-gillis-sworn-member-inuvik-twin-lakes` } };
-  const depuis = { 'mataya-gillis': '2026-12-04' };   // assermentation, même source
-  const enPoste = slugs.filter((s) => plan.includes(s.replace(/-/g, ' ')));
+  const en = lireListe(await lire(LISTE));
+  const fr = new Map(lireListe(await lire(`/fr${LISTE}`)).map((p) => [p.node, p]));
+  if (!en.length || en.length > SIEGES) throw new Error(`${en.length} personnes lues pour ${SIEGES} sièges — la page a changé de forme`);
+  if (fr.size !== en.length) throw new Error(`${en.length} personnes en anglais, ${fr.size} en français`);
+  if (new Set(en.map((p) => cleCirco(p.circo))).size !== en.length) throw new Error('deux personnes pour une même circonscription — on n’écrit rien');
+  const presidence = en.filter((p) => /^Speaker/i.test(p.groupe));
+  const premier = en.filter((p) => /^Premier/i.test(p.groupe));
+  const cabinet = en.filter((p) => /^Cabinet/i.test(p.groupe));
+  if (premier.length !== 1 || !cabinet.length || presidence.length > 1) throw new Error('présidence, premier ministre ou Cabinet illisibles — on n’écrit rien');
+  const executif = new Set([...premier, ...cabinet].map((p) => p.node));
 
-  const profils = existsSync(PROFILS) ? JSON.parse(readFileSync(PROFILS, 'utf-8')) : { profils: {} };
-  const rates = [];
-  for (const s of [...enPoste, ...Object.keys(ANCIENS)]) {
-    try { profils.profils[s] = { ...lireProfil(await lire(`/meet-members/mla/${s}`)), luLe: new Date().toISOString() }; }
-    catch (e) { rates.push(s); console.log(`  ${s} : ${e.message.slice(0, 110)}`); }
-  }
-  profils.source = `${HOTE}/meet-members/all`; profils.scrapedAt = new Date().toISOString();
-  writeFileSync(PROFILS, JSON.stringify(profils, null, 1) + '\n');
-
-  const fiche = (s) => {
-    const p = profils.profils[s];
-    if (!p) throw new Error(`${s} : au plan de la Chambre, mais sa fiche n'a jamais été lue`);
-    const titres = [...p.intertitres, ...(p.cote || '').split(/,\s*(?=Minister|Premier|Government|Deputy)/)].map((t) => t.trim()).filter(Boolean);
+  const deputes = [];
+  for (const p of en) {
+    const f = lireFiche(await lire(`/node/${p.node}`));
+    if (cleNom(f.nom) !== cleNom(p.nom)) throw new Error(`/node/${p.node} : la liste dit « ${p.nom} », la fiche « ${f.nom} »`);
+    const estMinistre = executif.has(p.node);
+    const f2 = estMinistre ? lireFiche(await lire(`/fr/node/${p.node}`)) : null;
     const mots = p.nom.split(' ');
-    return {
-      name: p.nom, officiel: `${mots.slice(1).join(' ')}, ${mots[0]}`, cle: cleNom(p.nom),
-      riding: p.riding, ridingEn: p.riding, region: null,
+    deputes.push({
+      name: p.nom, officiel: `${mots.at(-1)}, ${mots.slice(0, -1).join(' ')}`, cle: cleNom(p.nom),
+      riding: apostropheFr(fr.get(p.node)?.circo || p.circo).replace(/\s+-\s+/g, '-'), ridingEn: p.circo, region: null,
       party: null, partyFull: null, partyFullEn: null,
-      fiche: `${HOTE}/meet-members/mla/${s}`, ficheFr: `${HOTE}/fr/meet-members/mla/${s}`, slug: s,
-      photo: null,                    // « All rights reserved » : on lie la photo officielle, on ne la copie pas
-      photoOfficielle: p.photo, courriel: null, telephone: p.telephone,
-      postes: titres.filter((t) => TITRE_EXECUTIF.test(t)), cabinet: false,
-      ...(titres.some((t) => /^Speaker$/i.test(t)) ? { role: 'speaker' } : {}),
-      ...(depuis[s] ? { depuis: depuis[s] } : {}),
-    };
-  };
-  const deputes = enPoste.map(fiche).sort((a, b) => a.officiel.localeCompare(b.officiel));
-  for (const d of deputes) {
-    d.cabinet = d.postes.length > 0;
-    if (!planColle.includes(cleCirco(d.riding))) console.log(`  ⚠ ${d.name} : la circonscription « ${d.riding} » n'est pas au plan de la Chambre`);
+      fiche: `${HOTE}/node/${p.node}`, ficheFr: `${HOTE}/fr/node/${p.node}`, slug: plierNom(p.nom).replace(/ /g, '-'),
+      photo: null, courriel: f.courriel, telephone: f.telephone,
+      postes: estMinistre ? f.postes : [], postesFr: f2 ? f2.postes.map(apostropheFr) : [], cabinet: estMinistre, premier: premier[0].node === p.node,
+      ...(presidence[0]?.node === p.node ? { role: 'speaker' } : {}),
+    });
+    if (estMinistre && !f.postes.length) console.log(`  ⚠ ${p.nom} : au Cabinet, aucune fonction sur sa fiche`);
+    if (f2 && f2.postes.length !== f.postes.length) console.log(`  ⚠ ${p.nom} : ${f.postes.length} fonctions en anglais, ${f2.postes.length} en français`);
   }
-  const anciens = Object.entries(ANCIENS).map(([s, x]) => ({ ...fiche(s), postes: [], cabinet: false, ...x }));
-  const circos = new Set(deputes.map((d) => cleCirco(d.riding)));
-  if (circos.size !== deputes.length) throw new Error('deux membres en poste pour une même circonscription — on n’écrit rien');
+  deputes.sort((a, b) => a.officiel.localeCompare(b.officiel));
   const ancien = existsSync('data/deputes.json') ? JSON.parse(readFileSync('data/deputes.json', 'utf-8')) : null;
   if (ancien && deputes.length < ancien.count - 2) throw new Error(`${deputes.length} membres contre ${ancien.count} hier — on n’écrase pas`);
-  attribuerIds([...deputes, ...anciens]);
+  attribuerIds(deputes);
 
+  const luLe = new Date().toISOString();
   writeFileSync('data/deputes.json', JSON.stringify({
-    source: HOTE + PLAN, sourceFr: null, scrapedAt: new Date().toISOString(),
-    sieges: 19, siegesVerifie: deputes.length === 19,
-    avis: 'Membres en poste lus au plan de la Chambre et sur leur fiche officielle (ntlegislativeassembly.ca). Gouvernement de consensus : aucun parti. Les courriels sont protégés contre les robots par la source ; ils se lisent sur la fiche officielle.',
-    count: deputes.length, parParti: {}, deputes, anciens,
+    source: HOTE + LISTE, sourceFr: `${HOTE}/fr${LISTE}`, scrapedAt: luLe, sieges: SIEGES, siegesVerifie: deputes.length === SIEGES,
+    avis: 'Liste et fiches officielles de l’Assemblée législative du Nunavut (assembly.nu.ca), lues en anglais et en français. Gouvernement de consensus : aucun parti.',
+    count: deputes.length, parParti: {}, deputes, anciens: [],
   }, null, 1) + '\n');
   writeFileSync('data/deputes-contacts.json', JSON.stringify({
-    source: `${HOTE}/meet-members/all`, scrapedAt: new Date().toISOString(),
-    note: 'Téléphone du bureau, tel que publié sur la fiche officielle. Aucun courriel : la source les protège contre les robots.',
-    count: deputes.length, contacts: deputes.map((d) => ({ name: d.name, email: null, telephone: d.telephone, fiche: d.fiche })),
+    source: HOTE + LISTE, scrapedAt: luLe, note: 'Courriel et téléphone du bureau à l’Assemblée, tels que publiés sur la fiche officielle.',
+    count: deputes.length, contacts: deputes.map((d) => ({ name: d.name, email: d.courriel, telephone: d.telephone, fiche: d.fiche })),
   }, null, 1) + '\n');
-  const ministers = deputes.filter((d) => d.cabinet && d.role !== 'speaker').map((d) => ({
-    name: d.name, cle: d.cle, slug: d.slug, role: titresFr(d.postes), roleEn: d.postes.join(' · '), rolesEn: d.postes,
-    premier: d.postes.some((p) => /^Premier\b/i.test(p)), party: null, riding: d.riding, courriel: null, fiche: d.fiche, photo: null,
+  const ministers = deputes.filter((d) => d.cabinet).map((d) => ({
+    name: d.name, cle: d.cle, slug: d.slug, role: d.postesFr.join(' · ') || null, roleEn: d.postes.join(' · '), rolesEn: d.postes, rolesFr: d.postesFr,
+    premier: d.premier, party: null, riding: d.riding, courriel: d.courriel, fiche: d.fiche, photo: null,
   }));
   writeFileSync('data/ministers.json', JSON.stringify({
-    source: `${HOTE}/meet-members/premier-and-ministers`, sourceFr: null, scrapedAt: new Date().toISOString(),
-    avis: 'Responsabilités lues sur la fiche officielle de chaque ministre (ntlegislativeassembly.ca), en anglais.',
+    source: HOTE + LISTE, sourceFr: `${HOTE}/fr${LISTE}`, scrapedAt: luLe,
+    avis: 'Fonctions lues sur la fiche officielle de chaque ministre, dans les deux langues.',
     count: ministers.length, crochetsCabinet: ministers.length, nonJoints: 0, ministers,
   }, null, 1) + '\n');
-  console.log(`${deputes.length} membres en poste (${rates.length} fiche(s) refusée(s)), ${ministers.length} au Conseil exécutif, présidence : ${deputes.find((d) => d.role === 'speaker')?.name ?? '⚠ introuvable'}`);
-  for (const d of deputes) console.log(`  ${d.name} · ${d.riding} · ${d.postes.join(' | ')}`);
+  console.log(`${deputes.length}/${SIEGES} sièges, ${ministers.length} au Conseil exécutif, présidence : ${deputes.find((d) => d.role === 'speaker')?.name ?? '⚠ vacante'}`);
+  for (const d of deputes) console.log(`  ${d.name} · ${d.riding} · ${d.courriel ?? '—'} · ${d.postesFr.join(' | ')}`);
 }
 main().catch((e) => { console.error('deputes.js :', e.message); process.exit(1); });

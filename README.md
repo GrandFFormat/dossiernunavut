@@ -1,68 +1,62 @@
-# DossierNWT
+# DossierNunavut
 
-Site citoyen **non officiel** sur l'Assemblée législative des Territoires du Nord-Ouest.
+Site citoyen **non officiel** sur l'Assemblée législative du Nunavut.
 Rien à construire pour l'hébergeur : les pages et les données allégées sont dans le dépôt.
 
-Copie de **DossierNovaScotia**. Français par défaut, anglais sous `/en/`.
+Copie de **DossierNBrunswick**, avec la couche « gouvernement de consensus » de **DossierNWT**.
+Français par défaut, anglais sous `/en/`. Pas de traduction automatique en langue inuite.
 
-## État au 23 décembre 2026
+## Ce que l'Assemblée publie et ce que les scrapers lisent
 
-- **Affiché** : les 19 député·e·s et les 7 membres du Conseil exécutif, tirés du plan officiel de la Chambre
-  (`data/saisie/plan-chambre.json`, écrit dans les données par `node scrapers/plan-chambre.js`, sans réseau).
-- **Pas encore relevé** : projets de loi, votes, courriels. Le site de l'Assemblée a répondu 429 ; la lecture est
-  arrêtée (`data/cache/pause.json`). Aucune donnée partielle n'est publiée.
-- **Titres français des ministres** : traduits par DossierNWT (`scrapers/titres-ministres.js`), pas officiels.
-- **Pages vides** : dans `gabarit.html`, `<!--SI:bills-->…<!--/SI:bills-->` ne sort que si la donnée existe,
-  `<!--SANS:bills-->…<!--/SANS:bills-->` que si elle manque (aussi `votes`, `lois`, `news`). Une page vide est en
-  `noindex` et hors du sitemap. Tout se rallume seul quand les données arrivent.
-- **Courriels du site** : aucun cron dans `vercel.json`. À remettre quand il y aura des projets de loi :
-  `/api/infolettre-envoi` (`0 14 * * *`) et `/api/weekly-digest` (`0 16 * * 1`).
-
-## Ce que l'Assemblée publie et ce que les scrapers savent lire
-
-| Donnée | Source | État |
+| Donnée | Source (assembly.nu.ca) | État |
 |---|---|---|
-| Député·e·s | plan de la Chambre (PDF) et fiche de chaque personne | lisible |
-| Courriels | masqués contre les robots sur le site officiel | **jamais lus** ; lien vers la fiche |
-| Photos | site officiel, tous droits réservés | lien seulement |
-| Projets de loi et étapes datées | `/documents-proceedings/bills` et la fiche de chacun | lisible |
-| Titre français | couverture du PDF bilingue | lisible (`scrapers/textes.js`) |
-| Parrain ou marraine | Hansard de la première lecture | lisible |
-| Votes nominatifs | Hansard, titre « Recorded Vote » | lisible ; un total qui ne concorde pas = vote écarté |
-| Résumés IA, « En bref » | texte officiel anglais | scripts prêts, jamais lancés |
-| Motions (« Quoi de neuf ») | aucun scraper | bande masquée |
-| Pétitions en ligne | n'existent pas | rien |
+| Député·e·s, ministres, courriels | `/members/mla` et `/fr/members/mla`, puis chaque fiche | lisible, dans les deux langues |
+| Photos | mêmes fiches | **pas copiées** : à confirmer avec le greffe |
+| Projets de loi et étapes datées | `/bills-and-legislation` et `/fr/bills-and-legislation` | lisible |
+| Résumé officiel bilingue | première ou deuxième page du PDF de chaque projet | lisible, repris mot pour mot |
+| « En bref » | écrit par IA à partir du résumé officiel | `data/bills-enbref.json` |
+| Parrain ou marraine | Hansard de la première lecture (`/hansard`, « Blues » non révisés) | lisible |
+| Motions (« Quoi de neuf ») | intertitres du même Hansard | lisible |
+| Votes nominatifs | Hansard | **aucun trouvé** : main levée. `hansard.js` échoue exprès s'il en paraît un |
+| Projets de la 1re session | `/bills-and-legislation/passed` répond 404 | absents |
+| Lois adoptées (« Loi + ») | nunavutlegislation.ca | **jamais lu** : son robots.txt interdit les outils d'IA |
 
-Le site officiel dit « All rights reserved » et ne donne aucune condition de réutilisation :
-la question est à poser au greffe.
+## Les conditions d'utilisation
 
-## Les règles propres aux T.N.-O.
+Sous la liste des projets de loi (lu le 24 décembre 2026) : « The material on this site may be reproduced, in whole
+or in part and by any means, without further permission from the Office of the Legislative Assembly. » Il ne faut pas
+laisser croire que l'Assemblée répond de l'exactitude, ni qu'elle appuie le site. La page `/regles` et le pied de page
+le disent.
 
-- **Aucun parti.** Gouvernement de consensus : Conseil exécutif, député·e·s ordinaires, présidence.
-- **10 secondes entre deux lectures.** Le site a répondu 429 à 2-3 secondes. Au premier refus répété,
-  `scrapers/nt-commun.js` s'arrête.
-- La source affiche « Current step: Committee Review » sur tous les projets, même sanctionnés : ignoré.
-- Dans la liste, la date de « Committee Review » est celle du **renvoi** au comité.
-- La personne qui remplace quelqu'un en cours de mandat a `depuis`, l'ancienne `jusquAu`
-  (`data/deputes.json`, `anciens`) : un vote va à qui siégeait ce jour-là.
+## Les règles propres au Nunavut
+
+- **Aucun parti.** Gouvernement de consensus : Conseil exécutif, député·e·s, présidence.
+- **10 secondes entre deux lectures**, une à la fois. Au premier 429, tout s'arrête (`data/cache/pause.json`).
+- La liste ne dit pas la session : elle est lue sur la couverture. **Nouvelle session** : `bills.js` refuse d'écrire et
+  le dit ; mettre `LEGISLATURE`, `SESSION` et `DEBUT_SESSION` à jour dans `scrapers/nu-commun.js`.
+- Les titres sont imprimés en majuscules : `titreFr()` et `titreEn()` remettent la casse, sans changer un mot. Un nom
+  propre nouveau s'ajoute à `NOMS_PROPRES`.
+- Un projet de crédits ne passe pas en comité permanent : la case vide est normale.
+- **Loi +** : ne jamais la remplir à partir du projet déposé, seulement du texte adopté.
+
+## Pages vides
+
+Dans `gabarit.html`, `<!--SI:bills-->…<!--/SI:bills-->` ne sort que si la donnée existe, `<!--SANS:bills-->` que si elle
+manque (aussi `votes`, `lois`, `news`). Une page vide est en `noindex` et hors du sitemap. Tout se rallume seul.
 
 ## Ordre de lecture
 
-`deputes` → `hansard` → `bills` → `textes` → résumés → En bref → `votes` → pages (`npm run refresh`).
+`deputes` → `hansard` → `bills` → « En bref » → pages (`npm run refresh`). Une semaine sans nouveauté : environ 35 lectures.
 
-## Couleurs
+## Couleur et drapeaux
 
-Accent `#006C9E`, foncé `#003F5E`, pâles `#D3EBF6` et `#16343F`, accent sombre `#6FBFE6`.
-
-## Drapeaux (bascule de langue et affiche de l'accueil)
-
-- Anglais : drapeau des T.N.-O., `commun/drapeau-tno.svg` (Wikimedia Commons, *Flag of the Northwest Territories.svg*,
-  domaine public ; Commons signale que l'usage d'insignes officiels peut être encadré par d'autres lois).
-- Français : drapeau franco-ténois, `commun/drapeau-franco-tenois.svg` (Wikimedia Commons, *Flag of the FrancoTenois.svg*,
-  versé au domaine public par son auteur). `commun/affiche-franco-tenoise.svg` est le même, recadré en 2:1.
+Un seul accent : le violet `#6B2D8C` (pâle `#EBDDF3`, sur fond sombre `#CFA3E6`), celui de la saxifrage, fleur officielle.
+`node scripts/fabriquer-images.mjs` refait l'icône et l'image de partage. L'affiche de l'accueil est un drapeau : celui du
+Nunavut en anglais (domaine public), le franco-nunavois en français (Marc pasquin, **CC BY-SA 3.0, crédit obligatoire** :
+il est dans `/sources`).
 
 ## Avant la mise en ligne
 
-Dépôt GitHub, projet Vercel et variables, `scripts/supabase-tno.sql` puis
-`scripts/supabase-nt-vues-projets.sql`, domaine, admin de DossierQuébec, Search Console, puis
-l'horaire du robot (`.github/workflows/refresh.yml`, en commentaire).
+Projet Vercel et variables, `scripts/supabase-nunavut.sql` puis `scripts/supabase-nu-vues-projets.sql`, domaine, admin de
+DossierQuébec, Search Console, puis l'horaire du robot (`.github/workflows/refresh.yml`, le lundi, en commentaire).
+Les crons de courriels ne sont pas dans `vercel.json` : `/api/infolettre-envoi` (`0 14 * * *`) et `/api/weekly-digest` (`0 16 * * 1`).

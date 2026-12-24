@@ -1,14 +1,14 @@
 [
  {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "volet": "site",
   "fr": {
-   "titre": "DossierNWT démarre",
-   "texte": "Le site présente les 19 député·e·s et les 7 membres du Conseil exécutif des Territoires du Nord-Ouest, tirés du plan officiel de la Chambre. Il n’y a pas de partis. Le site de l’Assemblée limite les lectures automatiques : les projets de loi et les votes ne sont pas encore là."
+   "titre": "DossierNunavut démarre",
+   "texte": "Le site présente les 22 député·e·s, le Conseil exécutif et les 15 projets de loi de la 2e session de la 7e Assemblée législative du Nunavut, avec leurs étapes datées et leur résumé officiel. Il n’y a pas de partis. Les projets de la 1re session ne sont plus sur le site de l’Assemblée et aucun vote nom par nom n’a été trouvé dans les débats lus."
   },
   "en": {
-   "titre": "DossierNWT is starting up",
-   "texte": "The site presents the 19 MLAs and the 7 members of the Executive Council of the Northwest Territories, taken from the official Chamber seating plan. There are no parties. The Assembly’s website limits automated reading: the bills and votes are not here yet."
+   "titre": "DossierNunavut is starting up",
+   "texte": "The site presents the 22 MLAs, the Executive Council and the 15 bills of the 2nd Session of the 7th Legislative Assembly of Nunavut, with their dated stages and official summaries. There are no parties. Bills from the 1st Session are no longer on the Assembly’s website and no name-by-name vote was found in the debates we read."
   }
  }
 ]

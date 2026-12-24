@@ -25,7 +25,7 @@ const LU_LE = String(JSON.parse(readFileSync('data/ministers.json', 'utf8')).scr
 // Qui préside l'Assemblée (rôle « speaker » de data/deputes.json).
 const PRESIDENCE = JSON.parse(readFileSync('data/deputes.json', 'utf8')).deputes?.find((d) => d.role === 'speaker')?.name;
 
-const BASE = 'https://dossiernwt.ca';
+const BASE = 'https://dossiernunavut.ca';
 const SRC = 'gabarit.html';
 const CSS_PATH = 'commun/dq.css';
 const JS_PATH = 'commun/dq.js';
@@ -118,11 +118,13 @@ function extraireDonnees() {
       deputes: valeurs.deputesRaw.length,
       projets: valeurs.bills.length,
       votes: valeurs.votes.length,
-      // N.-B. : la prochaine séance de la Chambre (scrapers/calendrier.js), pour le bandeau d'état.
+      // Nunavut : le premier jour du prochain bloc de séances, pour le bandeau d'état. data/calendrier.json est
+      // tenu à la main à partir du calendrier officiel (PDF) : une fois ses dates passées, le bandeau garde la session.
       prochaineSeance: (() => {
         try {
-          const s = JSON.parse(readFileSync('data/calendrier.json', 'utf8')).prochaineSeance;
-          return s ? { date: s.date, heure: s.heure, source: s.source } : null;
+          const c = JSON.parse(readFileSync('data/calendrier.json', 'utf8'));
+          const date = c.debuts.find((d) => d >= new Date().toISOString().slice(0, 10));
+          return date ? { date, source: c.source } : null;
         } catch { return null; }
       })(),
     },
@@ -134,7 +136,9 @@ function extraireDonnees() {
         try {
           const r = JSON.parse(readFileSync(fichier, 'utf8'));
           return (id) => [...String(r[id] || '').matchAll(/<li>([\s\S]*?)<\/li>/g)].slice(0, 2)
-            .map((m) => m[1].replace(/<[^>]+>/g, '').trim().replace(/[.;]?$/, '.')).join(' ') || null;
+            .map((m) => m[1].replace(/<[^>]+>/g, '').trim().replace(/[.;]?$/, '.')).join(' ')
+            // Nunavut : le résumé officiel est un paragraphe, sans puces. On en montre le début.
+            || (() => { const t = String(r[id] || '').replace(/<details[\s\S]*?<\/details>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); return t.length > 260 ? t.slice(0, 260).replace(/\s\S*$/, '') + '…' : t; })() || null;
         } catch { return () => null; }
       };
       const fr = puces('data/bills-resumes-fr.json'), en = puces('data/bills-resumes-en.json');
@@ -169,6 +173,7 @@ function extraireDonnees() {
     challengeBills: valeurs.bills.map((b) => ({
       id: b.id, num: b.num, title: b.title, titleEn: b.titleEn,
       status: b.status, step: b.step, lastActivity: b.lastActivity, enBref: b.enBref ?? null,
+      titleFrOfficiel: b.titleFrOfficiel,
     })),
   };
   for (const [nom, valeur] of Object.entries(derives)) {
@@ -190,7 +195,7 @@ function extraireDonnees() {
 // affiche les trois compteurs partout. Elle les comptait dans les jeux complets, que la plupart
 // des pages ne chargent plus — elle affichait « 0 vote nominatif » depuis le découpage.
 //
-// RÉFÉRENCEMENT (21 sept. 2026). `title` suit la formule « Sujet — DossierNWT », 65 caractères
+// RÉFÉRENCEMENT (21 sept. 2026). `title` suit la formule « Sujet — DossierNunavut », 65 caractères
 // au plus ; `desc` fait entre 120 et 165 caractères. Le <h1> de chaque page s'ouvre sur le même
 // sujet (span .hero-sujet dans gabarit.html). `fil` est le nom de la page dans le fil d'Ariane
 // (visible et JSON-LD) ; `cle` sa traduction. `frequence` et `priorite` vont au sitemap. Les
@@ -200,22 +205,22 @@ const PAGES = [
   {
     fichier: 'index.html', vue: 'apercu', onglet: 'apercu', url: '/',
     donnees: ['newsItems', 'petitions', 'apercuBills', 'deputesRaw', 'stats'],
-    title: "L’Assemblée législative des T.N.‑O. en clair — DossierNWT",
-    desc: "Qui siège à l’Assemblée législative des Territoires du Nord-Ouest : les 19 député·e·s, le Conseil exécutif et le vocabulaire parlementaire, en langage clair.",
+    title: "L’Assemblée législative du Nunavut en clair — DossierNunavut",
+    desc: "Qui siège à l’Assemblée législative du Nunavut : les 22 député·e·s, le Conseil exécutif, les projets de loi et leurs étapes, en langage clair.",
     frequence: 'daily', priorite: '1.0',
   },
   {
     fichier: 'ministres.html', vue: 'ministres', onglet: 'ministres', url: '/ministres',
     donnees: ['ministers', 'deputesRaw', 'deputeEmails', 'presences', 'historiqueLeg', 'billsParrains'],
-    title: 'Le Conseil exécutif des T.N.‑O. — DossierNWT',
-    desc: "Qui siège au Conseil exécutif des Territoires du Nord-Ouest : chaque ministre et ses responsabilités, puis les autres député·e·s de l’Assemblée. Aucun parti.",
+    title: 'Le Conseil exécutif du Nunavut — DossierNunavut',
+    desc: "Qui siège au Conseil exécutif du Nunavut : chaque ministre et ses responsabilités, puis les autres député·e·s de l’Assemblée. Aucun parti.",
     fil: 'Ministres et député·e·s', cle: 'fil.ministres', frequence: 'weekly', priorite: '0.8',
   },
   {
     fichier: 'projets-de-loi.html', siVide: 'bills', vue: 'projets', onglet: 'projets', url: '/projets-de-loi',
     donnees: ['bills', 'deputesRaw'],
-    title: 'Projets de loi des Territoires du Nord-Ouest — DossierNWT',
-    desc: "Les projets de loi de l’Assemblée législative des Territoires du Nord-Ouest, avec leur étape réelle et la date de chaque lecture et le lien vers le texte officiel.",
+    title: 'Projets de loi du Nunavut — DossierNunavut',
+    desc: "Les projets de loi de l’Assemblée législative du Nunavut, avec leur étape réelle, la date de chaque lecture et leur résumé officiel.",
     fil: 'Projets de loi', cle: 'fil.projets', frequence: 'daily', priorite: '0.9',
   },
   {
@@ -223,8 +228,8 @@ const PAGES = [
     // La page reste en ligne et indexée, liée du pied de page et de /projets-de-loi.
     fichier: 'votes.html', siVide: 'votes', vue: 'votes', onglet: null, url: '/votes',
     donnees: ['votes', 'deputesRaw', 'billsTitres'],
-    title: "Votes nominatifs à l’Assemblée des T.N.‑O. — DossierNWT",
-    desc: "Les votes nominatifs de l’Assemblée législative des Territoires du Nord-Ouest : qui a voté pour, contre ou s’est abstenu, nom par nom, sans verdict.",
+    title: "Votes nominatifs à l’Assemblée du Nunavut — DossierNunavut",
+    desc: "Les votes nominatifs de l’Assemblée législative du Nunavut : qui a voté pour, contre ou s’est abstenu, nom par nom, sans verdict.",
     fil: 'Votes', cle: 'fil.votes', frequence: 'daily', priorite: '0.9',
   },
   {
@@ -233,8 +238,8 @@ const PAGES = [
     // une liste de villes québécoises.
     fichier: 'represente-ta-ville.html', vue: 'represente', onglet: null, url: '/represente-ta-ville',
     donnees: [],
-    title: 'Représentez votre ville — DossierNWT',
-    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierNWT : comment ça marche, ce que ça coûte et le prix de chaque ville.",
+    title: 'Représentez votre ville — DossierNunavut',
+    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierNunavut : comment ça marche, ce que ça coûte et le prix de chaque municipalité.",
     fil: 'Représentez votre ville', cle: 'fil.rtv', frequence: 'monthly', priorite: '0.6',
   },
   {
@@ -242,15 +247,15 @@ const PAGES = [
     // scripts/build-nouvelles-lois.js et data/nouvelles-lois.json. Onglet « Loi + ».
     fichier: 'nouvelles-lois.html', siVide: 'lois', vue: 'nouvelles-lois', onglet: 'nouvelles-lois', url: '/nouvelles-lois',
     donnees: [],
-    title: "Nouvelles lois des T.N.‑O., mois par mois — DossierNWT",
-    desc: "Chaque loi des Territoires du Nord-Ouest sanctionnée en 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
+    title: "Nouvelles lois du Nunavut, mois par mois — DossierNunavut",
+    desc: "Chaque loi du Nunavut sanctionnée en 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
     fil: "Nouvelles lois", cle: 'fil.nouvelleslois', frequence: 'weekly', priorite: '0.8',
   },
   {
     fichier: 'lexique.html', vue: 'lexique', onglet: 'lexique', url: '/lexique',
     donnees: [],
-    title: "Lexique de l’Assemblée législative — DossierNWT",
-    desc: "Première lecture, sanction, vote nominatif, gouvernement de consensus : le vocabulaire de l’Assemblée législative des T.N.‑O. expliqué simplement.",
+    title: "Lexique de l’Assemblée législative — DossierNunavut",
+    desc: "Première lecture, sanction, vote nominatif, gouvernement de consensus : le vocabulaire de l’Assemblée législative du Nunavut expliqué simplement.",
     fil: 'Lexique', cle: 'fil.lexique', frequence: 'monthly', priorite: '0.6',
   },
   {
@@ -261,7 +266,7 @@ const PAGES = [
     // séparés ».
     fichier: 'mon-dossier.html', vue: 'mondossier', onglet: 'mondossier', url: '/mon-dossier', prive: true,
     donnees: ['bills'],
-    title: 'Mon dossier — DossierNWT',
+    title: 'Mon dossier — DossierNunavut',
     desc: "Votre espace à l’Assemblée législative : les ministres et député·e·s que vous suivez, réunis au même endroit. Un compte gratuit suffit, sans mot de passe.",
     fil: 'Mon dossier', cle: 'fil.mondossier', frequence: 'weekly', priorite: '0.1',
   },
@@ -270,32 +275,32 @@ const PAGES = [
     // hors du sitemap.
     fichier: '404.html', vue: 'introuvable', onglet: null, url: '/404', prive: true,
     donnees: [],
-    title: 'Page introuvable (404) — DossierNWT',
-    desc: "Cette page n'existe pas sur DossierNWT, ou son adresse a changé. Le Conseil exécutif, les député·e·s et le lexique sont à un clic d'ici.",
+    title: 'Page introuvable (404) — DossierNunavut',
+    desc: "Cette page n'existe pas sur DossierNunavut, ou son adresse a changé. Le Conseil exécutif, les député·e·s et le lexique sont à un clic d'ici.",
     fil: 'Page introuvable', cle: 'fil.introuvable', frequence: 'yearly', priorite: '0.1',
   },
   {
     // Les règles de sources du site (5 oct. 2026), lien dans le pied de page.
     fichier: 'regles.html', vue: 'regles', onglet: null, url: '/regles',
     donnees: [],
-    title: 'Les règles de sources du site — DossierNWT',
-    desc: "Les six règles de DossierNWT sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, refus des sites respecté, texte officiel d’abord.",
+    title: 'Les règles de sources du site — DossierNunavut',
+    desc: "Les six règles de DossierNunavut sur ses sources : jamais de donnée inventée, sources primaires, aucun média, refus des sites respecté, texte officiel d’abord.",
     fil: 'Les règles', cle: 'fil.regles', frequence: 'monthly', priorite: '0.5',
   },
   {
     // N.-B. (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête.
     fichier: 'benevoles.html', vue: 'benevoles', onglet: null, url: '/benevoles',
     donnees: [],
-    title: 'Bénévoles : résumés de projets de loi — DossierNWT',
-    desc: "Aidez à écrire les premiers résumés en langage clair des projets de loi des Territoires du Nord-Ouest, sur r/DossierCanada. Aucun n’est encore sur le site.",
+    title: 'Bénévoles : résumés de projets de loi — DossierNunavut',
+    desc: "Aidez à écrire des résumés en langage clair des projets de loi du Nunavut, sur r/DossierCanada. Un compte Reddit suffit pour commencer.",
     fil: 'Bénévoles', cle: 'fil.benevoles', frequence: 'monthly', priorite: '0.4',
   },
   // N.-B. (Martin, 7 nov. 2026) : pas de page /abonnement pour l'instant.
   {
     fichier: 'sources.html', vue: 'bd', onglet: null, url: '/sources',
     donnees: ['journal'],
-    title: 'Mises à jour du site — DossierNWT',
-    desc: "Ce qui change sur DossierNWT, site citoyen indépendant qui rend lisible l’Assemblée législative des Territoires du Nord-Ouest et qui est derrière le projet.",
+    title: 'Mises à jour du site — DossierNunavut',
+    desc: "Ce qui change sur DossierNunavut, site citoyen indépendant qui rend lisible l’Assemblée législative du Nunavut et qui est derrière le projet.",
     fil: 'Mises à jour du site', cle: 'fil.bd', frequence: 'weekly', priorite: '0.4',
   },
 ];
@@ -313,10 +318,10 @@ const ht = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<'
 const ORGANISATION = {
   '@type': 'Organization',
   '@id': `${BASE}/#organisation`,
-  name: 'DossierNWT',
+  name: 'DossierNunavut',
   url: `${BASE}/`,
-  logo: { '@type': 'ImageObject', url: `${BASE}/commun/nt-512.png`, width: 512, height: 512 },
-  sameAs: ['https://github.com/GrandFFormat/dossiernwt'],
+  logo: { '@type': 'ImageObject', url: `${BASE}/commun/nu-512.png`, width: 512, height: 512 },
+  sameAs: ['https://github.com/GrandFFormat/dossiernunavut'],
 };
 function jsonLd(page) {
   const donnees = page.url === '/'
@@ -324,7 +329,7 @@ function jsonLd(page) {
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'WebSite', '@id': `${BASE}/#site`, name: 'DossierNWT', url: `${BASE}/`,
+          '@type': 'WebSite', '@id': `${BASE}/#site`, name: 'DossierNunavut', url: `${BASE}/`,
           description: page.desc, inLanguage: 'fr-CA', publisher: { '@id': `${BASE}/#organisation` },
         },
         ORGANISATION,
@@ -358,8 +363,8 @@ const VIDE = {
 };
 const vide = (jeu, en) => `<div class="prerendu" data-prerendu="${jeu}">\n      <p class="no-results">${VIDE[jeu][en ? 1 : 0]} ${ASSNAT}.</p>\n    </div>`;
 // Une seule source, l'Assemblée législative (le nom ASSNAT est gardé pour suivre DQ).
-const ASSNAT = '<a href="https://www.ntlegislativeassembly.ca/" rel="noopener">ntlegislativeassembly.ca</a>';
-const SOURCE_CABINET = '<a href="https://www.ntlegislativeassembly.ca/file/chamber-seating-plan" rel="noopener">ntlegislativeassembly.ca</a>';   // la liste du Cabinet : c'est de la que viennent les ministres
+const ASSNAT = '<a href="https://www.assembly.nu.ca/" rel="noopener">assembly.nu.ca</a>';
+const SOURCE_CABINET = '<a href="https://www.assembly.nu.ca/file/chamber-seating-plan" rel="noopener">assembly.nu.ca</a>';   // la liste du Cabinet : c'est de la que viennent les ministres
 // Le mot sur JavaScript n'a sa place que là où il y a des filtres ou une recherche.
 const SANS_JS = '<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript>';
 // `jeu` : le fichier de data/site/ dont dépend la liste. commun/dq.js ne retire une liste que si
@@ -384,7 +389,7 @@ const projet = (b, en = false) => {
   const court = b.enBref && (en ? b.enBref.en : b.enBref.fr);
   const titre = court || (en ? (b.titleEn || b.title) : b.title);
   const note = en ? (b.noteEn || b.note) : b.note;
-  const tag = court ? `${ht(b.titleEn || b.title)}${en ? '' : ' <span class="sur-titre-langue">(titre officiel, en anglais)</span>'}</span> <span class="enbref-tag">${en ? 'In short' : 'En bref'} · </span>` : '';
+  const tag = court ? `${ht(en || !b.titleFrOfficiel ? b.titleEn || b.title : b.title)}${en || b.titleFrOfficiel ? '' : ' <span class="sur-titre-langue">(titre officiel, en anglais)</span>'}</span> <span class="enbref-tag">${en ? 'In short' : 'En bref'} · </span>` : '';
   return `${court ? '<span class="sur-titre-officiel">' : ''}<b>${s ? `<a href="${en ? '/en' : ''}/projets-de-loi/${s}">${nom}</a>` : nom}</b> — ${tag}${ht(titre)}${note ? ` <span class="pr-meta">· ${ht(note)}</span>` : ''}`;
 };
 // Même normalisation que norm() dans commun/dq.js : c'est elle qui sépare les ministres du reste
@@ -433,8 +438,8 @@ function prerendus(valeurs, en = false) {
     ministresGrid: bloc('ministers', en ? 'Executive Council' : 'Conseil exécutif',
       valeurs.ministers.map((m) => `<b><a href="${prefixe}/ministres/${slugMinistre(m.name)}">${ht(m.name)}</a></b> — ${ht(en ? (m.roleEn || m.role) : m.role)}`),
       en
-        ? `The Executive Council of the Northwest Territories has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(LU_LE)}). Official source: ${SOURCE_CABINET}.`
-        : `Le Conseil exécutif des Territoires du Nord-Ouest compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].replace(/^./, (c) => c.toLowerCase()))} (au ${dateFr(LU_LE)}). Source officielle : ${SOURCE_CABINET}.`, !en),
+        ? `The Executive Council of Nunavut has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(LU_LE)}). Official source: ${SOURCE_CABINET}.`
+        : `Le Conseil exécutif du Nunavut compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].replace(/^./, (c) => c.toLowerCase()))} (au ${dateFr(LU_LE)}). Source officielle : ${SOURCE_CABINET}.`, !en),
     deputesList: bloc('deputesRaw', en ? 'The rest of the Assembly' : 'Le reste de l’Assemblée',
       deputes.map((x) => `${ht(x[0])} — ${ht(x[1])}${x[0] === PRESIDENCE ? (en ? ', Speaker of the Assembly' : ', présidence de l’Assemblée') : ''}`),
       en ? `The other ${deputes.length} MLAs. Official source: ${ASSNAT}.` : `Les ${deputes.length} autres député·e·s. Source officielle : ${ASSNAT}.`, !en),
@@ -695,7 +700,7 @@ for (const { page, html } of produites) {
     const f = page.fichier;
     const titre = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
     must(titre === page.title, `${f} : <title> inattendu`);
-    must(titre.length <= 65 && titre.endsWith(' — DossierNWT'), `${f} : le titre doit suivre « Sujet — DossierNWT » en 65 caractères au plus (${titre.length})`);
+    must(titre.length <= 65 && titre.endsWith(' — DossierNunavut'), `${f} : le titre doit suivre « Sujet — DossierNunavut » en 65 caractères au plus (${titre.length})`);
     must(page.desc.length >= 120 && page.desc.length <= 165, `${f} : description de ${page.desc.length} caractères (attendu 120 à 165)`);
     const h1 = html.match(/<h1[\s>][\s\S]*?<\/h1>/g) || [];
     must(h1.length === 1, `${f} : ${h1.length} <h1> (attendu 1)`);
@@ -752,7 +757,7 @@ for (const { page, html } of produites) {
 // abîmées ne doit pas empêcher la publication des votes et des projets de loi du jour.
 // Lévis, Longueuil et Laval sont en pause depuis le 7 oct. 2026 (commun/navigation.js, VILLES_EN_PAUSE) :
 // leurs pages restent en ligne, avec un avis, mais sortent du sitemap. Les rendre ici pour les y remettre.
-const VILLES = [];   // aucun volet de ville aux T.N.‑O.
+const VILLES = [];   // aucun volet de ville au Nunavut
 const PAGES_VILLE = [
   { page: 'index', frequence: 'daily', priorite: '0.8', jeu: 'decisions' },
   // Chaque ville a son adresse : « Décisions de la Ville de Québec » donne decisions-de-la-ville-de-quebec.
@@ -846,16 +851,16 @@ console.log(`✓ sitemap.xml : ${sitemap.n} adresses (${sitemap.n - sitemap.vill
 // scripts/build-en.js à la fin du build. Titre et description anglais ici ; les listes écrites dans
 // le HTML, dans leur version anglaise (preEn).
 const EN = {
-  "/": ["The Legislative Assembly of the Northwest Territories in plain language — DossierNWT", "Who sits in the Legislative Assembly of the Northwest Territories: the 19 MLAs, the Executive Council and the vocabulary of parliament, in plain language."],
-  "/ministres": ["Northwest Territories ministers and MLAs — DossierNWT", "Who sits on the Executive Council of the Northwest Territories: each minister and their responsibilities, then the other MLAs. There are no parties."],
-  "/projets-de-loi": ["Northwest Territories bills — DossierNWT", "Bills before the Legislative Assembly of the Northwest Territories, with their actual stage, the date of each reading and a link to the official text on ntlegislativeassembly.ca."],
-  "/votes": ["Recorded votes in the Northwest Territories — DossierNWT", "Recorded votes of the Legislative Assembly of the Northwest Territories: who voted for, against or abstained, name by name, without verdict."],
-  "/represente-ta-ville": ["Represent your city — DossierNWT", "Put your city council’s decisions in plain language on DossierNWT: how it works, what it costs and the price for every Northwest Territories city."],
-  "/nouvelles-lois": ["New laws in the Northwest Territories, month by month — DossierNWT", "Every Northwest Territories law given assent in 2026, month by month: what it changes, what is already in force and what is still to come."],
-  "/lexique": ["Legislative Assembly glossary — DossierNWT", "First reading, assent, recorded vote, consensus government: the vocabulary of the Legislative Assembly of the Northwest Territories explained simply."],
-  "/benevoles": ["Volunteers: bill summaries — DossierNWT", "Help write the first plain-language summaries of Northwest Territories bills, on r/DossierCanada. None is on the site yet."],
-  "/regles": ["DossierNWT’s sourcing rules — DossierNWT", "DossierNWT’s six sourcing rules: never invented data, primary sources only, no news media, websites’ refusals respected, the official text prevails."],
-  "/sources": ["Site updates — DossierNWT", "What changes on DossierNWT, an independent citizen site that makes the Legislative Assembly of the Northwest Territories readable and who is behind it."],
+  "/": ["The Legislative Assembly of Nunavut in plain language — DossierNunavut", "Who sits in the Legislative Assembly of Nunavut: the 22 MLAs, the Executive Council, bills and their stages, in plain language."],
+  "/ministres": ["Nunavut ministers and MLAs — DossierNunavut", "Who sits on the Executive Council of Nunavut: each minister and their responsibilities, then the other MLAs. There are no parties."],
+  "/projets-de-loi": ["Nunavut bills — DossierNunavut", "Bills before the Legislative Assembly of Nunavut, with their actual stage, the date of each reading and their official summary."],
+  "/votes": ["Recorded votes in Nunavut — DossierNunavut", "Recorded votes of the Legislative Assembly of Nunavut: who voted for, against or abstained, name by name, without verdict."],
+  "/represente-ta-ville": ["Represent your city — DossierNunavut", "Put your city council’s decisions in plain language on DossierNunavut: how it works, what it costs and the price for every Nunavut city."],
+  "/nouvelles-lois": ["New laws in Nunavut, month by month — DossierNunavut", "Every Nunavut law given assent in 2026, month by month: what it changes, what is already in force and what is still to come."],
+  "/lexique": ["Legislative Assembly glossary — DossierNunavut", "First reading, assent, recorded vote, consensus government: the vocabulary of the Legislative Assembly of Nunavut explained simply."],
+  "/benevoles": ["Volunteers: bill summaries — DossierNunavut", "Help write plain-language summaries of Nunavut bills, on r/DossierCanada. A Reddit account is all you need to start."],
+  "/regles": ["DossierNunavut’s sourcing rules — DossierNunavut", "DossierNunavut’s six sourcing rules: never invented data, primary sources only, no news media, websites’ refusals respected, the official text prevails."],
+  "/sources": ["Site updates — DossierNunavut", "What changes on DossierNunavut, an independent citizen site that makes the Legislative Assembly of Nunavut readable and who is behind it."],
 };
 const JEU_DE = { apercuBills: "apercuBills", newsList: "newsItems", ministresGrid: "ministers", deputesList: "deputesRaw", billsList: "bills", votesList: "votes", journal: "journal" };
 for (const { page, html } of produites) {

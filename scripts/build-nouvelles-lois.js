@@ -9,7 +9,7 @@
 // chaque build.
 import { readFileSync } from 'node:fs';
 
-const CONFIG = {"fuseau":"America/Yellowknife","source":{"fr":"l’Assemblée législative des Territoires du Nord-Ouest (ntlegislativeassembly.ca)","en":"the Legislative Assembly of the Northwest Territories (ntlegislativeassembly.ca)"}};
+const CONFIG = {"fuseau":"America/Iqaluit","source":{"fr":"l’Assemblée législative du Nunavut (assembly.nu.ca)","en":"the Legislative Assembly of Nunavut (assembly.nu.ca)"}};
 
 const MOIS = { fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
@@ -64,7 +64,7 @@ function carte(l, b, jour) {
 // ce qu'on devine de son intention. L'Assemblée ne publie aucun classement par sujet, alors
 // la page dit que celui-ci vient de nous. Un numéro absent des listes sort sans sujet et
 // garde le gris : on n'invente pas un groupe pour le remplir.
-// Vide aux T.N.‑O. tant que personne n'a rangé les projets à la main.
+// Vide au Nunavut tant que personne n'a rangé les projets à la main.
 const SUJETS = {};
 function sujet(num) {
   const n = Number(num);
@@ -145,8 +145,8 @@ export function nouvellesLois(bills) {
 
   // Liste encore vide : on le dit, sans date de lecture ni compteur. Les projets à l'étude restent montrés.
   if (!triees.length) return `<p class="nl-etude-note">${deux(
-    'Aucune loi ici pour l’instant. Le site de l’Assemblée législative limite les lectures automatiques et on n’a pas encore pu tout relever.',
-    'No laws here yet. The Legislative Assembly’s website limits automated reading and we have not been able to collect everything yet.')}</p>
+    'Aucune loi ici pour l’instant. Le texte des lois adoptées est sur nunavutlegislation.ca, un site qui refuse les outils d’IA : on ne le lit pas. Les projets sanctionnés sont sur la page Projets de loi.',
+    'No laws here yet. The text of laws as passed is on nunavutlegislation.ca, a website that refuses AI tools, so we do not read it. Bills that received assent are on the Bills page.')}</p>
 ${aLEtude(bills)}`;
 
   const mois = [...new Set(triees.map((l) => l.sanction.slice(0, 7)))];

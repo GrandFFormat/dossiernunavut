@@ -31,7 +31,7 @@ function unsubscribeToken(userId) {
 // jamais (22 441 à 28 041 au Québec, 5 101 001 et plus ici), alors la recherche ne trouvait rien :
 // le courriel écrivait « #5101023 » au lieu du numéro et du titre. L'avis « ce projet est devenu
 // loi » ne partait jamais non plus, faute de connaître l'étape. Aucun projet québécois n'a pu
-// s'afficher dans un courriel des Territoires du Nord-Ouest.
+// s'afficher dans un courriel du Nunavut.
 
 // Étape, numéro et titre par projet, depuis /data/site/bills.json (clé = id).
 // Le titre français est une traduction non officielle quand il existe. Sinon on sert l'anglais, le
@@ -113,7 +113,7 @@ function digestHtml(reports, siteUrl, unsubUrl) {
   ).join('');
   return `
     <div style="font-family:Arial,sans-serif; max-width:560px; color:#16213E; line-height:1.5;">
-      <h2 style="font-size:18px;">DossierNWT — des nouvelles de vos demandes</h2>
+      <h2 style="font-size:18px;">DossierNunavut — des nouvelles de vos demandes</h2>
       <p>Voici où en sont les projets de loi sur lesquels vous avez demandé une explication :</p>
       <ul style="padding-left:18px;">${rows}</ul>
       <p style="font-size:13px; color:#5C6270;">Vous recevez ce courriel parce que vous avez demandé des explications sur ces projets de loi.
@@ -149,18 +149,18 @@ export default async function handler(req, res) {
   try {
     // 1. Comptes actuels par projet + état des projets (CSV) + état de campagne.
     const counts = new Map(
-      (await supaFetch('/rest/v1/rpc/nt_flag_counts_all', { method: 'POST', body: {} }))
+      (await supaFetch('/rest/v1/rpc/nu_flag_counts_all', { method: 'POST', body: {} }))
         .map((r) => [Number(r.bill_id), Number(r.cnt)])
     );
     if (counts.size === 0) return res.status(200).json({ ok: true, emailsSent: 0, reason: 'no flags' });
 
-    const siteData = (process.env.PUBLIC_SITE_URL || 'https://dossiernwt.ca').replace(/\/+$/, '');
+    const siteData = (process.env.PUBLIC_SITE_URL || 'https://dossiernunavut.ca').replace(/\/+$/, '');
     // Doux : si le fichier ne répond pas, le digest part quand même, avec « #id » faute de titre.
     const lois = await fetch(siteData + '/data/site/bills.json', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null)).catch(() => null);
     const billInfo = computeCurrentBills(Array.isArray(lois) ? lois : lois && lois.bills);
 
-    const campaignRows = await supaFetch('/rest/v1/nt_bill_campaign?select=bill_id,last_count,threshold,escalation_pending,terminal_notified');
+    const campaignRows = await supaFetch('/rest/v1/nu_bill_campaign?select=bill_id,last_count,threshold,escalation_pending,terminal_notified');
     const campaign = new Map(campaignRows.map((r) => [Number(r.bill_id), r]));
 
     // 2. Pour chaque projet flaggé : y a-t-il une « nouvelle » depuis le dernier digest ?
@@ -197,7 +197,7 @@ export default async function handler(req, res) {
       };
     });
     if (upsert.length) {
-      await supaFetch('/rest/v1/nt_bill_campaign?on_conflict=bill_id', {
+      await supaFetch('/rest/v1/nu_bill_campaign?on_conflict=bill_id', {
         method: 'POST',
         headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
         body: upsert,
@@ -208,7 +208,7 @@ export default async function handler(req, res) {
 
     // 4. Qui a demandé quoi (bill_flags) — seulement les projets avec une nouvelle.
     const newsIds = [...reportByBill.keys()];
-    const flags = await supaFetch(`/rest/v1/nt_bill_flags?select=user_id,bill_id&bill_id=in.(${newsIds.join(',')})`);
+    const flags = await supaFetch(`/rest/v1/nu_bill_flags?select=user_id,bill_id&bill_id=in.(${newsIds.join(',')})`);
     const userBills = new Map(); // user_id -> [billId]
     for (const f of flags) {
       if (!userBills.has(f.user_id)) userBills.set(f.user_id, []);
@@ -219,7 +219,7 @@ export default async function handler(req, res) {
     // 5. Désabonnées + courriels.
     const optedOut = new Set((await supaFetch('/rest/v1/email_optout?select=user_id')).map((r) => r.user_id));
     const emailById = await getAllUserEmails();
-    const siteUrl = process.env.PUBLIC_SITE_URL || 'https://dossiernwt.ca';
+    const siteUrl = process.env.PUBLIC_SITE_URL || 'https://dossiernunavut.ca';
 
     let sent = 0;
     for (const [uid, billIds] of userBills) {
@@ -229,7 +229,7 @@ export default async function handler(req, res) {
       const reports = billIds.map((id) => reportByBill.get(id)).filter(Boolean);
       if (reports.length === 0) continue;
       const unsubUrl = `${siteUrl}/api/unsubscribe?token=${encodeURIComponent(unsubscribeToken(uid))}`;
-      await sendEmail(email, 'DossierNWT — des nouvelles de vos demandes', digestHtml(reports, siteUrl, unsubUrl));
+      await sendEmail(email, 'DossierNunavut — des nouvelles de vos demandes', digestHtml(reports, siteUrl, unsubUrl));
       sent++;
     }
 

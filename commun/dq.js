@@ -70,7 +70,7 @@ async function chargerDonnees(){
     }
   }));
   deputes = deputesRaw.map(d => ({ name: d[0], riding: d[1], region: d[2], party: d[3], assnatId: d[4], mandats: d[5] ?? null, wiki: d[6] ?? null, role: d[7] ?? null }));
-  // N.-B. : la présidence vient des données (deputes.js la lit sur ntlegislativeassembly.ca), pas d'une liste écrite à la main.
+  // N.-B. : la présidence vient des données (deputes.js la lit sur assembly.nu.ca), pas d'une liste écrite à la main.
   for(const d of deputes) if(d.role === 'speaker') presidingRoles[norm(d.name)] = { fr: "Présidence de l’Assemblée législative", en: 'Speaker of the Legislative Assembly' };
   deputeById = new Map(deputes.map(d => [d.assnatId, d]));
   voteById = new Map(votes.map(v => [v.id, v]));
@@ -163,7 +163,7 @@ function renderArchivesNote(){
 /* ---------------- I18N ---------------- */
 const translations = {
   fr: {
-    'fil.nouvelleslois':"Nouvelles lois",'nav.nouvelleslois':"Loi +",'sujet.nouvelleslois':"Les nouvelles lois des Territoires du Nord-Ouest",'nlhero.l1':"Ce qui a changé,",'nlhero.l2':"mois par mois.",'nlhero.sub':"<b>Chaque loi des Territoires du Nord-Ouest sanctionnée en 2026, en quelques phrases.</b> Une loi sanctionnée n’est pas toujours en vigueur : chaque boîte dit ce qui s’applique déjà et ce qui reste à venir.",
+    'fil.nouvelleslois':"Nouvelles lois",'nav.nouvelleslois':"Loi +",'sujet.nouvelleslois':"Les nouvelles lois du Nunavut",'nlhero.l1':"Ce qui a changé,",'nlhero.l2':"mois par mois.",'nlhero.sub':"<b>Chaque loi du Nunavut sanctionnée en 2026, en quelques phrases.</b> Une loi sanctionnée n’est pas toujours en vigueur : chaque boîte dit ce qui s’applique déjà et ce qui reste à venir.",
     'nav.close':"Fermer",'nav.villes':"Villes",'nav.rtv':"Représentez votre ville",'nav.apercu':"Aperçu",'nav.ministres':"Ministres",'nav.projets':"Projets de loi",
     'nav.votes':"Votes",
     'nav.lexique':"Lexique",'nav.personnes':"Qui gravite autour",'nav.apropos':"D'où viennent ces données",
@@ -192,13 +192,13 @@ const translations = {
     'ph.searchVotes':"Mot-clé : sujet, numéro de projet de loi…",
     'btn.follow':"+ Suivre",'btn.following':"✓ Suivi",
     'btn.viewSummary':"+ Voir le résumé",'btn.hideSummary':"− Masquer le résumé",
-    'btn.viewFull':"Voir la fiche officielle sur ntlegislativeassembly.ca →",
-    'footer.left':"Site non officiel — informations publiées par l’Assemblée législative des Territoires du Nord-Ouest ·",
+    'btn.viewFull':"Voir la fiche officielle sur assembly.nu.ca →",
+    'footer.left':"Site non officiel, sans lien avec l’Assemblée législative du Nunavut, qui publie ces informations ·",
     'footer.right':"Une réalisation de",
     'footer.source':"Code source",
   },
   en: {
-    'fil.nouvelleslois':"New laws",'nav.nouvelleslois':"Law +",'sujet.nouvelleslois':"New laws of the Northwest Territories",'nlhero.l1':"What changed,",'nlhero.l2':"month by month.",'nlhero.sub':"<b>Every Northwest Territories law given assent in 2026, in a few sentences.</b> A law that has received assent is not always in force: each box says what the site knows about when it applies.",
+    'fil.nouvelleslois':"New laws",'nav.nouvelleslois':"Law +",'sujet.nouvelleslois':"New laws of Nunavut",'nlhero.l1':"What changed,",'nlhero.l2':"month by month.",'nlhero.sub':"<b>Every Nunavut law given assent in 2026, in a few sentences.</b> A law that has received assent is not always in force: each box says what the site knows about when it applies.",
     'nav.close':"Close",'nav.villes':"Cities",'nav.rtv':"Represent your city",
     'signales.agir':"To act officially:",'signales.depute':"write to your MLA",'quoideneuf.fil':"The last 2 weeks, newest first. Click a motion to see its official source.",'nav.apercu':"Overview",'nav.ministres':"Ministers",'nav.projets':"Bills",
     'nav.votes':"Votes",
@@ -209,7 +209,7 @@ const translations = {
     'h.ministres':"Ministers and MLAs",
     'h.ministres2':"The ministers",
     
-    'min.sub2b':" members of the Executive Council (official Chamber seating plan)",
+    'min.sub2b':" members of the Executive Council (official Assembly list)",
     'min.legende43':"Attendance and bills sponsored: the current legislature only. “n/a” and 0 for anyone who has not yet voted or sponsored a bill in it.",
     'min.restTitle':"The rest of the Assembly",
     'min.restNote':"No parties: consensus government",
@@ -229,19 +229,19 @@ const translations = {
     // Refonte brutaliste — heroes de vues et bandes explicatives
     'hero.l1':"Who sits,",
     'hero.l2':"who legislates,",
-    'hero.l3':"who votes what.",
-    'hero.manifesto':"The Legislative Assembly of the Northwest Territories, reorganized <b>by person</b> and put in <b>plain language</b> — <b>no judgment, no verdict</b>. Independent citizen site, real public data.",   // N.-B. : passages surlignés comme en français
+    'hero.l3':"who decides what.",
+    'hero.manifesto':"The Legislative Assembly of Nunavut, reorganized <b>by person</b> and put in <b>plain language</b> — <b>no judgment, no verdict</b>. Independent citizen site, real public data.",   // N.-B. : passages surlignés comme en français
     'hero.cta':"Explore →",
     'hero.cta2':"The members",
     'projhero.l1':"Bills,",
     'projhero.l2':"translated plainly.",
-    'projhero.sub':"Every bill with its real stage and the date of each reading. The official text, in English and French, is always one click away on ntlegislativeassembly.ca.",
+    'projhero.sub':"Every bill with its real stage, the date of each reading and its official summary. The official text, in English and French, is always one click away on assembly.nu.ca.",
     'votehero.l1':"Who voted",
     'votehero.l2':"for or against.",
     'votehero.sub':"The recorded votes as read in Hansard, as is. We don’t interpret — we show. The clerk calls each member by riding: for, against or abstaining. A member named in none of the three groups was absent or presiding. Hansard does not say why.",
     'minhero.l1':"Executive Council",
     'minhero.l2':"& the whole Assembly.",
-    'minhero.sub':"The members of the Executive Council, then the other MLAs (<b>further down</b>) — <b>one search for everyone.</b> There are no parties in the Legislative Assembly of the Northwest Territories.",
+    'minhero.sub':"The members of the Executive Council, then the other MLAs (<b>further down</b>) — <b>one search for everyone.</b> There are no parties in the Legislative Assembly of Nunavut.",
     'lexhero.l1':"The jargon,",
     'lexhero.l2':"decoded.",
     'lexhero.sub':"“First reading”, “Committee of the Whole”, “Assent”… The Assembly has its own vocabulary. Here, every term is explained like you'd explain it to a friend.",
@@ -254,12 +254,12 @@ const translations = {
     // recevoir une pétition avant la rentrée — on dit donc ce qui arrive vraiment aux demandes.
     
     'lire.h':"How to read a vote",
-    'lire.1.h':"Recorded vote",
-    'lire.1.p':"The clerk calls each MLA and the answer is recorded in Hansard. It is the only kind of vote that can be attributed to a person.",
+    'lire.1.h':"Show of hands",
+    'lire.1.p':"The Speaker asks who is in favour, then who is opposed, and announces the result. Hansard writes “carried”. It does not say who raised a hand.",
     'lire.2.h':"Passed ≠ law",
-    'lire.2.p':"A winning vote moves the bill one stage forward. It becomes law only after assent, given by the Commissioner of the Northwest Territories.",
+    'lire.2.p':"A winning vote moves the bill one stage forward. It becomes law only after assent, given by the Commissioner of Nunavut.",
     'lire.3.h':"No party line",
-    'lire.3.p':"There are no parties in the Legislative Assembly of the Northwest Territories: each member is elected as an individual. The site shows the names on each side and you read them.",
+    'lire.3.p':"There are no parties in the Legislative Assembly of Nunavut: each member is elected as an individual. So no one votes on behalf of a party.",
     'suggest.h':"Missing a word?",
     'suggest.p':"If a term tripped you up while reading a bill or a vote, it tripped others too. Suggest it on the Facebook page and it will be added with a plain-language definition.",
     'suggest.cta':"✉ Suggest a term",
@@ -272,8 +272,8 @@ const translations = {
     'ph.searchVotes':"Keyword: subject, bill number…",
     'btn.follow':"+ Follow",'btn.following':"✓ Following",
     'btn.viewSummary':"+ View summary",'btn.hideSummary':"− Hide summary",
-    'btn.viewFull':"See the official page on ntlegislativeassembly.ca →",
-    'footer.left':"Unofficial site — information published by the Legislative Assembly of the Northwest Territories ·",
+    'btn.viewFull':"See the official page on assembly.nu.ca →",
+    'footer.left':"Unofficial site, not affiliated with the Legislative Assembly of Nunavut, which publishes this information ·",
     'footer.right':"A project by",
     'footer.source':"Source code",
 
@@ -283,84 +283,84 @@ const translations = {
     // Bills
     
     // Votes
-    'votes.sub':"The 20th Legislative Assembly — names are read in Hansard, the word-for-word record of the debates",
+    'votes.sub':"The 7th Legislative Assembly — names are read in Hansard, the record of the debates",
     'votes.info.b':"On the \u201cwho voted what\u201d detail",
-    'votes.info.text':"— names are read in Hansard, the word-for-word record of the debates, sitting by sitting.<br><br>Most decisions are made without calling the names: no recorded vote does not mean no vote. We compare the names read with the total announced in the Chamber. If they differ, or if a riding cannot be matched to a person, the vote is not published.",
+    'votes.info.text':"— names are read in Hansard, the record of the debates, sitting by sitting.<br><br>Most decisions are made without calling the names: no recorded vote does not mean no vote.",
     // Find your MNA
-    'trouve.info':"This list comes from the official Chamber seating plan, published by the Legislative Assembly and read on December 23, 2026. A seat may have changed since, for example after a resignation or a by-election. Email addresses are not shown: the Assembly protects them from robots. They are on each MLA’s official profile.",
+    'trouve.info':"This list comes from the <a href=\"https://www.assembly.nu.ca/members/mla\" target=\"_blank\" rel=\"noopener\">Legislative Assembly’s official website</a>. Our robot reads it again every week, so a change may take a few days to appear here. Photos are not shown because we do not yet have confirmation that we may reuse them.",
     // What's new / calendar
-    'cal.status':"● Legislative Assembly of the Northwest Territories",
+    'cal.status':"● Legislative Assembly of Nunavut",
     
     // Dissolution de la 43e législature (2026-08-27) — à retirer le 17 nov. 2026.
 
     // Lexicon
-    'lex.1.t':"Bill", 'lex.1.d':"The text a member or the government submits to the Assembly to become a law. It only becomes a real law once passed and then assented to.",
-    'lex.17.t':"First reading", 'lex.17.d':"The official introduction of the bill in the Assembly. From then on its text is known and it can move towards second reading.",
-    'lex.18.t':"Committee of the Whole", 'lex.18.d':"The whole Assembly sitting as a committee, to study a bill or another subject in detail.",
+    'lex.1.t':"Bill", 'lex.1.d':"The text a minister or an MLA submits to the Assembly to become a law. Only the government can introduce a bill that spends public funds. A bill becomes a real law only once passed and then assented to.",
+    'lex.17.t':"First reading", 'lex.17.d':"The official introduction of the bill in the Assembly. Its title is read, without debate. From then on its text is public and it can move towards second reading.",
+    'lex.18.t':"Committee of the Whole", 'lex.18.d':"The whole Assembly sitting as a committee, to study a bill in a less formal way. The Speaker does not preside over this debate. The bill’s sponsor answers questions.",
     'lex.2.t':"Second reading", 'lex.2.d':"The Assembly debates the general idea of the bill and votes on whether it accepts it, before studying the details clause by clause.",
-    'lex.3.t':"Committee stage", 'lex.3.d':"The stage where the bill is examined closely. After second reading it usually goes to a standing committee, a small group of MLAs who study it and may propose changes. It then comes back before the whole Assembly, sitting as Committee of the Whole.",
+    'lex.3.t':"Committee stage", 'lex.3.d':"The stage where the bill is examined closely. After second reading it usually goes to a standing committee, a small group of MLAs who study it clause by clause, may hear from the public and may propose changes. It then comes back before the whole Assembly, sitting as Committee of the Whole.",
     'lex.4.t':"Third reading", 'lex.4.d':"The Assembly's final vote on the bill as a whole, once the committee stage is over.",
-    'lex.5.t':"Assent", 'lex.5.d':"The very last step: the Commissioner of the Northwest Territories gives assent and the bill becomes law. In a province, that role belongs to the Lieutenant Governor.",
+    'lex.5.t':"Assent", 'lex.5.d':"The very last step: the Commissioner of Nunavut gives assent and the bill becomes law. A law does not always come into force that day: it may set another date or let Cabinet choose it. In a province, assent is given by the Lieutenant Governor.",
     'lex.6.t':"Committee", 'lex.6.d':"A smaller group of MLAs who study a subject or a bill in depth, may hear from experts and citizens, then report back to the full Assembly.",
     'lex.14.t':"Brief (to a committee)", 'lex.14.d':"A document that an organization, a business or a citizen submits to an Assembly committee to say what they think of a bill or a subject under study: what they support, what should change, what worries them. Some are invited to present it in person to the MLAs.",
-    'lex.15.t':"Brief or lobbying?", 'lex.15.d':"Both try to influence a decision, but not in the same way. A <b>brief</b> is a public position, within a committee's official process: you know who is speaking and on what subject. <b>Lobbying</b> happens in private: meetings, calls or emails with a minister, a minister's office or public servants. We found no lobbyist registry in the Northwest Territories.",
-    'lex.7.t':"Recorded vote", 'lex.7.d':"A vote where each MLA’s name and choice are written down. In the Northwest Territories, the clerk calls members by riding, then the chair announces the count: in favour, opposed and abstentions. Hansard prints it under the heading “Recorded Vote”. That is where this site reads the votes. Most decisions are made without this roll call.",
-    'lex.8.t':"Votes and Proceedings", 'lex.8.d':"The record of the Chamber’s work, sitting day by sitting day: what was <i>done</i>, rather than what was <i>said</i>. This site reads Hansard instead, which gives the names at each recorded vote.",
-    'lex.9.t':"Hansard", 'lex.9.d':"The transcript of what was said in the Chamber, sitting by sitting. The Assembly publishes it in Word and PDF, in English.",
+    'lex.15.t':"Brief or lobbying?", 'lex.15.d':"Both try to influence a decision, but not in the same way. A <b>brief</b> is a public position, within a committee's official process: you know who is speaking and on what subject. <b>Lobbying</b> happens in private: meetings, calls or emails with a minister, a minister's office or public servants. We found no lobbyist registry in Nunavut.",
+    'lex.7.t':"Recorded vote", 'lex.7.d':"A vote where each MLA’s name and choice are written down. We found none in the Nunavut Assembly debates we have read since May 2026: votes there are taken by a show of hands. If Hansard publishes one, it will appear here.",
+    'lex.8.t':"Motion", 'lex.8.d':"A proposal an MLA puts to the Assembly, which then votes on it. Example: Motion 7-7(2), carried on November 5, 2026, adjourned the Assembly until February 25, 2027. The number means it is the 7th motion of the 7th Assembly, 2nd Session.",
+    'lex.9.t':"Hansard", 'lex.9.d':"The transcript of what was said in the Chamber, sitting by sitting. The Assembly first publishes an unedited version, known as the “Blues”. This site reads the English version. On December 24, 2026, the sitting of November 2, 2026 was online in Inuktitut only.",
     'lex.10.t':"Government House Leader", 'lex.10.d':"The minister who organizes government business in the Assembly: which bills are called and when.",
-    'lex.11.t':"Consensus government", 'lex.11.d':"How the Northwest Territories is governed. There are no parties: each member is elected as an individual in their riding. The 19 MLAs elect the Speaker by secret ballot and also choose the Premier and the ministers. Those who are neither ministers nor Speaker are called Regular Members. So there is no official opposition and no party line.",
-    'lex.12.t':"Minister Responsible for", 'lex.12.d':"The minister in charge of a specific organization or file, often in addition to a department. Example: the Northwest Territories Power Corporation.",
+    'lex.11.t':"Consensus government", 'lex.11.d':"How Nunavut is governed. There are no parties: each member is elected as an individual in their riding. The 22 MLAs then choose the Speaker, the Premier and the ministers from among themselves. So there is no official opposition and no party line.",
+    'lex.12.t':"Minister Responsible for", 'lex.12.d':"The minister in charge of a specific organization or file, often in addition to a department. Example: the Qulliq Energy Corporation.",
     'lex.13.t':"Attendance (%)", 'lex.13.d':"The figure shown under each MLA: out of the recorded votes in the Hansard of this Assembly, the share the person answered (for, against or abstaining). The count starts at the first vote of the Assembly, or at the swearing-in for someone who arrived mid-term. The Assembly publishes no attendance. It is an indicator of presence, not an official measure. A vote taken without calling the names is not counted.",
     // Who's involved
     'pers.sub':"Public roles not to be confused with those of ministers",
     'pers.g1':"Inside the Assembly",
     'pers.g2':"The Commissioner",
     'pers.g3':"The independent offices",
-    'pers.1.role':"Speaker of the Legislative Assembly", 'pers.1.desc':"Presides over the debates and keeps order. MLA for Nahendeh. The Speaker is chosen by the MLAs, from among themselves.",
-    'pers.2.role':"Commissioner of the Northwest Territories", 'pers.2.desc':"Sworn in on May 14, 2024 in Inuvik. Represents the federal government, opens the sessions of the Assembly and gives assent to bills. A province has a Lieutenant Governor instead, who represents the King.",
+    'pers.1.role':"Speaker of the Legislative Assembly", 'pers.1.desc':"Presides over the debates and keeps order. MLA for South Baffin. The Speaker is chosen by the MLAs, from among themselves.",
+    'pers.2.role':"Deputy Commissioner of Nunavut", 'pers.2.desc':"Gives assent to bills in place of the Commissioner. Eva Aariak’s term ended in 2026, according to Hansard of May 21, 2026. We found no official appointment of a successor. A province has a Lieutenant Governor instead, who represents the King.",
     'pers.2.badge':"Assent to laws",
-    'pers.3.role':"Auditor General of Canada", 'pers.3.desc':"The Auditor General of Canada audits the Government of the Northwest Territories and reports to the Assembly. In office since 2020.",
-    'pers.4.role':"Ombud", 'pers.4.desc':"Investigates complaints of unfairness about the territorial administration. In office since July 1, 2024, for five years.",
-    'pers.5.role':"Chief Electoral Officer (Elections NWT)", 'pers.5.desc':"Runs general elections, by-elections and plebiscites. In office since November 25, 2021. Terms last four years.",
-    'pers.6.role':"Integrity Commissioner", 'pers.6.desc':"Applies the rules on conflicts of interest and the conduct of MLAs. Appointment in effect June 3, 2026, for four years.",
-    'pers.7.role':"Information and Privacy Commissioner",
-    'pers.7.desc':"Reviews refusals of access to information and privacy complaints. In office since November 23, 2020. A second five-year term began on November 23, 2025 (Northwest Territories Gazette, A-519-2025).",
-    'pers.8.role':"Acting Languages Commissioner",
-    'pers.8.desc':"Investigates breaches of the Official Languages Act, which recognizes eleven: Chipewyan, Cree, English, French, Gwich’in, Inuinnaqtun, Inuktitut, Inuvialuktun, North Slavey, South Slavey and Tłı̨chǫ. Acting since January 10, 2025.",
-    'apercu.incomplet':"<b>This site is incomplete for now.</b> The Legislative Assembly’s website limits automated reading. It refused our requests and we stopped them. Here you will find the 19 MLAs and the ministers, taken from the official Chamber seating plan, but not yet the bills, their summaries or the votes. We have asked the Assembly for access and are waiting for a reply.",
+    'pers.3.role':"Auditor General of Canada", 'pers.3.desc':"The Auditor General of Canada audits the Government of Nunavut and reports to the Assembly. Term from June 8, 2020 to June 7, 2030.",
+    'pers.4.role':"Chief Electoral Officer (Elections Nunavut)", 'pers.4.desc':"Runs elections and plebiscites and enforces election laws. The Assembly recommended the appointment on October 24, 2024, for seven years.",
+    'pers.5.role':"Integrity Commissioner", 'pers.5.desc':"Receives concerns about the conduct of MLAs. The Assembly recommended a second five-year term on October 19, 2023.",
+    'pers.6.role':"Information and Privacy Commissioner", 'pers.6.desc':"Hears access to information appeals and privacy complaints about the Government of Nunavut. Makes recommendations, not orders. Term from March 23, 2026 to March 22, 2031.",
+    'pers.7.role':"Languages Commissioner",
+    'pers.7.desc':"Informs people of their language rights, investigates and recommends corrections. The Office names three official languages: Inuktut (Inuktitut and Inuinnaqtun), English and French. New five-year term since April 8, 2026.",
+    'pers.8.role':"Representative for Children and Youth",
+    'pers.8.desc':"Helps young people know their rights and makes sure the government respects them. In office since 2019, currently in a second term.",
+    'apercu.incomplet':"<b>What is still missing.</b> Bills from the 1st session are no longer on the Assembly’s website: we show those of the 2nd. No vote is shown name by name either. In the debates we have read, votes are taken by a show of hands and nobody is named. We are preparing a request to the Assembly.",
     'hero.cta3':"The glossary →",
     'stat.deputes':"MLAs in the Assembly",
-    'min.sansvotes':"Attendance at votes and sponsored bills: not collected yet.",
+    'min.sansvotes':"Attendance at votes: not shown, because votes do not name anyone. Official Assembly titles, in English and French.",
     'projhero.vide':"Bills will appear here as soon as the site can collect them. <b>Until then, here are the steps a bill follows.</b>",
-    'votehero.vide':"Votes will appear here as soon as the site can collect them. <b>Until then, here is how to read a vote.</b>",
+    'votehero.vide':"No name-by-name votes here for now. In the Assembly debates we have read since May 2026, votes are taken by a show of hands and Hansard names no one. <b>Here is how to read a vote all the same.</b>",
     'nlhero.vide':"<b>New laws will appear here as soon as the site can collect them.</b> A law that has received assent is not always in force.",
     'p404.lien.min':"Who sits on the Executive Council and in the Assembly.",
     'p404.lien.lex':"The Assembly’s jargon, explained.",
-    'apropos.sources.vide':"<b style=\"color:var(--ink)\">MLAs, ridings and ministers</b> — the <a href=\"https://www.ntlegislativeassembly.ca/file/chamber-seating-plan\" target=\"_blank\" rel=\"noopener\">official Chamber seating plan</a>, read on December 23, 2026.<br><b style=\"color:var(--ink)\">Commissioner and independent offices</b> — each one’s official website, or the Northwest Territories Gazette. The link is on each card.<br><b style=\"color:var(--ink)\">Bills, votes and email addresses</b> — no data for now. The Assembly’s website limits automated reading and protects email addresses from robots.",
-    'lex.pres.vide':"The share of recorded votes a person answered: for, against or abstaining, whichever way. The site calculates it. It is not an official measure. It is not shown for now: the votes have not been collected yet.",
+    'apropos.sources.vide':"<b style=\"color:var(--ink)\">No data on bills for now.</b>",
+    'lex.pres.vide':"The share of recorded votes a person answered. This site does not show it for Nunavut: the votes read in Hansard name no one, so nothing can be calculated.",
     'pers.badge.designee':"Independent office",
     'pers.info':"These people hold official public functions and are appointed through a legally defined process — that's what makes the information above public. That doesn't mean everything about them becomes public: I stick to their official function here, as with the rest of the site.",
     'h.lobby':"Lobbying",
     'lobby.sub':"Who talks to ministers — what is public and what is not",
-    'pers.source':"Official source →", 'pers.2.source2':"Swearing-in →",
-    'lobby.body':"<b>We found no lobbyist registry in the Northwest Territories.</b> We also found no lobbying statute in the official list of laws, dated December 1, 2023. If a registry exists, write to us and we will add it.",
-    'lobby.note':"What we did find: the Legislative Assembly and Executive Council Act bars an MLA from making paid representations on someone else’s behalf about a government contract or benefit or a matter tied to their duties (section 78). The government also publishes ministers’ meetings with outside people and groups.",
+    'pers.source':"Official source →", 'pers.2.source2':"Appointment →", 'pers.4.source2':"Appointment →", 'pers.8.source2':"Appointment →",
+    'lobby.body':"<b>We found no lobbyist registry in Nunavut.</b> We also found no official source on the subject. If a registry exists, write to us and we will add it.",
+    'lobby.note':"For a question about an MLA’s conduct, the Integrity Commissioner receives concerns.",
     'lobby.link1':"The ministers’ meeting registry ↗",
     
     // Petitions
-    'pet.sub':"In the Northwest Territories, on paper only",
+    'pet.sub':"In Nunavut, on paper only",
     
     // Where this data comes from
     'apropos.sources.h':"Public sources used here",
-    'apropos.sources.p':"<b style=\"color:var(--ink)\">Bills</b> — ntlegislativeassembly.ca, the list of bills of the 20th Assembly and the page of each one: date of each stage.<br><b style=\"color:var(--ink)\">Official text</b> — the bilingual PDF linked from each bill’s page. The French title is the one on its cover.<br><b style=\"color:var(--ink)\">Sponsor</b> — the Hansard of first reading, which names the person introducing the bill.<br><b style=\"color:var(--ink)\">Bill summaries</b> — generated by artificial intelligence (Claude API) from the official text. Each summary is labelled as such on the site.<br><b style=\"color:var(--ink)\">Recorded votes</b> — the Hansard of each sitting, under the heading “Recorded Vote”. A vote whose names do not add up to the announced total is not published.<br><b style=\"color:var(--ink)\">MLAs and Executive Council</b> — the official seating plan of the Chamber and each person’s profile.<br><b style=\"color:var(--ink)\">Attendance (%)</b> — computed from the recorded votes above and nothing else: it does not say who was in the Chamber.<br>",
+    'apropos.sources.p':"<b style=\"color:var(--ink)\">Bills</b> — <a href=\"https://www.assembly.nu.ca/bills-and-legislation\" target=\"_blank\" rel=\"noopener\">the Assembly’s official list</a>, in English and French: number, title and date of each stage. The Assembly prints titles in capitals; we restored normal case.<br><b style=\"color:var(--ink)\">Bill summaries</b> — the official summary printed at the start of each bill, in both languages, reproduced word for word. None is written by AI.<br><b style=\"color:var(--ink)\">“In short”</b> — the plain-language sentence above each bill is written by an AI from the official summary.<br><b style=\"color:var(--ink)\">Sponsor</b> — the person who moves first reading, according to that sitting’s unedited <a href=\"https://www.assembly.nu.ca/hansard\" target=\"_blank\" rel=\"noopener\">Hansard</a>.<br><b style=\"color:var(--ink)\">Motions</b> — the same Hansard, with the result announced by the Speaker.<br><b style=\"color:var(--ink)\">MLAs and Executive Council</b> — <a href=\"https://www.assembly.nu.ca/members/mla\" target=\"_blank\" rel=\"noopener\">the list of members</a> and each person’s official profile.<br><b style=\"color:var(--ink)\">Commissioner and independent offices</b> — an official source for each person, linked from their card.<br><b style=\"color:var(--ink)\">Laws as passed</b> — nothing for now. The Nunavut legislation website refuses AI tools, so we do not read it. It is open to everyone: <a href=\"https://www.nunavutlegislation.ca/\" target=\"_blank\" rel=\"noopener\">nunavutlegislation.ca</a>.<br><b style=\"color:var(--ink)\">Flags</b> — Wikimedia Commons. <a href=\"https://commons.wikimedia.org/wiki/File:Flag_of_Nunavut.svg\" target=\"_blank\" rel=\"noopener\">Flag of Nunavut</a>, public domain. <a href=\"https://commons.wikimedia.org/wiki/File:Flag_of_the_Franco-Nunavois.svg\" target=\"_blank\" rel=\"noopener\">Franco-Nunavois flag</a> by Marc pasquin, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>. On the home page, the side fields are extended.<br>",
 
     // Overview page
     'apercu.composition.sub':"Who sits in which role",
-    'apercu.recent.sub':"Click a bill to see its stage, the votes and its plain-language summary.",
+    'apercu.recent.sub':"Click a bill to see its stage, who introduced it and its official summary.",
     'maj.h':"Site updates",
-    'sujet.apercu':"The N.W.T. Legislative Assembly in plain language",
-    'sujet.ministres':"Northwest Territories ministers and MLAs",
-    'sujet.projets':"Northwest Territories bills",
+    'sujet.apercu':"The Legislative Assembly of Nunavut in plain language",
+    'sujet.ministres':"Nunavut ministers and MLAs",
+    'sujet.projets':"Nunavut bills",
     'sujet.votes':"Recorded votes in the Legislative Assembly",
     'sujet.lexique':"Legislative Assembly glossary",
     'fil.accueil':"Home",
@@ -394,17 +394,17 @@ const translations = {
     
     'promo.h':"Follow the bills that matter to you",
     'promo.p':"No password: a link arrives by email. Up to 3 bills followed in My file.",
-    'apercu.voirtout':"See all →",'apercu.source':'Official source: <a href="https://www.ntlegislativeassembly.ca/" target="_blank" rel="noopener">ntlegislativeassembly.ca</a>',
+    'apercu.voirtout':"See all →",'apercu.source':'Official source: <a href="https://www.assembly.nu.ca/" target="_blank" rel="noopener">assembly.nu.ca</a>',
     'commandite.sur':"Sponsorship",'commandite.h':"Sponsor your city",'commandite.p':"Open the follow-up of your city's council: agendas, votes and resolutions in plain language. A local sponsorship funds a city's coverage.",'commandite.cta':"Sponsor →",
 
     'promo.mesdossiers':"My file →",
     'footer.villes':"Cities:",
-    'maj.sub':"What changed on DossierNWT, newest first",
+    'maj.sub':"What changed on DossierNunavut, newest first",
     'bd.intro1':"Hi! My name is",
-    'bd.intro3':"Welcome to dossiernwt.ca, your first step into democracy!",
+    'bd.intro3':"Welcome to dossiernunavut.ca, your first step into democracy!",
     'bd.mot1':"If we want people to understand politics, politics has to be put in their words.",
     'bd.mot2':"When I first tried to take an interest in it, on top of not knowing the jargon, bills came as two lines… and fifty PDFs. Most people would simply walk away.",
-    'bd.mot3':"So I had an idea: use artificial intelligence first to read through all of it, then to put it in plain words. That's how DossierQuébec was born — and now DossierNWT.",
+    'bd.mot3':"So I had an idea: use artificial intelligence first to read through all of it, then to put it in plain words. That's how DossierQuébec was born — and now DossierNunavut.",
     'bd.mot4':"I've also given people a lexicon that explains the basics of political jargon.",
     'bd.linkedin':"Find me on LinkedIn ↗",
 
@@ -414,30 +414,30 @@ const translations = {
     'fil.regles':"The rules",
 
     'projets.tousvotes':"All recorded votes, motions included →",
-    'sujet.regles':"DossierNWT's sourcing rules",
+    'sujet.regles':"DossierNunavut's sourcing rules",
     'regleshero.l1':"The rules,",
     'regleshero.l2':"in black and white.",
     'regleshero.sub':"The site publishes what institutions have themselves published, with a link to the original. <b>And it says clearly what is missing.</b>",
     'regles.1.h':"No invented data",
     'regles.1.p':"This is rule number one. If a piece of information is missing, the field stays empty or the site says so. We do not guess and we do not fill in.",
     'regles.2.h':"Primary sources only",
-    'regles.2.p':"We cite the institution itself, never someone talking about it: the Legislative Assembly of the Northwest Territories (<a href=\"https://www.ntlegislativeassembly.ca/\" target=\"_blank\" rel=\"noopener\">ntlegislativeassembly.ca</a>) for the MLAs and the Executive Council, then for bills and votes once we can collect them. Two exceptions, stated on the pages: the population of municipalities comes from Wikipedia until we confirm it. Ministers’ French titles are translated by DossierNWT.",
+    'regles.2.p':"We cite the institution itself, never someone talking about it: the Legislative Assembly of Nunavut (<a href=\"https://www.assembly.nu.ca/\" target=\"_blank\" rel=\"noopener\">assembly.nu.ca</a>) for MLAs, the Executive Council, bills and motions. The Assembly allows the material on its website to be reproduced. It does not vouch for the accuracy of this copy, does not endorse DossierNunavut and is not affiliated with it.",
     'regles.3.h':"No news media",
     'regles.3.p':"Nothing is taken from the media.",
     'regles.4.h':"We respect a website's refusal",
-    'regles.4.p':"If a website asks automated tools not to read it, we do not read it, even when it would be technically possible. We also keep a slow pace: ten seconds between two reads on ntlegislativeassembly.ca. We never work around a CAPTCHA or an anti-bot protection: that is why MLAs’ email addresses, protected by the Assembly’s website, are not here. When access is blocked, we stop: permission is needed.",
+    'regles.4.p':"If a website asks automated tools not to read it, we do not read it, even when it would be technically possible. That is the case for nunavutlegislation.ca, the Nunavut legislation website: we link to it without reading it. We also keep a slow pace: ten seconds between two reads on assembly.nu.ca. We never work around a CAPTCHA or an anti-bot protection.",
     'regles.8.h':"The official text always prevails",
-    'regles.8.p':"When the site publishes summaries, they will be made from the official text, with a link to the full text. If anything differs, the original document is the one that counts. The site is independent and has no official status.",
+    'regles.8.p':"Every bill links to its full text. If anything differs, the original document is the one that counts. The versions reproduced here have no official sanction. The Assembly also prepares Inuit Language translations, but only the English and French versions of a bill are authoritative. DossierNunavut is in English and French: we do not publish machine translation into the Inuit Language.",
     'regles.9.h':"We explain what is missing",
     'regles.9.p':"When a source is absent or incomplete, the page says so and says why. An absence must never be read as silence from the person.",
     // N.-B. : la page des bénévoles (23 nov. 2026).
     'fil.benevoles':"Volunteers",
-    'sujet.benevoles':"DossierNWT's volunteers",
+    'sujet.benevoles':"DossierNunavut's volunteers",
     'benevoleshero.l1':"Volunteers,",
     'benevoleshero.l2':"pick up a pen.",
-    'benevoleshero.sub':"Want to give DossierNWT a hand? There are several ways. <b>The easiest is Reddit.</b>",
+    'benevoleshero.sub':"Want to give DossierNunavut a hand? There are several ways. <b>The easiest is Reddit.</b>",
     'benevoles.reddit.h':"The easiest: r/DossierCanada",
-    'benevoles.aucun':"The site has no summaries yet: yours can be the first.",
+    'benevoles.aucun':"",
     'benevoles.reddit.p':"On <a href=\"https://www.reddit.com/r/DossierCanada/\" target=\"_blank\" rel=\"noopener\">r/DossierCanada</a>, you can report an error, ask a question or propose a summary of a bill. A Reddit account is all you need.",
     'benevoles.autres.h':"Other ways to get involved",
     'benevoles.autres.1':"<b>Your city</b>: raise your hand on the <a href=\"/en/represent-your-city\">Represent your city</a> page so we cover your city council.",
@@ -447,9 +447,9 @@ const translations = {
     'legend.s2':"Second reading & committee",
     'legend.s3':"Third reading / Assent",
     'benevoles.1.h':"Pick a bill",
-    'benevoles.1.p':"Pick a bill that interests you on the Assembly’s official website, <a href=\"https://www.ntlegislativeassembly.ca/documents-proceedings/bills\" target=\"_blank\" rel=\"noopener\">ntlegislativeassembly.ca</a>, then read its text.",
+    'benevoles.1.p':"Pick a bill that interests you on the <a href=\"/en/bills\">Bills</a> page, then read its official text.",
     'benevoles.2.h':"Make a post on r/DossierCanada",
-    'benevoles.2.p':"Put “NWT” and the bill number in the title, for example “NWT – Bill 12”. In the post, write your summary or correction in a few short bullet points. Say what the bill changes and who it affects, without saying whether it is a good idea.",
+    'benevoles.2.p':"Put “NU” and the bill number in the title, for example “NU – Bill 12”. In the post, write your summary or correction in a few short bullet points. Say what the bill changes and who it affects, without saying whether it is a good idea.",
     'benevoles.3.h':"We check it, then publish it",
     'benevoles.3.p':"Your text is checked by AI: each statement is compared with the official text of the bill. If it is accurate, it appears on the site with your username.",
     'benevoles.cta':"Go to r/DossierCanada",
@@ -461,7 +461,7 @@ const translations = {
     'fil.introuvable':"Page not found",
     'sujet.introuvable':"Page not found",
     'p404.bande.h':"⚠️ Error 404 — this address leads nowhere",
-    'p404.bande.p':"The page you asked for does not exist on DossierNWT, or its address has changed. Nothing serious: <b>the rest of the site is one click away.</b>",
+    'p404.bande.p':"The page you asked for does not exist on DossierNunavut, or its address has changed. Nothing serious: <b>the rest of the site is one click away.</b>",
     'p404.l1':"This page was dead",
     'p404.l2':"on arrival.",
     'p404.sub':"Like many bills: introduced with the best intentions, never passed. <b>Or the address has a typo, which happens even to legislative drafters.</b>",
@@ -488,10 +488,10 @@ const translations = {
     'quicknav.lexiqueitem':"Glossary",
     'quicknav.apropos':"Where this data comes from",
 
-    'mission.assnat.tag':"What ntlegislativeassembly.ca does",
+    'mission.assnat.tag':"What assembly.nu.ca does",
     'mission.assnat.1':"Organizes everything by official document",
     'mission.assnat.2':"The official source for the Assembly’s work",
-    'mission.assnat.3':"Neutral — never compares or summarizes",
+    'mission.assnat.3':"Publishes an official summary of each bill",
     'mission.site.tag':"What this site tries to do",
     'mission.site.1':"Organizes everything by person: one profile, all their files",
     'mission.site.2':"Translates the jargon into plain language (see the Glossary)",
@@ -679,15 +679,15 @@ function poserSessionAffiche(){
     if(typeof renderTicker === 'function') renderTicker();
   }
   // N.-B. (maquette) : dans le bandeau de l'accueil, la prochaine séance lue au calendrier de
-  // ntlegislativeassembly.ca (scrapers/calendrier.js). Une date passée ne s'affiche pas : le bandeau garde la session.
+  // assembly.nu.ca (scrapers/calendrier.js). Une date passée ne s'affiche pas : le bandeau garde la session.
   const etat = document.querySelector('.nb-etat .status');
   const s = stats && stats.prochaineSeance;
   if(etat && s && !ASSEMBLY.dissolved && s.date >= new Date().toLocaleDateString('en-CA')){
     const [a, m, j] = s.date.split('-').map(Number);
     const jour = new Date(a, m - 1, j).toLocaleDateString(currentLang === 'en' ? 'en-CA' : 'fr-CA', { day:'numeric', month:'long', year:'numeric' });
     etat.innerHTML = currentLang === 'en'
-      ? '<b>Next sitting: ' + jour + '.</b> New bills appear here as soon as they are tabled in the Legislative Assembly.'
-      : '<b>Prochaine séance le ' + jour + '.</b> Les nouveaux projets de loi apparaîtront ici dès leur dépôt à l’Assemblée législative.';
+      ? '<b>Next sitting: ' + jour + '.</b> New bills appear here within a week or so of being introduced.'
+      : '<b>Prochaine séance le ' + jour + '.</b> Les nouveaux projets de loi paraissent ici environ une semaine après leur dépôt.';
   }
 }
 function applyLanguage(){
@@ -728,25 +728,25 @@ function applyLanguage(){
   poserSessionAffiche();
   // N.-B. : « + Représentez votre ville » ouvre le formulaire de DossierQuébec dans la langue de la page.
   const rtv = document.getElementById('lienRtv');
-  // Depuis le 9 novembre 2026, DossierNWT a SA page : la pastille et le pied de page
+  // Depuis le 9 novembre 2026, DossierNunavut a SA page : la pastille et le pied de page
   // n'envoient plus sur dossierquebec.ca, qui montrait une liste de villes québécoises.
   for(const a of [rtv, ...document.querySelectorAll('.lienRtv')]) if(a) a.href = currentLang === 'en' ? '/en/represent-your-city' : '/represente-ta-ville';
   // L'infobulle de la bascule de thème suit la langue elle aussi.
   if(typeof appliquerTheme === 'function') appliquerTheme();
 }
 
-/* La dissolution (prochaine élection générale : octobre 2027) : rien à corriger ici pour l'instant. Les textes de la
+/* La dissolution (élection générale) : rien à corriger ici pour l'instant. Les textes de la
    dissolution québécoise de 2026 ont été retirés le 23 déc. 2026. À écrire avant de passer ASSEMBLY.dissolved à true. */
 function applyAssemblyState(){}
 
 /* LA BASCULE DE LANGUE : le drapeau de l'AUTRE langue, seul, sans « EN » ni « FR » (comme DossierYukon et DossierPEI,
-   Martin, 23 déc. 2026). Son nom reste dans aria-label et title. Dessins de Wikimedia Commons, domaine public :
-   Flag_of_the_Northwest_Territories.svg et Flag_of_the_FrancoTenois.svg. */
+   Martin, 23 déc. 2026). Son nom reste dans aria-label et title. Dessins de Wikimedia Commons :
+   Flag_of_Nunavut.svg (domaine public) et Flag_of_the_Franco-Nunavois.svg (Marc pasquin, CC BY-SA 3.0, crédité dans /sources). */
 function poserBasculeLangue(b){
   const fr = currentLang !== 'en';
   b.classList.add('lang-drapeau');
-  b.innerHTML = fr ? '<img src="/commun/drapeau-tno.svg" alt="" width="36" height="18">'
-                   : '<img src="/commun/drapeau-franco-tenois.svg" alt="" width="27" height="18">';
+  b.innerHTML = fr ? '<img src="/commun/drapeau-nunavut.svg" alt="" width="32" height="18">'
+                   : '<img src="/commun/drapeau-franco-nunavois.svg" alt="" width="30" height="18">';
   b.setAttribute('lang', fr ? 'en' : 'fr');
   b.setAttribute('aria-label', fr ? 'English version' : 'Version française');
   b.setAttribute('title', fr ? 'English version' : 'Version française');
@@ -763,7 +763,7 @@ document.getElementById('langToggle')?.addEventListener('click', ()=>{
 
 /* ---------------- DATA ---------------- */
 
-// T.N.‑O. (23 déc. 2026) : AUCUN PARTI. L'Assemblée fonctionne par consensus : les 19 personnes sont
+// Nunavut : AUCUN PARTI. L'Assemblée fonctionne par consensus : les 22 personnes sont
 // élues à titre individuel, puis choisissent entre elles la présidence, la ou le premier ministre et
 // les ministres. Les tables de partis restent vides : une pastille sans sigle ne se dessine pas.
 const partyColors = {};
@@ -819,7 +819,7 @@ function displayStep(step){
 // Remplacée ici par un vrai stockage local (localStorage), avec la même interface
 // (.get(key) -> {value} | null, .set(key, value)) pour ne pas toucher aux appels
 // existants plus bas. Préfixe pour éviter les collisions avec d'autres clés.
-const PREFIXE_STOCKAGE = 'dossiernwt:';
+const PREFIXE_STOCKAGE = 'dossiernunavut:';
 window.storage = {
   async get(key){
     const value = localStorage.getItem(PREFIXE_STOCKAGE + key);
@@ -880,7 +880,7 @@ let followedBills = {};
 async function loadFollowedBills(){
   followedBills = {};
   if(!currentUser) return;
-  const { data, error } = await supabaseClient.from('nt_dossiers_suivis')
+  const { data, error } = await supabaseClient.from('nu_dossiers_suivis')
     .select('dossier_id').eq('user_id', currentUser.id).eq('ville', 'assemblee');
   if(error){ console.error('loadFollowedBills:', error); return; }
   for(const row of (data || [])){
@@ -897,8 +897,8 @@ async function toggleFollowBill(billId, btnId){
   if(btn) btn.disabled = true;
   const cle = { user_id: currentUser.id, ville: 'assemblee', dossier_id: 'pl:' + billId };
   const { error } = followedBills[billId]
-    ? await supabaseClient.from('nt_dossiers_suivis').delete().eq('user_id', cle.user_id).eq('ville', cle.ville).eq('dossier_id', cle.dossier_id)
-    : await supabaseClient.from('nt_dossiers_suivis').upsert(
+    ? await supabaseClient.from('nu_dossiers_suivis').delete().eq('user_id', cle.user_id).eq('ville', cle.ville).eq('dossier_id', cle.dossier_id)
+    : await supabaseClient.from('nu_dossiers_suivis').upsert(
         { ...cle, numero: 'PL ' + b.num, objet: String(b.title || '').slice(0, 600) },
         { onConflict: 'user_id,ville,dossier_id', ignoreDuplicates: true });
   if(error){
@@ -1207,7 +1207,7 @@ const slugElu = (n) => String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').
 // Un clic copie le résumé et le lien, sans menu (Martin, 22 oct. 2026) ; ✓ le confirme.
 function ouvrirPartageElu(bouton, nom){
   const isEn = currentLang === 'en';
-  const lien = `https://dossiernwt.ca/ministres?elu=${slugElu(nom)}${isEn ? '&lang=en' : ''}`;
+  const lien = `https://dossiernunavut.ca/ministres?elu=${slugElu(nom)}${isEn ? '&lang=en' : ''}`;
   const texte = `${resumeElu(nom, isEn)} ${lien}`;
   const fait = () => {
     const avant = bouton.innerHTML;
@@ -1348,12 +1348,12 @@ async function upsertFollow(personType, personKey, isFollowed){
   try{
     let error;
     if(isFollowed){
-      ({ error } = await supabaseClient.from('nt_follows').upsert(
+      ({ error } = await supabaseClient.from('nu_follows').upsert(
         { user_id: currentUser.id, person_type: personType, person_key: personKey },
         { onConflict: 'user_id,person_type,person_key' }
       ));
     } else {
-      ({ error } = await supabaseClient.from('nt_follows').delete()
+      ({ error } = await supabaseClient.from('nu_follows').delete()
         .eq('user_id', currentUser.id).eq('person_type', personType).eq('person_key', personKey));
     }
     if(error) console.error('Supabase follow sync error:', error);
@@ -1362,7 +1362,7 @@ async function upsertFollow(personType, personKey, isFollowed){
 
 async function loadFollowsFromSupabase(){
   if(!currentUser) return;
-  const { data, error } = await supabaseClient.from('nt_follows')
+  const { data, error } = await supabaseClient.from('nu_follows')
     .select('person_type, person_key').eq('user_id', currentUser.id);
   if(error){ console.error(error); return; }
   followed = {};
@@ -1380,7 +1380,7 @@ let myFlaggedBills = {};
 async function loadMyFlagsFromSupabase(){
   myFlaggedBills = {};
   if(!currentUser) return;
-  const { data, error } = await supabaseClient.from('nt_bill_flags')
+  const { data, error } = await supabaseClient.from('nu_bill_flags')
     .select('bill_id').eq('user_id', currentUser.id);
   if(error){ console.error('loadMyFlagsFromSupabase failed:', error); return; }
   for(const row of (data || [])) myFlaggedBills[row.bill_id] = true;
@@ -1408,7 +1408,7 @@ async function requestExplanation(billId, btnId){
   }
   const uid = fresh.user.id;
 
-  const { error } = await supabaseClient.from('nt_bill_flags').insert({ user_id: uid, bill_id: billId });
+  const { error } = await supabaseClient.from('nu_bill_flags').insert({ user_id: uid, bill_id: billId });
   if(error && error.code !== '23505'){
     console.error('requestExplanation insert error:', error);
     if(btn) btn.disabled = false;
@@ -1418,7 +1418,7 @@ async function requestExplanation(billId, btnId){
     let atLimit = false;
     try{
       const since = new Date(Date.now() - 30*864e5).toISOString();
-      const { count } = await supabaseClient.from('nt_bill_flags')
+      const { count } = await supabaseClient.from('nu_bill_flags')
         .select('*', { count: 'exact', head: true }).gte('created_at', since);
       atLimit = (typeof count === 'number' && count >= 10);
     }catch(e){}
@@ -1451,7 +1451,7 @@ async function removeExplanation(billId, btnId){
   const isEn = currentLang === 'en';
   const btn = document.getElementById(btnId);
   if(btn) btn.disabled = true;
-  const { error } = await supabaseClient.from('nt_bill_flags')
+  const { error } = await supabaseClient.from('nu_bill_flags')
     .delete().eq('user_id', currentUser.id).eq('bill_id', billId);
   if(error){
     console.error('removeExplanation delete error:', error);
@@ -1586,9 +1586,9 @@ async function mdQuota(){
   const plafond = MD_PLAFOND;
   if(!currentUser) return { total: 0, sur: null, parties: null };
   const [d, m, o] = await Promise.all([
-    supabaseClient.from('nt_dossiers_suivis').select('ville'),
-    supabaseClient.from('nt_alertes_mots_cles').select('portee'),
-    supabaseClient.from('nt_organismes_suivis').select('id'),
+    supabaseClient.from('nu_dossiers_suivis').select('ville'),
+    supabaseClient.from('nu_alertes_mots_cles').select('portee'),
+    supabaseClient.from('nu_organismes_suivis').select('id'),
   ]);
   // (Les organismes non plus, depuis le 21 oct. 2026 : septième outil de l'abonnement, plafond à part,
   // scripts/supabase-organismes-retour.sql. On les lit encore pour le détail.)
@@ -1729,7 +1729,7 @@ async function mdOrganismes(isEn){
   }
   let suivis = [], d = null;
   try{
-    const { data, error } = await supabaseClient.from('nt_organismes_suivis').select('id, nom').eq('portee', 'assemblee').order('created_at');
+    const { data, error } = await supabaseClient.from('nu_organismes_suivis').select('id, nom').eq('portee', 'assemblee').order('created_at');
     if(error) throw error;
     suivis = data || [];
     d = await organismesServeur(suivis.map((x) => 'c=' + encodeURIComponent(x.nom)).join('&'));
@@ -1787,7 +1787,7 @@ async function mdSuivreOrganisme(i){
   const o = _mdOrgResultats[i];
   const note = document.getElementById('mdOrgNote');
   if(!o || !currentUser) return;
-  const { error } = await supabaseClient.from('nt_organismes_suivis').insert({ user_id: currentUser.id, nom: o.cle, portee: 'assemblee' });
+  const { error } = await supabaseClient.from('nu_organismes_suivis').insert({ user_id: currentUser.id, nom: o.cle, portee: 'assemblee' });
   if(error){
     note.textContent = /duplicate|23505/.test(error.message + error.code) ? (isEn ? 'Already followed.' : 'Déjà suivi.')
       : /limite de \d+ organismes/.test(error.message) ? (isEn ? `All ${MD_ORG_MAX} are used.` : `Vos ${MD_ORG_MAX} organismes sont utilisés.`)
@@ -1799,7 +1799,7 @@ async function mdSuivreOrganisme(i){
 }
 async function mdRetirerOrganisme(id){
   const isEn = currentLang === 'en';
-  const { error } = await supabaseClient.from('nt_organismes_suivis').delete().eq('id', id);
+  const { error } = await supabaseClient.from('nu_organismes_suivis').delete().eq('id', id);
   if(error){ const n = document.getElementById('mdOrgNote'); if(n) n.textContent = isEn ? 'Could not remove it. Try again.' : 'Impossible de le retirer. Réessayez.'; return; }
   mdOrganismes(isEn);
 }
@@ -1822,7 +1822,7 @@ async function mdConsultations(isEn){
   }
   let d = null;
   try{
-    const { data } = await supabaseClient.from('nt_dossiers_suivis').select('dossier_id').eq('ville', 'assemblee');
+    const { data } = await supabaseClient.from('nu_dossiers_suivis').select('dossier_id').eq('ville', 'assemblee');
     const ids = (data || []).map((x) => /^pl:(\d+)$/.exec(x.dossier_id)?.[1]).filter(Boolean);
     d = await consultationsServeur(ids);
   }catch(e){}
@@ -1862,7 +1862,7 @@ async function mdPreoccupations(isEn){
   // manque ou tombe, on retombe sur le tableau publié chaque matin (data/preoccupations.json).
   if(!_preoc){
     try{
-      const { data, error } = await supabaseClient.rpc('nt_preoccupations_tableau');
+      const { data, error } = await supabaseClient.rpc('nu_preoccupations_tableau');
       if(error || !data) throw error || new Error('vide');
       const sujets = (data.sujets || []).map((s) => ({ fr: s.sujet, en: s.sujet, n: s.n }));
       _preoc = { recus: data.recus || 0, mentions: sujets.reduce((t, s) => t + s.n, 0), sujets, direct: true };
@@ -1906,7 +1906,7 @@ async function mdEnvoyerPreoccupation(){
     return;
   }
   btn.disabled = true;
-  const { error } = await supabaseClient.from('nt_preoccupations').insert({ texte: texte.slice(0, 2000) });
+  const { error } = await supabaseClient.from('nu_preoccupations').insert({ texte: texte.slice(0, 2000) });
   btn.disabled = false;
   if(error){
     console.error('preoccupations:', error);
@@ -1935,7 +1935,7 @@ async function renderAdminPreoccupations(){
   if(!zone) return;
   if(!(await checkIsAdmin())){ zone.innerHTML = ''; return; }
   const isEn = currentLang === 'en';
-  const { data, error } = await supabaseClient.from('nt_preoccupations').select('id, texte, statut, sujet, created_at').order('created_at', { ascending: false }).limit(200);
+  const { data, error } = await supabaseClient.from('nu_preoccupations').select('id, texte, statut, sujet, created_at').order('created_at', { ascending: false }).limit(200);
   if(error){ console.error('renderAdminPreoccupations:', error); zone.innerHTML = `<div class="account-note">${isEn ? 'Messages could not be read.' : 'Les messages n’ont pas pu être lus.'}</div>`; return; }
   // Les sujets : ceux déjà donnés à un message, plus ceux du tableau publié. Le sujet EST son libellé
   // (« Coût du logement ») : Martin les crée et les range lui-même, sans IA (18 oct. 2026).
@@ -1957,7 +1957,7 @@ async function renderAdminPreoccupations(){
     ${lignes ? `<div class="admin-preoc-defile"><table class="admin-preoc"><thead><tr><th>${isEn ? 'Date' : 'Date'}</th><th>Message</th><th>${isEn ? 'Status' : 'Statut'}</th><th>${isEn ? 'Approved' : 'Approuvé'}</th><th>${isEn ? 'Topic' : 'Sujet'}</th></tr></thead><tbody>${lignes}</tbody></table></div>` : `<p class="account-note">${isEn ? 'No message yet.' : 'Aucun message pour l’instant.'}</p>`}`;
 }
 async function adminPreocSpam(id, spam){
-  const { error } = await supabaseClient.from('nt_preoccupations').update(spam ? { statut: 'spam', sujet: null } : { statut: 'nouveau', sujet: null }).eq('id', id);
+  const { error } = await supabaseClient.from('nu_preoccupations').update(spam ? { statut: 'spam', sujet: null } : { statut: 'nouveau', sujet: null }).eq('id', id);
   if(error){ console.error('adminPreocSpam:', error); alert(currentLang === 'en' ? 'Not saved.' : 'Pas enregistré.'); }
   renderAdminPreoccupations();
 }
@@ -1967,13 +1967,13 @@ async function adminPreocSujet(id, sujet, menu){
     if(libelle.length < 2){ if(menu) renderAdminPreoccupations(); return; }
     sujet = libelle;
   }
-  const { error } = await supabaseClient.from('nt_preoccupations').update(sujet ? { sujet } : { statut: 'nouveau', sujet: null }).eq('id', id);
+  const { error } = await supabaseClient.from('nu_preoccupations').update(sujet ? { sujet } : { statut: 'nouveau', sujet: null }).eq('id', id);
   if(error){ console.error('adminPreocSujet:', error); alert(currentLang === 'en' ? 'Not saved.' : 'Pas enregistré.'); }
   renderAdminPreoccupations();
 }
 async function adminPreocApprouver(id, aUnSujet){
   if(!aUnSujet){ alert(currentLang === 'en' ? 'Pick a topic first, in the menu next to Spam.' : 'Choisissez d’abord un sujet, dans le menu à côté de Spam.'); return; }
-  const { error } = await supabaseClient.from('nt_preoccupations').update({ statut: 'classe' }).eq('id', id);
+  const { error } = await supabaseClient.from('nu_preoccupations').update({ statut: 'classe' }).eq('id', id);
   if(error){ console.error('adminPreocApprouver:', error); alert(currentLang === 'en' ? 'Not saved.' : 'Pas enregistré.'); }
   renderAdminPreoccupations();
 }
@@ -2036,7 +2036,7 @@ async function mdTelecharger(jeu, bouton){
     const blob = await r.blob();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = (r.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/)?.[1] || `dossiernwt-${jeu}.csv`;
+    a.download = (r.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/)?.[1] || `dossiernunavut-${jeu}.csv`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }catch(e){
@@ -2180,8 +2180,8 @@ async function mdAlertes(isEn){
     return;
   }
   const [m, p] = await Promise.all([
-    supabaseClient.from('nt_alertes_mots_cles').select('id, mot').eq('portee', 'assemblee').order('created_at'),
-    supabaseClient.from('nt_alertes_preferences').select('actif').maybeSingle(),
+    supabaseClient.from('nu_alertes_mots_cles').select('id, mot').eq('portee', 'assemblee').order('created_at'),
+    supabaseClient.from('nu_alertes_preferences').select('actif').maybeSingle(),
   ]);
   const mots = m.data ?? [];
   const actif = p.data?.actif !== false;
@@ -2221,7 +2221,7 @@ async function mdAjouterMot(){
   const note = document.getElementById('mdMotNote');
   const mot = (champ?.value || '').trim().replace(/\s+/g, ' ');
   if(mot.length < 2 || mot.length > 60){ note.textContent = isEn ? 'Between 2 and 60 characters.' : 'Entre 2 et 60 caractères.'; return; }
-  const { error } = await supabaseClient.from('nt_alertes_mots_cles').insert({ user_id: currentUser.id, mot, portee: 'assemblee' });
+  const { error } = await supabaseClient.from('nu_alertes_mots_cles').insert({ user_id: currentUser.id, mot, portee: 'assemblee' });
   if(error){
     note.textContent = /duplicate|23505/.test(error.message + error.code) ? (isEn ? 'This keyword is already in your list.' : 'Ce mot-clé est déjà dans votre liste.')
       : /limite de \d+ mots/.test(error.message) ? (isEn ? `All ${MD_MOTS_MAX} keywords are used.` : `Vos ${MD_MOTS_MAX} mots-clés sont utilisés.`)
@@ -2233,13 +2233,13 @@ async function mdAjouterMot(){
 }
 async function mdRetirerMot(id){
   const isEn = currentLang === 'en';
-  const { error } = await supabaseClient.from('nt_alertes_mots_cles').delete().eq('id', id);
+  const { error } = await supabaseClient.from('nu_alertes_mots_cles').delete().eq('id', id);
   if(error){ const n = document.getElementById('mdMotNote'); if(n) n.textContent = isEn ? 'Could not remove it. Try again.' : 'Impossible de le retirer. Réessayez.'; return; }
   mdAlertes(isEn);
 }
 async function mdAlertesActif(actif){
   const isEn = currentLang === 'en';
-  const { error } = await supabaseClient.from('nt_alertes_preferences').upsert({ user_id: currentUser.id, actif, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+  const { error } = await supabaseClient.from('nu_alertes_preferences').upsert({ user_id: currentUser.id, actif, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
   if(error){ const n = document.getElementById('mdMotNote'); if(n) n.textContent = isEn ? 'The change was not saved. Try again.' : 'Le changement n’a pas été enregistré. Réessayez.'; return; }
   mdAlertes(isEn);
 }
@@ -2303,7 +2303,7 @@ async function mdVeille(isEn){
     zone.innerHTML = `<div class="md-carte">${tete}<p class="md-note">${isEn ? 'Reserved for subscribers.' : 'Réservé aux abonné·e·s.'} <a class="md-lien" href="/abonnement">${isEn ? 'See the subscription' : 'Voir l’abonnement'}</a></p></div>`;
     return;
   }
-  const { data, error } = await supabaseClient.from('nt_alertes_preferences').select('veille_themes').maybeSingle();
+  const { data, error } = await supabaseClient.from('nu_alertes_preferences').select('veille_themes').maybeSingle();
   if(error){
     zone.innerHTML = `<div class="md-carte">${tete}<p class="md-note">${isEn ? 'Topic watch is not available yet. Come back soon.' : 'La veille par thème n’est pas encore ouverte. Revenez bientôt.'}</p></div>`;
     return;
@@ -2323,7 +2323,7 @@ async function mdVeilleChoix(){
   const isEn = currentLang === 'en';
   const note = document.getElementById('mdVeilleNote');
   const themes = [...document.querySelectorAll('#mdVeille input[type="checkbox"]:checked')].map((c) => c.value);
-  const { error } = await supabaseClient.from('nt_alertes_preferences').upsert({ user_id: currentUser.id, veille_themes: themes, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+  const { error } = await supabaseClient.from('nu_alertes_preferences').upsert({ user_id: currentUser.id, veille_themes: themes, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
   if(error){
     if(note) note.textContent = /abonn/.test(error.message) ? (isEn ? 'Reserved for subscribers.' : 'Réservé aux abonné·e·s.') : (isEn ? 'The change was not saved. Try again.' : 'Le changement n’a pas été enregistré. Réessayez.');
     return;
@@ -2692,15 +2692,15 @@ window.abUtiliserCode = abUtiliserCode;
 function abMessageCode(code, quoi, isEn){
   const lien = `${location.origin}/abonnement?code=${encodeURIComponent(code.replace(/-/g, ''))}${isEn ? '&lang=en' : ''}#code`;
   return {
-    sujet: isEn ? 'A DossierNWT subscription for you' : 'Un abonnement à DossierNWT pour vous',  // N.-B.
+    sujet: isEn ? 'A DossierNunavut subscription for you' : 'Un abonnement à DossierNunavut pour vous',  // N.-B.
     corps: isEn
-      ? `I am giving you ${quoi} of DossierNWT: bills, votes and MLAs of the Legislative Assembly of the Northwest Territories, with the subscriber tools.
+      ? `I am giving you ${quoi} of DossierNunavut: bills, votes and MLAs of the Legislative Assembly of Nunavut, with the subscriber tools.
 
 Click to activate it (the code is already filled in):
 ${lien}
 
 Code: ${code}`
-      : `Je vous offre ${quoi} à DossierNWT : projets de loi, votes et élu·e·s de l’Assemblée législative des Territoires du Nord-Ouest, avec les outils des abonné·e·s.
+      : `Je vous offre ${quoi} à DossierNunavut : projets de loi, votes et élu·e·s de l’Assemblée législative du Nunavut, avec les outils des abonné·e·s.
 
 Cliquez pour l’activer (le code est déjà inscrit) :
 ${lien}
@@ -2957,10 +2957,10 @@ async function renderAdminFlagCounts(){
   // des « #27053 ». Admins seulement, donc jamais payé par un visiteur ordinaire.
   await chargerChallenges();
 
-  const { data, error } = await supabaseClient.from('nt_bill_flags').select('bill_id');
+  const { data, error } = await supabaseClient.from('nu_bill_flags').select('bill_id');
   if(error){ console.error('renderAdminFlagCounts failed:', error); container.innerHTML = ''; return; }
   // État de campagne (seuil courant + escalade en attente) — table bill_campaign.
-  const { data: campData } = await supabaseClient.from('nt_bill_campaign').select('bill_id, threshold, escalation_pending');
+  const { data: campData } = await supabaseClient.from('nu_bill_campaign').select('bill_id, threshold, escalation_pending');
   const camp = {}; for(const r of (campData || [])) camp[r.bill_id] = r;
 
   const isEn = currentLang === 'en';
@@ -2994,11 +2994,11 @@ async function renderAdminFlagCounts(){
 // escalation_pending → le prochain digest aux 2 semaines annonce « le parrain a
 // répondu mais insuffisant, on continue jusqu'à X ». Mutation via la RLS admin.
 async function adminResend(billId){
-  const { data } = await supabaseClient.from('nt_bill_campaign').select('threshold').eq('bill_id', billId).maybeSingle();
+  const { data } = await supabaseClient.from('nu_bill_campaign').select('threshold').eq('bill_id', billId).maybeSingle();
   const cur = data ? data.threshold : PETITION_TIERS[0];
   const next = PETITION_TIERS.find(t => t > cur) ?? cur;
   if(next === cur && !confirm('Seuil déjà au maximum. Renvoyer quand même un courriel d\'escalade au prochain digest ?')) return;
-  const { error } = await supabaseClient.from('nt_bill_campaign').upsert(
+  const { error } = await supabaseClient.from('nu_bill_campaign').upsert(
     { bill_id: billId, threshold: next, escalation_pending: true, updated_at: new Date().toISOString() },
     { onConflict: 'bill_id' }
   );
@@ -3010,14 +3010,14 @@ async function adminResend(billId){
 // Reset (bouton admin) : efface la campagne de ce projet — repart à zéro.
 async function adminReset(billId){
   if(!confirm('Réinitialiser la campagne de ce projet (repart à zéro) ?')) return;
-  const { error } = await supabaseClient.from('nt_bill_campaign').delete().eq('bill_id', billId);
+  const { error } = await supabaseClient.from('nu_bill_campaign').delete().eq('bill_id', billId);
   if(error){ alert('Erreur : ' + error.message); return; }
   renderAdminFlagCounts();
 }
 
 /* ---------------- RENDER ---------------- */
 const mailIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>';
-const deputesDirectoryUrl = 'https://www.ntlegislativeassembly.ca/meet-members/all';   // N.-B. : les courriels sont masqués sur ntlegislativeassembly.ca, la fiche reste le chemin
+const deputesDirectoryUrl = 'https://www.assembly.nu.ca/members/mla';
 
 
 
@@ -3325,7 +3325,7 @@ function renderPetitions(targetId){
   if(!el) return;
   const isEn = currentLang === 'en';
   if(petitions.length === 0){
-    // Les règles des pétitions aux T.N.‑O. n'ont pas été lues : on ne les décrit pas. Aucune page n'affiche ce bloc.
+    // Les règles des pétitions au Nunavut n'ont pas été lues : on ne les décrit pas. Aucune page n'affiche ce bloc.
     const emptyMsg = isEn ? 'No petition here.' : 'Aucune pétition ici.';
     const emptyLinkText = isEn ? "Find your MLA →" : "Trouver votre député·e →";
     const emptyUrl = isEn ? "/ministres?lang=en" : "/ministres";
@@ -3428,7 +3428,7 @@ function renderDeputes(filter){
       ${g.members.map(d => {
         const email = findDeputeEmail(d.name);
         const mailHref = email ? 'mailto:'+email : deputesDirectoryUrl;
-        const mailText = email ? email : (isEn ? 'Contact details on ntlegislativeassembly.ca' : 'Coordonnées sur ntlegislativeassembly.ca');
+        const mailText = email ? email : (isEn ? 'Contact details on assembly.nu.ca' : 'Coordonnées sur assembly.nu.ca');
         const followKey = d.name + '|' + d.riding;
         const isFollowed = !!followedDeputes[followKey];
         const att = attendanceForAssnatId(d.assnatId);
@@ -3458,7 +3458,7 @@ function renderDeputes(filter){
 // seul pied d'égalité, voir toggleMinistresSort) — même info qu'avant, juste
 // réunie dans un seul type de carte puisque le classement mélange les deux
 // groupes plutôt que de garder la priorité "Conseil des ministres" en premier.
-const CHEFS_OPPOSITION = [];   // T.N.‑O. : sans partis, il n'y a pas d'opposition officielle
+const CHEFS_OPPOSITION = [];   // Nunavut : sans partis, il n'y a pas d'opposition officielle
 // Même slug que scripts/build-minister-pages.js (slugMinistre).
 function slugMinistre(nom){ return String(nom).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
 function personCard(p){
@@ -3475,7 +3475,7 @@ function personCard(p){
   const party = isMin ? p.m.party : p.d.party;
   const email = findDeputeEmail(name);
   const mailHref = email ? 'mailto:'+email : deputesDirectoryUrl;
-  const mailTitle = email ? email : (isEn ? 'Contact details on ntlegislativeassembly.ca' : 'Coordonnées sur ntlegislativeassembly.ca');
+  const mailTitle = email ? email : (isEn ? 'Contact details on assembly.nu.ca' : 'Coordonnées sur assembly.nu.ca');
   const followKey = isMin ? name : (p.d.name + '|' + p.d.riding);
   const isFollowed = isMin ? !!followed[name] : !!followedDeputes[followKey];
   const followOnclick = isMin
@@ -3488,8 +3488,8 @@ function personCard(p){
   const attTitle = presidingNote
     ? (isEn ? 'The Assembly\'s President and Vice-Presidents referee the debates (nothing to do with the Premier). To stay neutral, they vote little or not at all — so a low or absent vote count does not mean they were absent.' : 'La présidence et les vice-présidences de l\'Assemblée arbitrent les débats (rien à voir avec la ou le premier ministre). Par neutralité, elles votent peu ou pas du tout — un faible taux ou une absence de vote ne veut donc pas dire qu\'elles étaient absentes.')
     : isEn
-    ? 'Share of the recorded votes of the 20th Legislative Assembly in which this MLA appears (for, against or abstaining), counted from the start of the legislature, or from their by-election — an indicator of presence; the Assembly publishes no attendance.'
-    : "Part des votes par appel nominal de la 20e Assemblée législative où cette personne apparaît (pour ou contre), comptée depuis le début de la législature, ou depuis son élection partielle — un indicateur de présence ; l'Assemblée ne publie pas d'assiduité.";
+    ? 'Share of the recorded votes of the 7th Legislative Assembly in which this MLA appears (for, against or abstaining), counted from the start of the legislature, or from their by-election — an indicator of presence; the Assembly publishes no attendance.'
+    : "Part des votes par appel nominal de la 7e Assemblée législative où cette personne apparaît (pour ou contre), comptée depuis le début de la législature, ou depuis son élection partielle — un indicateur de présence ; l'Assemblée ne publie pas d'assiduité.";
   // Carte au format de la maquette (Ministres.dc.html) : badge parti + Suivre
   // en tête, nom 800 uppercase, portefeuille bleu, puis les faits en rangées
   // étiquette/valeur (circonscription, présence, PL parrainés) et le courriel.
@@ -3515,7 +3515,7 @@ function personCard(p){
         <div class="m-row"><span class="m-label">${labels.riding}</span><span class="m-val">${riding}</span></div>
         ${dep?.mandats ? `<div class="m-row"><span class="m-label">${isEn ? 'Term' : 'Mandat'}</span><span class="m-val">${isEn ? ordinalLeg(dep.mandats, true) : (dep.mandats === 1 ? '1er' : dep.mandats + 'e')}</span></div>` : ''}
         <div title="${presidingNote ? attTitle : (isEn ? 'Attendance: share of recorded votes taken part in. PL: bills sponsored.' : 'Présence : part des votes nominaux où la personne a voté. PL : projets de loi parrainés.')}">${pastillesLegislatures(name, dep, p.att, presidingShort, isEn)}</div>
-        <a class="m-mail" href="${mailHref}" ${email ? '' : 'target="_blank" rel="noopener"'} onclick="event.stopPropagation()" title="${mailTitle}">✉ ${email ? email : (isEn ? 'Contact details on ntlegislativeassembly.ca' : 'Coordonnées sur ntlegislativeassembly.ca')}</a>
+        <a class="m-mail" href="${mailHref}" ${email ? '' : 'target="_blank" rel="noopener"'} onclick="event.stopPropagation()" title="${mailTitle}">✉ ${email ? email : (isEn ? 'Contact details on assembly.nu.ca' : 'Coordonnées sur assembly.nu.ca')}</a>
       </div>
     </div>
   `;
@@ -3735,20 +3735,20 @@ function renderComparateurTable(){
 }
 
 /* ---------- État de l'Assemblée (source de vérité unique) ----------
-   La 20e Assemblée législative siège. Prochaine élection générale : octobre 2027. */
+   La 7e Assemblée législative siège, élue le 27 octobre 2025. */
 const ASSEMBLY = {
   // N.-B. (7 nov. 2026) : l'Assemblée législative siège ; aucune élection en cours. Les champs
   // d'élection de DossierQuébec restent, vides, pour que les fonctions qui les lisent ne changent pas.
   dissolved: false,
-  challenge: false,    // Martin, 3 déc. 2026 : challenge retiré (sans pétition en ligne au N.-B., il ne menait à rien). Bouton, badge et bande jaune disparaissent ; les 3 demandes restent dans nt_bill_flags
+  challenge: false,    // Martin, 3 déc. 2026 : challenge retiré (sans pétition en ligne au N.-B., il ne menait à rien). Bouton, badge et bande jaune disparaissent ; les 3 demandes restent dans nu_bill_flags
   filtreChallenge: false,   // … mais pas de filtre « 🔥 Challengés » (l'accueil garde ses « projets signalés », maquette)
   abonnement: false,   // Martin, 7 nov. 2026 (soir) : abonnement éteint au N.-B. pour l'instant
   cafe: false,         // … et les pastilles « ☕ Appuyez-nous » aussi
   dissolvedOn: null,
   electionOn: null,
-  // Première séance de la 20e Assemblée législative (Hansard du 8 déc. 2023) : un projet
+  // Élection générale du 27 octobre 2025 : un projet
   // actif depuis cette date appartient à la législature en cours (loiVivante).
-  newLegislatureOn: '2023-12-08',
+  newLegislatureOn: '2025-10-27',
   resultat: '',
   resultatEn: '',
   gagnant: '',
@@ -3954,7 +3954,7 @@ function billCard(b, ctx){
             // Un projet sans phrase (pas de résumé : n° 33, n° 37, n° 44) garde sa carte d'avant.
             const court = b.enBref && (isEn ? b.enBref.en : b.enBref.fr);
             if (!court) return `<h3>${title}</h3>`;
-            // Aux T.N.‑O. le titre français de la couverture est officiel : chaque langue montre le sien.
+            // Au Nunavut, le titre français de la couverture est officiel : chaque langue montre le sien.
             const officiel = title;
             return `<p class="sur-titre-officiel"><b>${isEn ? 'Bill' : 'Projet de loi n°'} ${b.num}</b> — ${officiel}${isEn || b.titleFrOfficiel ? '' : ' <span class="sur-titre-langue">(titre officiel, en anglais)</span>'}</p>`
               + `<h3 class="bill-enbref"><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${court}</h3>`;
@@ -3979,10 +3979,10 @@ function billCard(b, ctx){
       <div class="bill-summary" id="${domId}" data-bill="${b.id}">
         <div class="bill-open-grid">
           <div>
-            <div class="open-label">${isEn ? 'What it does, plainly' : 'Ce que ça fait, en clair'}</div>
+            <div class="open-label">${b.summarySource ? (isEn ? 'Official summary' : 'Résumé officiel') : (isEn ? 'What it does, plainly' : 'Ce que ça fait, en clair')}</div>
             ${b.omnibus ? `<p class="omnibus-avis">${isEn ? `<strong>Omnibus bill:</strong> it changes ${b.nbLois || 'several'} laws and regulations, and its title names only part of them. The summary below covers them all, law by law.` : `<strong>Projet omnibus :</strong> il modifie ${b.nbLois || 'plusieurs'} lois et règlements, et son titre n’en nomme qu’une partie. Le résumé ci-dessous les couvre toutes, loi par loi.`}</p>` : ''}
             <div class="bill-summary-body"></div>
-            ${b.summaryAiGenerated ? `<p class="src-note">${isEn ? '⚙ AI-generated summary of the bill as introduced — may not reflect amendments made since.' : '⚙ Résumé généré par IA à partir du texte tel que présenté — peut ne pas refléter les amendements adoptés depuis.'}</p>` : ''}
+            ${b.summaryAiGenerated ? `<p class="src-note">${isEn ? '⚙ AI-generated summary of the bill as introduced — may not reflect amendments made since.' : '⚙ Résumé généré par IA à partir du texte tel que présenté — peut ne pas refléter les amendements adoptés depuis.'}</p>` : (b.summarySource ? `<p class="src-note">${isEn ? `Source: ${b.summarySourceEn}, reproduced as is.` : `Source : ${b.summarySource}, repris tel quel.`}</p>` : '')}
           </div>
           <div class="bill-open-side">
             <div class="open-label side">${lastActivityLabel}</div>
@@ -4040,7 +4040,7 @@ async function remplirResume(el){
   let texte = m ? m[el.dataset.bill] : null;
   if(!texte && isEn) texte = (await chargerResumes('fr'))?.[el.dataset.bill] || null;
   corps.innerHTML = texte
-    || `<p><em>${isEn ? 'No plain-language summary for this bill yet: the official text, on ntlegislativeassembly.ca, is the reference.' : 'Pas encore de résumé en langage clair pour ce projet : le texte officiel, sur ntlegislativeassembly.ca, fait foi.'}</em></p>`;   // N.-B. : les résumés viendront plus tard (guide, étape 8)
+    || `<p><em>${isEn ? 'No plain-language summary for this bill yet: the official text, on assembly.nu.ca, is the reference.' : 'Pas encore de résumé en langage clair pour ce projet : le texte officiel, sur assembly.nu.ca, fait foi.'}</em></p>`;   // N.-B. : les résumés viendront plus tard (guide, étape 8)
   if(texte) el.dataset.rempli = '1';
   remplirMemoires(corps);
   remplirVotesProjet(corps);
@@ -4277,7 +4277,7 @@ function toggleBillsSort(){
 // état existait, son libellé était traduit, mais aucun bouton ne le posait dans
 // la page, ET renderVotes ne le lisait pas. Doublement mort.
 //
-// « Divisé » = au moins une voix pour et une voix contre. Il n'y a pas de partis aux T.N.‑O.
+// « Divisé » = au moins une voix pour et une voix contre. Il n'y a pas de partis au Nunavut
 let votesQuickFilter = 'tous';
 function setVotesQuickFilter(k){
   votesQuickFilter = k;
@@ -4491,7 +4491,7 @@ function renderBills(keyword){
   // au-dessus de 10 cartes laisse croire à un bogue d'affichage.
   if(noteEl){
     const combien = visibles.length < list.length ? `${visibles.length} / ${list.length}` : `${list.length}`;
-    noteEl.textContent = `${combien} ${isEn ? 'shown · click a card → plain summary' : 'affiché·s · cliquez une carte → résumé en clair'}`;
+    noteEl.textContent = `${combien} ${isEn ? 'shown · click a card → official summary' : 'affiché·s · cliquez une carte → résumé officiel'}`;
   }
 }
 
@@ -4503,7 +4503,7 @@ function listeVide(jeu){
     : (isEn ? ['No bills here yet.', 'Bills can be read on'] : ['Aucun projet de loi ici pour l’instant.', 'Les projets de loi se consultent sur']);
   return `<p class="no-results">${quoi[0]} ${isEn
     ? 'The Legislative Assembly’s website limits automated reading and we have not been able to collect everything yet.'
-    : 'Le site de l’Assemblée législative limite les lectures automatiques et on n’a pas encore pu tout relever.'} ${quoi[1]} <a href="https://www.ntlegislativeassembly.ca/" rel="noopener">ntlegislativeassembly.ca</a>.</p>`;
+    : 'Le site de l’Assemblée législative limite les lectures automatiques et on n’a pas encore pu tout relever.'} ${quoi[1]} <a href="https://www.assembly.nu.ca/" rel="noopener">assembly.nu.ca</a>.</p>`;
 }
 function renderApercuBills(){
   if(!document.getElementById('apercuBills')) return;   // vue absente de cette page
@@ -4538,7 +4538,7 @@ function ligneProjetAccueil(b, ouvert){
     <summary><span class="nb-ligne-num">${isEn ? 'No.' : 'N°'} ${esc(String(b.num))}</span><span class="nb-ligne-titre">${court ? `<span class="sur-titre-officiel">${esc(isEn ? (b.titleEn || b.title) : b.title)}${isEn || b.titleFrOfficiel ? '' : ' <span class="sur-titre-langue">(titre officiel, en anglais)</span>'}</span><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>` : ''}${esc(court || (isEn ? (b.titleEn || b.title) : b.title))}</span><span class="nb-ligne-etape nb-ligne-${genre}">${etiquette}</span><svg class="nb-ligne-fleche" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
     <div class="nb-ligne-corps">
       <div class="nb-ligne-meta">${b.presentedOn ? `<div>${isEn ? 'Introduced' : 'Dépôt'} · ${jour(b.presentedOn)}</div>` : ''}${v ? `<div>${isEn ? 'Last vote' : 'Dernier vote'} · <b>${v.pour} ${isEn ? 'in favour' : 'pour'} · ${v.contre} ${isEn ? 'opposed' : 'contre'}</b></div>` : ''}<a href="${fiche}">${isEn ? 'Open the bill →' : 'Ouvrir la fiche →'}</a></div>
-      <div class="nb-ligne-clair"><div class="nb-ligne-sur">${isEn ? 'Plain language' : 'En clair'}</div><p>${resume ? esc(resume) : (isEn ? 'No plain-language summary yet: the official text, on ntlegislativeassembly.ca, is the reference.' : 'Pas encore de résumé en langage clair : le texte officiel, sur ntlegislativeassembly.ca, fait foi.')}</p></div>
+      <div class="nb-ligne-clair"><div class="nb-ligne-sur">${isEn ? 'Official summary' : 'Résumé officiel'}</div><p>${resume ? esc(resume) : (isEn ? 'No plain-language summary yet: the official text, on assembly.nu.ca, is the reference.' : 'Pas encore de résumé en langage clair : le texte officiel, sur assembly.nu.ca, fait foi.')}</p></div>
     </div>
   </details>`;
 }
@@ -4569,14 +4569,14 @@ const nextChallengeTier = cnt => CHALLENGE_TIERS.find(t => cnt < t) ?? null;
 let challengedCache = null;
 
 // N.-B. (Martin, 3 déc. 2026) : la bande de l'accueil classe les projets les plus consultés des
-// 30 derniers jours (nt_plus_consultes, scripts/supabase-nt-vues-projets.sql). Tant qu'il y a
+// 30 derniers jours (nu_plus_consultes, scripts/supabase-nu-vues-projets.sql). Tant qu'il y a
 // moins de PLUS_CONSULTES_MIN projets comptés, elle garde les projets signalés.
 const PLUS_CONSULTES_MIN = 3;
 let plusConsultesCache = null;
 async function chargerPlusConsultes(){
   if(plusConsultesCache !== null) return plusConsultesCache;
   try{
-    const { data, error } = await supabaseClient.rpc('nt_plus_consultes', { p_jours: 30, p_limite: 10 });
+    const { data, error } = await supabaseClient.rpc('nu_plus_consultes', { p_jours: 30, p_limite: 10 });
     plusConsultesCache = (!error && Array.isArray(data)) ? data : [];
   }catch(e){ plusConsultesCache = []; }
   if(plusConsultesCache.some(c => !bills.some(b => b.id === Number(c.bill_id)))){
@@ -4625,7 +4625,7 @@ async function chargerChallenges(){
   if(challengedCache !== null) return challengedCache;
   if(!ASSEMBLY.challenge) return (challengedCache = []);   // N.-B. : aucun compteur à charger
   try{
-    const { data, error } = await supabaseClient.rpc('nt_flag_counts');
+    const { data, error } = await supabaseClient.rpc('nu_flag_counts');
     challengedCache = (!error && Array.isArray(data)) ? data : [];
   }catch(e){ challengedCache = []; }
   if(challengedCache.some(c => !bills.some(b => b.id === Number(c.bill_id)))){
@@ -4651,7 +4651,7 @@ function shareChallenge(billId, count, platform, evt){
   const num = b ? b.num : '';
   const title = b ? (isEn ? (b.titleEn || b.title) : b.title) : '';
   const n = Number(count).toLocaleString(isEn ? 'en-CA' : 'fr-CA');
-  const url = 'https://dossiernwt.ca/' + paramLangue(true);
+  const url = 'https://dossiernunavut.ca/' + paramLangue(true);
   const text = Number(count) < 1
     ? (isEn ? `Bill no. ${num} — ${title}, explained in plain language:` : `Le projet de loi n° ${num} — ${title}, expliqué en clair :`)
     : isEn
@@ -4715,7 +4715,7 @@ function boiteAbonnement(isEn){
     <div class="bill-abo-ligne"><input type="email" required autocomplete="email" placeholder="${isEn ? 'Your email' : 'Votre courriel'}" aria-label="${isEn ? 'Your email' : 'Votre courriel'}">
     <button type="submit" class="bill-abo-btn">${isEn ? 'Get the link' : 'Recevoir le lien'}</button></div>
     <p class="bill-abo-note" aria-live="polite">${isEn ? 'Free. No password: a link arrives by email.' : 'Gratuit. Pas de mot de passe : un lien arrive par courriel.'}</p></form>
-  ` + (ASSEMBLY.abonnement === false ? '' : `<a class="bill-more bill-abo-devenir" href="/abonnement${isEn ? '?lang=en' : ''}" onclick="event.stopPropagation()">${isEn ? 'Become DossierNWT' : 'Devenez DossierNWT'} →</a>`);   // N.-B. : nom du site
+  ` + (ASSEMBLY.abonnement === false ? '' : `<a class="bill-more bill-abo-devenir" href="/abonnement${isEn ? '?lang=en' : ''}" onclick="event.stopPropagation()">${isEn ? 'Become DossierNunavut' : 'Devenez DossierNunavut'} →</a>`);   // N.-B. : nom du site
 }
 async function billEnvoyerLien(form){
   const isEn = currentLang === 'en';
@@ -4744,7 +4744,7 @@ function shareBill(billId, platform, evt){
   if(!b) return;
   const title = isEn ? (b.titleEn || b.title) : b.title;
   // L'adresse de la page du projet (scripts/build-bill-pages.js) : c'est elle que Google indexe.
-  const url = (b.legislature && b.introSession ? `https://dossiernwt.ca/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}` : `https://dossiernwt.ca/projets-de-loi?pl=${encodeURIComponent(b.num)}`) + paramLangue(false);
+  const url = (b.legislature && b.introSession ? `https://dossiernunavut.ca/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}` : `https://dossiernunavut.ca/projets-de-loi?pl=${encodeURIComponent(b.num)}`) + paramLangue(false);
   const text = isEn
     ? `Bill no. ${b.num} — ${title}`
     : `Projet de loi n° ${b.num} — ${title}`;
@@ -5233,8 +5233,8 @@ function renderVotes(keyword){
     const numLine = (v.billNum ? `${billLabel} ${v.billNum} — ` : '') + (etape ? etape + ' — ' : '') + v.date;
     const ligneSansObjet = sansObjet
       ? `<div class="vc-meta vc-sans-objet">${isEn
-          ? "At the vote the Speaker names only the stage, not what it is about. The Hansard of the sitting, on ntlegislativeassembly.ca, does."
-          : "Au moment du vote, la pr\u00e9sidence ne nomme que l'\u00e9tape, pas ce sur quoi elle porte. Le Hansard de la s\u00e9ance, sur ntlegislativeassembly.ca, le dit."}</div>`
+          ? "At the vote the Speaker names only the stage, not what it is about. The Hansard of the sitting, on assembly.nu.ca, does."
+          : "Au moment du vote, la pr\u00e9sidence ne nomme que l'\u00e9tape, pas ce sur quoi elle porte. Le Hansard de la s\u00e9ance, sur assembly.nu.ca, le dit."}</div>`
       : '';
     const sponsorParty_ = bill && bill.sponsor ? sponsorParty(bill.sponsor) : null;
     const sponsorBadge = sponsorParty_ ? `<span class="depute-party" style="background:${partyColors[sponsorParty_]}; color:${partyText(sponsorParty_)}">${sigleParti(sponsorParty_)}</span>` : '';
@@ -5271,7 +5271,7 @@ function renderVotes(keyword){
           <div class="vc-ncols"></div>
           <div class="vc-foot">
             <span class="vc-foot-note">${isEn ? 'Names read in Hansard, where the clerk calls each member by riding. A member named in none of the three columns was absent or presiding.' : 'Noms lus dans le Hansard, o\u00f9 le greffe nomme chaque personne par sa circonscription. Qui ne figure dans aucune des trois colonnes \u00e9tait absent ou pr\u00e9sidait.'}</span>
-            <a class="bill-more" href="${v.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${isEn ? 'Hansard → ntlegislativeassembly.ca' : 'Le Hansard → ntlegislativeassembly.ca'}</a>
+            <a class="bill-more" href="${v.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${isEn ? 'Hansard → assembly.nu.ca' : 'Le Hansard → assembly.nu.ca'}</a>
           </div>
         </div>
       </div>
@@ -5310,7 +5310,7 @@ async function nominalDuVote(voteId){
 
 // Les deux moitiés du détail : les boîtes par parti, puis les trois colonnes de noms.
 function contenuNominal(v, nominal, isEn){
-  const partyBoxes = '';   // T.N.‑O. : pas de partis, donc pas de boîtes par parti
+  const partyBoxes = '';   // Nunavut : pas de partis, donc pas de boîtes par parti
 
   // 3 colonnes nominatives défilables (nom + pastille de parti)
   const heads = isEn ? ['In favour','Opposed','Abstentions'] : ['Pour','Contre','Abstentions'];
@@ -5324,7 +5324,7 @@ function contenuNominal(v, nominal, isEn){
     }).join('') : `<div class="vc-empty">${v.totals[g] == null
       ? (isEn ? 'Not recorded' : 'Non consign\u00e9es')
       : (isEn ? 'None' : 'Personne')}</div>`;
-    // T.N.‑O. : le Hansard consigne les abstentions, avec leur compte (« 0 abstentions » se lit tel quel).
+    // Nunavut : le Hansard consigne les abstentions, avec leur compte (« 0 abstentions » se lit tel quel).
     return `<div class="vc-ncol">
       <div class="vc-nhead ${cls}">${heads[i]}${v.totals[g] == null ? '' : ' \u2014 ' + v.totals[g]}</div>
       <div class="vc-nbody">${body}</div>
@@ -5414,21 +5414,21 @@ const VIEW_SLUGS = { apercu:'/', ministres:'/ministres', ministre:'/ministres', 
 const SLUG_VIEWS = { '':'apercu', 'ministres':'ministres', 'ministres/':'ministre', 'projets-de-loi':'projets', 'votes':'votes', 'nouvelles-lois':'nouvelles-lois', 'deputes/':'ministre', 'lexique':'lexique', 'represente-ta-ville':'represente', 'sources':'bd', 'mon-dossier':'mondossier', 'regles':'regles', 'benevoles':'benevoles', 'abonnement':'abonnement' };
 // Titres ANGLAIS seulement : le français vient du <title> de la page (voir syncTitle).
 const PAGE_META = {
-  bd:        { en:"Site updates — DossierNWT" },
-  apercu:    { en:"The Legislative Assembly of the Northwest Territories in plain language — DossierNWT" },
-  ministres: { en:"Northwest Territories ministers and MLAs — DossierNWT" },
+  bd:        { en:"Site updates — DossierNunavut" },
+  apercu:    { en:"The Legislative Assembly of Nunavut in plain language — DossierNunavut" },
+  ministres: { en:"Nunavut ministers and MLAs — DossierNunavut" },
   // Page d'un ministre (/ministres/nicolas-marceau, scripts/build-minister-pages.js) : son titre anglais est dans la page.
-  ministre:  { get en(){ return document.getElementById('view-ministre')?.dataset.titreEn || 'Northwest Territories minister — DossierNWT'; } },
-  projets:   { en:"Northwest Territories bills — DossierNWT" },
-  votes:     { en:"Recorded votes in the Northwest Territories — DossierNWT" },
-  lexique:   { en:"Legislative Assembly glossary — DossierNWT" },
-  represente:{ en:"Represent your city — DossierNWT" },
-  'nouvelles-lois': { en:"New laws in the Northwest Territories, month by month — DossierNWT" },
-  mondossier:{ en:"My file — DossierNWT" },
-  introuvable:{ en:"Page not found (404) — DossierNWT" },
-  regles:    { en:"DossierNWT's sourcing rules — DossierNWT" },
-  benevoles: { en:"Volunteers: bill summaries — DossierNWT" },   // N.-B.
-  abonnement:{ en:"The optional subscription — DossierNWT" },
+  ministre:  { get en(){ return document.getElementById('view-ministre')?.dataset.titreEn || 'Nunavut minister — DossierNunavut'; } },
+  projets:   { en:"Nunavut bills — DossierNunavut" },
+  votes:     { en:"Recorded votes in Nunavut — DossierNunavut" },
+  lexique:   { en:"Legislative Assembly glossary — DossierNunavut" },
+  represente:{ en:"Represent your city — DossierNunavut" },
+  'nouvelles-lois': { en:"New laws in Nunavut, month by month — DossierNunavut" },
+  mondossier:{ en:"My file — DossierNunavut" },
+  introuvable:{ en:"Page not found (404) — DossierNunavut" },
+  regles:    { en:"DossierNunavut's sourcing rules — DossierNunavut" },
+  benevoles: { en:"Volunteers: bill summaries — DossierNunavut" },   // N.-B.
+  abonnement:{ en:"The optional subscription — DossierNunavut" },
 };
 function viewFromPath(){
   // La page 404 est servie à N'IMPORTE quelle adresse inconnue : c'est sa présence qui la désigne,
@@ -5930,14 +5930,14 @@ document.addEventListener('click', (e) => {
 
 // Compteur de suivis à côté de chaque bouton « Suivre » (Martin, 4 nov. 2026) : combien de personnes
 // suivent cet·te élu·e, toutes clés confondues (ministre, Nom|Circonscription). Fonction Supabase
-// public.nt_suivis() (security definer, seulement des totaux par nom). Rien d'affiché sous 1.
+// public.nu_suivis() (security definer, seulement des totaux par nom). Rien d'affiché sous 1.
 let _nbSuivis = null, _nbSuivisDemande = null;
 function nbSuivisCharger(){
   if(_nbSuivisDemande) return _nbSuivisDemande;
   _nbSuivisDemande = (async () => {
     try{
       if(typeof supabaseClient === 'undefined' || !supabaseClient?.rpc) return null;
-      const { data, error } = await supabaseClient.rpc('nt_suivis_elus');
+      const { data, error } = await supabaseClient.rpc('nu_suivis_elus');
       if(error || !Array.isArray(data)) return null;
       _nbSuivis = new Map(data.map((r) => [norm(r.nom), Number(r.nb) || 0]));
       return _nbSuivis;
@@ -5959,7 +5959,7 @@ function nbSuivisDecorer(){
     const texte = ` (${n < 1000 ? n : n < 100000 ? `${Math.floor(n / 1000)}k+` : '100k+'})`;
     if(!pastille){ pastille = document.createElement('span'); pastille.className = 'nb-suivis'; b.append(pastille); }
     if(pastille.textContent !== texte) pastille.textContent = texte;
-    b.title = isEn ? `${n} ${n > 1 ? 'people follow' : 'person follows'} ${nom} on DossierNWT` : `${n} personne${n > 1 ? 's suivent' : ' suit'} ${nom} sur DossierNWT`;
+    b.title = isEn ? `${n} ${n > 1 ? 'people follow' : 'person follows'} ${nom} on DossierNunavut` : `${n} personne${n > 1 ? 's suivent' : ' suit'} ${nom} sur DossierNunavut`;
   });
 }
 (() => {
@@ -5990,5 +5990,5 @@ function nbSuivisDecorer(){
   if(navigator.webdriver || /bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(navigator.userAgent)) return;
   const id = Number(m[2]) * 100000 + Number(m[3]) * 1000 + Number(m[1]);
   try{ if(sessionStorage.getItem('nb:vue:' + id)) return; sessionStorage.setItem('nb:vue:' + id, '1'); }catch(e){}
-  try{ supabaseClient.rpc('nt_compter_vue', { p_bill: id }).then(() => {}, () => {}); }catch(e){}
+  try{ supabaseClient.rpc('nu_compter_vue', { p_bill: id }).then(() => {}, () => {}); }catch(e){}
 })();

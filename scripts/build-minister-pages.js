@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync
 import { slugProjet } from './build-bill-pages.js';
 import { PAGES_EN } from './pages-en.js';
 
-const SITE = 'https://dossiernwt.ca';
+const SITE = 'https://dossiernunavut.ca';
 const DOSSIER = 'ministres';
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
@@ -134,33 +134,33 @@ export function construirePagesMinistres() {
 
     const ligne = (lbl, val) => `<div class="m-row"><span class="m-label">${lbl}</span><span class="m-val">${val}</span></div>`;
     const titreCourt = roles[0]?.length && `${m.name}, ${roles[0]}`.length <= 46 ? `${m.name}, ${roles[0]}` : `${m.name}, ministre`;
-    const titre = `${titreCourt} — DossierNWT`;
+    const titre = `${titreCourt} — DossierNunavut`;
     // La description n'annonce que ce que la page contient ; jamais de coupe dans un titre de ministère.
     const siT = parrains.length || Object.keys(presences).length;
     const court = `${m.name}${riding ? ` (${riding})` : ''}`;
     const premier = (l) => l.find((t) => t.length <= 165);
     const role0 = roles[0].charAt(0).toLowerCase() + roles[0].slice(1);
     let desc = premier([
-      `${court}, ${role0} : ses fonctions au Conseil exécutif des Territoires du Nord-Ouest${siT ? ', ses projets de loi et ses votes' : ' et le lien vers sa fiche officielle'}.`,
+      `${court}, ${role0} : ses fonctions au Conseil exécutif du Nunavut${siT ? ', ses projets de loi et ses votes' : ' et le lien vers sa fiche officielle'}.`,
       `${court}, ${role0} : ses fonctions au Conseil exécutif et le lien vers sa fiche officielle.`,
-      `${court} : ses fonctions au Conseil exécutif des Territoires du Nord-Ouest et le lien vers sa fiche officielle.`,
+      `${court} : ses fonctions au Conseil exécutif du Nunavut et le lien vers sa fiche officielle.`,
     ]);
-    if (desc.length < 120) desc += ' Sur DossierNWT, site citoyen indépendant.';
+    if (desc.length < 120) desc += ' Sur DossierNunavut, site citoyen indépendant.';
 
-    // N.-B. : le portrait officiel de l'Assemblée législative (ntlegislativeassembly.ca), en WebP à 200 et 400 px
+    // N.-B. : le portrait officiel de l'Assemblée législative (assembly.nu.ca), en WebP à 200 et 400 px
     // (ministres/photos/<slug>.webp, repris de la version du 7 nov. 2026), sinon Wikimedia Commons.
     const photoParti = existsSync(`${DOSSIER}/photos/${slug}.webp`) ? `/${DOSSIER}/photos/${slug}.jpg` : null;
     if (photoParti) w.photo = null;
-    const photo = photoParti ? `<figure class="min-photo"><img src="${photoParti.replace(/.jpg$/, '.webp')}" srcset="${photoParti.replace(/.jpg$/, '.webp')} 1x, ${photoParti.replace(/.jpg$/, '@2x.webp')} 2x" width="200" height="200" alt="${esc(m.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://www.ntlegislativeassembly.ca/" rel="noopener">${deux('Assemblée législative des Territoires du Nord-Ouest', 'Legislative Assembly of the Northwest Territories')}</a></figcaption></figure>`
+    const photo = photoParti ? `<figure class="min-photo"><img src="${photoParti.replace(/.jpg$/, '.webp')}" srcset="${photoParti.replace(/.jpg$/, '.webp')} 1x, ${photoParti.replace(/.jpg$/, '@2x.webp')} 2x" width="200" height="200" alt="${esc(m.name)}"><figcaption>${deux('Photo :', 'Photo:')} <a href="https://www.assembly.nu.ca/" rel="noopener">${deux('Assemblée législative du Nunavut', 'Legislative Assembly of Nunavut')}</a></figcaption></figure>`
       : w.photo ?`<figure class="min-photo"><img src="${esc(w.photo.src)}" width="${w.photo.largeur}" height="${w.photo.hauteur}" alt="${esc(m.name)}"><figcaption>${esc(w.photo.auteur)}, ${w.photo.licenceUrl ? `<a href="${esc(w.photo.licenceUrl)}" rel="noopener license">${esc(w.photo.licence)}</a>` : esc(w.photo.licence)} · <a href="${esc(w.photo.fiche)}" rel="noopener">Wikimedia Commons</a></figcaption></figure>` : '';
 
-    const fiche = `<section class="view active" id="view-ministre" data-titre-en="${esc(`${m.name}, minister — DossierNWT`)}">
+    const fiche = `<section class="view active" id="view-ministre" data-titre-en="${esc(`${m.name}, minister — DossierNunavut`)}">
     <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="/" data-i18n="fil.accueil">Accueil</a><span class="sep" aria-hidden="true">›</span><a href="/ministres" data-i18n="fil.ministres">Ministres et député·e·s</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">${esc(m.name)}</span></nav>
     <div class="view-hero min-hero">
       <div class="min-colphoto">${photo}${(reseaux[slug] || []).length ? `<p class="min-reseaux">${reseaux[slug].map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener" title="${nomReseau(u)}" aria-label="${nomReseau(u)}">${ICONES_RESEAUX[nomReseau(u)] || nomReseau(u)}</a>`).join('')}</p>` : ''}</div>
       <div class="min-tete">
-        <h1 class="hero-h1 hero-h1-md"><span class="hero-sujet">${chefsGouv[slug] ? deux(esc(chefsGouv[slug].fr), esc(chefsGouv[slug].en)) : deux('Ministre des Territoires du Nord-Ouest', 'Northwest Territories minister')}</span><span>${esc(m.name)}</span></h1>
-        <p class="view-hero-sub">${deux(`${esc(m.name)} siège au Conseil exécutif des Territoires du Nord-Ouest (au ${dateFr(auj)}). Il n’y a pas de partis à l’Assemblée : les député·e·s élisent elles-mêmes et eux-mêmes la ou le premier ministre et les ministres.`, `${esc(m.name)} sits on the Executive Council of the Northwest Territories (as of ${dateEn(auj)}). There are no parties in the Assembly: the MLAs themselves elect the Premier and the ministers.`)}</p>
+        <h1 class="hero-h1 hero-h1-md"><span class="hero-sujet">${chefsGouv[slug] ? deux(esc(chefsGouv[slug].fr), esc(chefsGouv[slug].en)) : deux('Ministre du Nunavut', 'Nunavut minister')}</span><span>${esc(m.name)}</span></h1>
+        <p class="view-hero-sub">${deux(`${esc(m.name)} siège au Conseil exécutif du Nunavut (au ${dateFr(auj)}). Il n’y a pas de partis à l’Assemblée : les député·e·s élisent elles-mêmes et eux-mêmes la ou le premier ministre et les ministres.`, `${esc(m.name)} sits on the Executive Council of Nunavut (as of ${dateEn(auj)}). There are no parties in the Assembly: the MLAs themselves elect the Premier and the ministers.`)}</p>
         <button class="follow-btn" onclick="toggleFollow('${esc(m.name.replace(/'/g, "\\'"))}')" data-i18n="btn.follow">Suivre</button>
       </div>
     </div>
@@ -186,7 +186,7 @@ export function construirePagesMinistres() {
       ${bioFr.length ? `<h2>${deux('Biographie', 'Biography')}</h2><p>${deux(esc(bioFr.join(' ')), esc(bioEn.join(' ')))}</p>` : ''}
 
       <h2>${deux('Coordonnées officielles', 'Official contact')}</h2>
-      <p>${courriel ? `<a class="m-mail" href="mailto:${esc(courriel)}">✉ ${esc(courriel)}</a>` : `${deux(`<a href="${esc(ficheDe.get(norm(m.name)))}" rel="noopener">Téléphone et courriel sur sa fiche officielle, ntlegislativeassembly.ca</a>`, `<a href="${esc(ficheDe.get(norm(m.name)))}" rel="noopener">Phone and email on the official profile, ntlegislativeassembly.ca</a>`)}`}</p>
+      <p>${courriel ? `<a class="m-mail" href="mailto:${esc(courriel)}">✉ ${esc(courriel)}</a>` : `${deux(`<a href="${esc(ficheDe.get(norm(m.name)))}" rel="noopener">Téléphone et courriel sur sa fiche officielle, assembly.nu.ca</a>`, `<a href="${esc(ficheDe.get(norm(m.name)))}" rel="noopener">Phone and email on the official profile, assembly.nu.ca</a>`)}`}</p>
       ${w.url ? `<p class="min-source">${deux('Source :', 'Source:')} <a href="${esc(w.url)}" rel="noopener">Wikipédia</a></p>` : ''}
     </div></div>
   </section>`;
@@ -199,7 +199,7 @@ export function construirePagesMinistres() {
           { '@type': 'ListItem', position: 2, name: 'Ministres et député·e·s', item: `${SITE}/ministres` },
           { '@type': 'ListItem', position: 3, name: m.name, item: url },
         ] },
-        { '@type': 'Person', name: m.name, url, jobTitle: roles, memberOf: [{ '@type': 'GovernmentOrganization', name: 'Conseil exécutif des Territoires du Nord-Ouest' }],
+        { '@type': 'Person', name: m.name, url, jobTitle: roles, memberOf: [{ '@type': 'GovernmentOrganization', name: 'Conseil exécutif du Nunavut' }],
           ...(photoParti || w.photo ? { image: SITE + (photoParti ? photoParti.replace(/.jpg$/, '.webp') : w.photo.src) } : {}), ...((w.url || reseaux[slug]) ? { sameAs: [...(w.url ? [w.url] : []), ...(w.wikidata ? [`https://www.wikidata.org/wiki/${w.wikidata}`] : []), ...(reseaux[slug] || [])] } : {}) },
       ],
     }, null, 1).replace(/</g, '\\u003c');
@@ -230,14 +230,14 @@ export function construirePagesMinistres() {
     // N.-B. (8 nov. 2026) : la page anglaise (scripts/build-en.js). Le texte anglais est déjà dans la fiche.
     const roleEn = rolesEn[0] || 'minister';
     let descEn = premier([
-      `${court}, ${roleEn}: roles on the Executive Council of the Northwest Territories${siT ? ', bills and votes' : ' and a link to the official profile'}.`,
+      `${court}, ${roleEn}: roles on the Executive Council of Nunavut${siT ? ', bills and votes' : ' and a link to the official profile'}.`,
       `${court}, ${roleEn}: roles on the Executive Council and a link to the official profile.`,
-      `${court}: roles on the Executive Council of the Northwest Territories and a link to the official profile.`,
+      `${court}: roles on the Executive Council of Nunavut and a link to the official profile.`,
     ]);
-    if (descEn.length < 120) descEn += ' On DossierNWT, an independent citizen site.';
+    if (descEn.length < 120) descEn += ' On DossierNunavut, an independent citizen site.';
     const urlEn = `${SITE}/en/${DOSSIER}/${slug}`;
     PAGES_EN.set(`${DOSSIER}/${slug}.html`, {
-      title: `${m.name}, ${roleEn}`.length <= 46 ? `${m.name}, ${roleEn} — DossierNWT` : `${m.name}, minister — DossierNWT`,
+      title: `${m.name}, ${roleEn}`.length <= 46 ? `${m.name}, ${roleEn} — DossierNunavut` : `${m.name}, minister — DossierNunavut`,
       desc: descEn,
       ld: JSON.stringify({ '@context': 'https://schema.org', '@graph': [
         { '@type': 'BreadcrumbList', itemListElement: [
@@ -246,7 +246,7 @@ export function construirePagesMinistres() {
           { '@type': 'ListItem', position: 3, name: m.name, item: urlEn },
         ] },
         { '@type': 'Person', name: m.name, url: urlEn, jobTitle: rolesEn.length ? rolesEn : roles,
-          memberOf: [{ '@type': 'GovernmentOrganization', name: 'Executive Council of the Northwest Territories' }] },
+          memberOf: [{ '@type': 'GovernmentOrganization', name: 'Executive Council of Nunavut' }] },
       ] }, null, 1).replace(/</g, '\\u003c'),
     });
   }

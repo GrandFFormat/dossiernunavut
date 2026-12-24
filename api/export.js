@@ -19,14 +19,14 @@
 //     auteurs de mémoires (au plus 20 résultats), ou les mémoires des organismes suivis (au plus 10).
 //
 // Seulement des données de l’Assemblée législative (aucune donnée municipale : conditions des Villes).
-// Les fichiers viennent des données publiques du site lui-même (dossiernwt.ca/data/…), la source
+// Les fichiers viennent des données publiques du site lui-même (dossiernunavut.ca/data/…), la source
 // est rappelée dans le nom du fichier et dans la première colonne d'adresse.
 
 import { utilisateurDe, ligneAbonnement, estActive } from './_stripe.js';
 import { chargerConsultations, consultationsAVenir, memoiresDe } from './_consultations.js';
 import { indexOrganismes, chercherOrganismes, organisme, ORGANISMES_MAX, CLE_MAX } from './_organismes.js';
 
-const SITE = process.env.PUBLIC_SITE_URL || 'https://dossiernwt.ca';
+const SITE = process.env.PUBLIC_SITE_URL || 'https://dossiernunavut.ca';
 const lire = async (chemin) => {
   const r = await fetch(`${SITE}${chemin}`);
   if (!r.ok) throw new Error(`${chemin} → ${r.status}`);
@@ -144,7 +144,7 @@ export default async function handler(req, res) {
     const fichier = await fabriquer(jeu, mois);
     const jour = mois;
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', `attachment; filename="dossiernwt-${jeu}-${jour}.csv"`);
+    res.setHeader('Content-Disposition', `attachment; filename="dossiernunavut-${jeu}-${jour}.csv"`);
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).send(fichier);
   } catch (e) {

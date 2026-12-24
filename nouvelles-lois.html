@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
+     La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6CZX26581K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6CZX26581K', { content_group: 'Assemblée' });
+</script>
+<script src="/commun/consentement.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* La langue, avant d'afficher quoi que ce soit — EXACTEMENT la décision de langueDeDepart
+   (commun/dq.js) : « ?lang=en » dans l'adresse, sinon le choix gardé dans dvq:langue (commun à
+   tout le site) ; en revenant par Précédent ou Suivant, le choix gardé passe avant l'adresse.
+   En anglais, la page reste cachée le temps que dq.js la traduise : 1,5 s au plus, même s'il
+   échoue. lang="en" n'est posé qu'au moment de traduire (dq.js) : si la traduction n'arrive pas,
+   la page française ne s'annonce pas en anglais.
+   Tout est dans une fonction : une variable globale ici entrerait en collision avec les
+   déclarations de dq.js et le ferait planter en entier. */
+(function(){
+  try{
+    var valide = function(l){ return l === 'en' || l === 'fr'; };
+    var gardee = null;
+    try{ gardee = localStorage.getItem('dvq:langue'); }catch(e){}
+    var q = new URLSearchParams(location.search).get('lang');
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    var parHistorique = !!nav && nav.type === 'back_forward';
+    var choix = (parHistorique && valide(gardee)) ? gardee : (valide(q) ? q : gardee);
+    if(choix !== 'en') return;
+    var racine = document.documentElement;
+    racine.classList.add('dq-en');
+    setTimeout(function(){ racine.classList.add('dq-pret'); }, 1500);
+  }catch(e){}
+})();
+</script>
+<title>Nouvelles lois du Nouveau-Brunswick par mois — DossierNBrunswick</title>
+<meta name="description" content="Chaque loi du Nouveau-Brunswick sanctionnée depuis janvier 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.">
+<link rel="canonical" href="https://dossiernbrunswick.ca/nouvelles-lois">
+<link rel="alternate" hreflang="fr-CA" href="https://dossiernbrunswick.ca/nouvelles-lois">
+<link rel="alternate" hreflang="en-CA" href="https://dossiernbrunswick.ca/en/nouvelles-lois">
+<link rel="alternate" hreflang="x-default" href="https://dossiernbrunswick.ca/nouvelles-lois">
+<!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
+     21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0E4FC1">
+
+<!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DossierNBrunswick">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:title" content="Nouvelles lois du Nouveau-Brunswick par mois — DossierNBrunswick">
+<meta property="og:description" content="Chaque loi du Nouveau-Brunswick sanctionnée depuis janvier 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.">
+<meta property="og:url" content="https://dossiernbrunswick.ca/nouvelles-lois">
+<meta property="og:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DossierNBrunswick — veille citoyenne de l'Assemblée législative du Nouveau-Brunswick">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nouvelles lois du Nouveau-Brunswick par mois — DossierNBrunswick">
+<meta name="twitter:description" content="Chaque loi du Nouveau-Brunswick sanctionnée depuis janvier 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.">
+<meta name="twitter:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+
+<link rel="icon" type="image/svg+xml" href="/commun/nb.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/commun/nb-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/commun/nb-512.png">
+<link rel="apple-touch-icon" href="/commun/nb-512.png">
+
+<!-- Données structurées (aide Google à comprendre le site) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://dossiernbrunswick.ca/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Nouvelles lois",
+      "item": "https://dossiernbrunswick.ca/nouvelles-lois"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/commun/dq.css">
+<!-- Le design du Nouveau-Brunswick, posé par-dessus dq.css. Il apporte ses polices (Barlow,
+     servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
+<link rel="stylesheet" href="/commun/nb.css">
+</head>
+<body data-page="nouvelles-lois" data-donnees="stats">
+<a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Aller au contenu</a>
+
+<!-- Ticker brutaliste : bande noire défilante — contenu rempli avec les VRAIES
+     données par renderTicker() (appelé une fois les datasets chargés). -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-text" id="tickerA">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<div id="dq-topbar">
+<header class="top">
+  <div class="brand">
+    <div class="brand-text" role="button" tabindex="0" aria-label="Retour à l'aperçu" onclick="goToTab('apercu')">
+      <!-- Volontairement un div, et non un titre de niveau 1 : le nom du site se
+           répète sur chaque page, alors que le titre de niveau 1 doit annoncer
+           le sujet de LA page. C'est le titre de une de la vue active qui joue
+           ce rôle, et le générateur de pages de section s'en assure.
+           (Pas de balise écrite en toutes lettres dans ce commentaire : elle
+           fausserait les outils qui comptent les titres à l'expression
+           régulière.) -->
+      <div class="brand-title">Dossier<span class="brand-blue">NBrunswick</span></div>
+      <p>Qui siège, qui légifère, qui vote quoi</p>
+    </div>
+    <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
+         Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
+    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0"
+       title="Aller au site fédéral — DossierCanada"
+       aria-label="Aller au site fédéral — DossierCanada"
+       onclick="goToFederal(event)">
+      <svg viewBox="-2015 -2000 4030 4030" aria-hidden="true"><path fill="currentColor" d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"/></svg>
+    </a>
+    <!-- LES VILLES, EN PASTILLE (Martin, 9 novembre 2026). Elle était devenue un onglet le
+         7 novembre. Deux raisons de la ramener ici : ce menu ne mène pas à une section du site
+         mais à d'AUTRES sites, et dans la barre il vivait à l'intérieur d'un conteneur qui défile
+         (nav.tabs, overflow-x:auto). Or overflow-x:auto force overflow-y:auto : le panneau qui
+         descend sous la barre était découpé, donc invisible, et son débordement faisait
+         apparaître une barre de défilement grise en travers des onglets. Hors de la barre, le
+         conflit n'existe pas. -->
+    <details class="villes-menu" id="villesMenu">
+      <summary class="city-flip nav-villes" title="Les volets municipaux" aria-label="Les volets municipaux">
+        <span data-i18n="nav.villes">Villes</span>
+      </summary>
+      <ul>
+        <!-- Les volets de ville (N.-B.) : Fredericton depuis le 19 nov. 2026. Barre oblique finale obligatoire. -->
+        <li><a href="/fredericton/">Fredericton</a></li>
+        <li class="villes-rtv"><a id="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a></li>
+      </ul>
+    </details>
+    <!-- Les volets municipaux (DossierVille) : un bouton « Villes » qui ouvre la liste.
+         Vrais liens <a href> : le clavier, le clic du milieu et « ouvrir dans un
+         nouvel onglet » fonctionnent sans une ligne de code. La barre oblique finale
+         est OBLIGATOIRE — sans elle, les chemins relatifs du volet (assets/, data/)
+         se résolvent depuis la racine du site. Plus de rel="nofollow" depuis le
+         21 sept. 2026 : les volets sont ouverts aux moteurs de recherche. Le chemin dit /quebec/ : c'est la
+         liste, sous « Villes », qui dit qu'il s'agit de la ville. -->
+  </div>
+  <!-- Nav DANS la ligne du header (maquette : logo | menu | contrôles sur
+       UNE seule rangée). Sur mobile, le nav devient le panneau plein écran
+       du hamburger (position:fixed), peu importe où il vit dans le DOM. -->
+  <nav class="tabs">
+    <div class="close-menu" id="closeMenuBtn"><span data-i18n="nav.close">Fermer</span> ✕</div>
+    <!-- De vrais liens, pas des <button> : un moteur de recherche ne suit pas un bouton, et
+         /ministres, /projets-de-loi, /votes et /lexique n'avaient aucun lien qu'il puisse suivre. -->
+    <a href="/" data-view="apercu"><span class="n">01</span><span data-i18n="nav.apercu">Aperçu</span></a>
+    <a href="/ministres" data-view="ministres"><span class="n">02</span><span data-i18n="nav.ministres">Ministres</span></a>
+    <a href="/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Projets de loi</span></a>
+    <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
+         loi, et /votes reste lié du pied de page et de la page des projets. -->
+    <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
+         législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
+    <a class="active" aria-current="page" href="/nouvelles-lois" data-view="nouvelles-lois"><span class="n">04</span><span data-i18n="nav.nouvelleslois">Loi +</span></a>
+    <a href="/archives" data-view="archives"><span class="n">05</span><span data-i18n="nav.archives">Archives</span></a>
+    <a href="/lexique" data-view="lexique"><span class="n">06</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a href="/mon-dossier" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
+    <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
+         pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
+  </nav>
+  <div class="header-ctrls">
+    <a class="lien-benevoles" href="/benevoles" aria-label="S’impliquer / Get involved" title="S’impliquer / Get involved"><img class="paix-clair" src="/commun/paix-plein.svg" alt="" width="21" height="22"><img class="paix-sombre" src="/commun/paix-contour.svg" alt="" width="21" height="22"></a>
+    <div class="font-size-ctrl" id="fontSizeCtrl">
+      <button id="fontMinus" aria-label="Réduire le texte">A−</button>
+      <span id="fontPct">100%</span>
+      <button id="fontPlus" aria-label="Agrandir le texte">A+</button>
+    </div>
+    <!-- Aucun contenu textuel : l'icône est dessinée en CSS. Le nom accessible
+         vient donc entièrement de aria-label, que le JS tient à jour. -->
+    <button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Passer au thème sombre" title="Passer au thème sombre"></button>
+    <button class="lang-toggle" id="langToggle">English</button>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+</div>
+
+<script>
+/* Bascule le bloc logo+menu en mode compact après un peu de défilement.
+   Hystérésis (80 vs 20) pour éviter le clignotement autour du seuil. */
+(function(){
+  var bar = document.getElementById('dq-topbar');
+  var compact = false;
+  function onScroll(){
+    var y = window.scrollY;
+    if(!compact && y > 80){ compact = true; bar.classList.add('compact'); }
+    else if(compact && y < 20){ compact = false; bar.classList.remove('compact'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+// Ouvre le site fédéral DossierCanada dans un nouvel onglet.
+function goToFederal(evt){
+  if(evt) evt.stopPropagation();
+  window.open('https://dossiercanada.ca/', '_blank', 'noopener');
+}
+// Feuille d'érable : flippe jaune ↔ rouge toutes les 20 secondes.
+(function(){
+  var leaf = document.getElementById('mapleFlip');
+  if(!leaf) return;
+  setInterval(function(){ leaf.classList.toggle('is-red'); }, 20000);
+})();
+
+// Menu « Villes » : compte les clics vers chaque volet municipal (événement
+// personnalisé Vercel Web Analytics — onglet « Events » du tableau de bord), et
+// referme le menu quand on clique ailleurs ou qu'on appuie sur Échap.
+(function(){
+  var menu = document.getElementById('villesMenu');
+  if(!menu) return;
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.va) window.va('event', { name: 'clic_icone_ville', data: { ville: a.getAttribute('href') } });
+    });
+  });
+  document.addEventListener('click', function(e){ if(menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menu.open){ menu.open = false; menu.querySelector('summary').focus(); } });
+})();
+</script>
+
+<div class="app" id="contenu" tabindex="-1">
+
+  <!-- APERÇU -->
+  <section class="view active" id="view-nouvelles-lois">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="/" data-i18n="fil.accueil">Accueil</a><span class="sep" aria-hidden="true">›</span><span aria-current="page" data-i18n="fil.nouvelleslois">Nouvelles lois</span></nav>
+    <div class="view-hero">
+      <h1 class="hero-h1 hero-h1-md">
+        <span class="hero-sujet" data-i18n="sujet.nouvelleslois">Les nouvelles lois du Nouveau-Brunswick</span>
+        <span data-i18n="nlhero.l1">Ce qui a changé,</span>
+        <span class="hero-outline" data-i18n="nlhero.l2">mois par mois.</span>
+      </h1>
+      <p class="view-hero-sub" data-i18n="nlhero.sub"><b>Chaque loi du Nouveau-Brunswick sanctionnée depuis janvier 2026, en quelques phrases.</b> Une loi sanctionnée n’est pas toujours en vigueur : chaque boîte dit ce qui s’applique déjà et ce qui reste à venir.</p>
+    </div>
+    <p class="nl-compte"><span class="nl-vert"><b>23</b> <span class="fr-txt" lang="fr">en vigueur</span><span class="en-txt" lang="en">in force</span></span><span class="nl-jaune"><b>6</b> <span class="fr-txt" lang="fr">en vigueur en partie</span><span class="en-txt" lang="en">partly in force</span></span><span class="nl-gouvernement"><b>11</b> <span class="fr-txt" lang="fr">date fixée par le gouvernement</span><span class="en-txt" lang="en">date set by the government</span></span><span class="nl-gris"><b>4</b> <span class="fr-txt" lang="fr">pas encore en vigueur</span><span class="en-txt" lang="en">not yet in force</span></span></p>
+    <nav class="nl-mois" aria-label="Mois / Months"><a href="#december-2026"><span class="fr-txt" lang="fr">Décembre 2026</span><span class="en-txt" lang="en">December 2026</span> <small>16</small></a><a href="#june-2026"><span class="fr-txt" lang="fr">Juin 2026</span><span class="en-txt" lang="en">June 2026</span> <small>28</small></a></nav>
+    <details class="nl-etude">
+      <summary class="nl-etude-h"><span class="fr-txt" lang="fr">3 projets sur la table — rien n'a encore changé</span><span class="en-txt" lang="en">3 bills on the table — nothing has changed yet</span></summary>
+      <p class="nl-etude-note"><span class="fr-txt" lang="fr">Déposés à l'Assemblée, pas encore adoptés. Les lois qui suivent, elles, sont sanctionnées.</span><span class="en-txt" lang="en">Introduced in the Assembly, not yet passed. The laws below have received Royal Assent.</span></p>
+      <p class="nl-etude-note nl-etude-note2"><span class="fr-txt" lang="fr">Les couleurs regroupent les projets par sujet, selon la loi que chacun crée ou modifie. Ce classement est le nôtre, pas celui de l’Assemblée.</span><span class="en-txt" lang="en">The colours group the bills by subject, based on the act each one creates or amends. This grouping is ours, not the Assembly’s.</span></p>
+      <div class="nl-etude-liste">
+        <details class="nl-etude-carte" name="nl-etude-projet">
+          <summary>
+            <span class="nl-etude-num"><span class="fr-txt" lang="fr">Projet de loi 1</span><span class="en-txt" lang="en">Bill 1</span></span>
+            <span class="nl-etude-nom"><span class="fr-txt" lang="fr">Loi perpétuant un droit traditionnel spécifique</span><span class="en-txt" lang="en">An Act to Perpetuate a Certain Ancient Right</span></span>
+          </summary>
+          <div class="nl-etude-corps">
+            <div class="fr-txt" lang="fr"><p><em>Pas encore de résumé en langage clair pour ce projet : le texte officiel, sur legnb.ca, fait foi.</em></p></div><div class="en-txt" lang="en"><p><em>No plain-language summary for this bill yet: the official text, on legnb.ca, is the reference.</em></p></div>
+            <p class="nl-etude-lien"><a href="/projets-de-loi/1-61-3"><span class="fr-txt" lang="fr">Voir la fiche complète →</span><span class="en-txt" lang="en">See the full page →</span></a></p>
+          </div>
+        </details>
+        <details class="nl-etude-carte th-famille" name="nl-etude-projet">
+          <summary>
+            <span class="nl-etude-num"><span class="fr-txt" lang="fr">Projet de loi 12</span><span class="en-txt" lang="en">Bill 12</span><span class="nl-etude-sujet"><span class="fr-txt" lang="fr">Famille et enfance</span><span class="en-txt" lang="en">Family and children</span></span></span>
+            <span class="nl-etude-titre-off"><span class="fr-txt" lang="fr">Loi concernant les jeunes, les marchés numériques et l’utilisation de la technologie</span><span class="en-txt" lang="en">An Act Respecting Young Persons, Digital Markets and Technology Use</span></span><span class="nl-etude-nom"><span class="fr-txt" lang="fr">Les jeunes de moins de 16 ans sur des plateformes comme Instagram seraient protégés contre les pratiques déloyales, avec des amendes pouvant atteindre 5 000 000 $.</span><span class="en-txt" lang="en">Youth under 16 on platforms like Instagram would be protected from unfair practices, with fines of up to $5,000,000.</span></span>
+          </summary>
+          <div class="nl-etude-corps">
+            <div class="fr-txt" lang="fr"><ul class="bill-summary-list"><li>Crée une nouvelle loi pour protéger les consommateurs de moins de 16 ans sur les plateformes numériques comme Instagram, TikTok, Snapchat et Roblox</li><li>Interdit aux fournisseurs les pratiques déloyales envers les jeunes : tromperie, pression indue, fausses urgences, conception qui empêche de se désabonner</li><li>Permet au jeune consommateur d'annuler une convention et de se faire rembourser dans les 15 jours si une pratique déloyale est en cause</li><li>Crée un directeur des marchés numériques et des agents de conformité pouvant inspecter les livres et documents des fournisseurs</li><li>Prévoit des pénalités administratives pouvant atteindre 10 000 $ pour un particulier et 25 000 $ pour une entreprise</li><li>Le Tribunal peut imposer des pénalités administratives allant jusqu'à 1 000 000 $ si l'intérêt public l'exige</li><li>Les infractions les plus graves peuvent entraîner une amende maximale de 5 000 000 $ ou jusqu'à 5 ans moins un jour de prison</li><li>(Résumé tiré du début du texte officiel seulement : le projet est trop long pour être lu en entier.)</li></ul></div><div class="en-txt" lang="en"><ul class="bill-summary-list"><li>Creates rules to protect consumers under 16 in their dealings with digital platforms, apps, games and online services</li><li>Bans unfair practices like misleading ads, pressure tactics, fake urgency, addictive design features aimed at young consumers</li><li>Lets young consumers cancel agreements and get refunds within 15 days if a provider used an unfair practice</li><li>Creates a Director of Digital Markets for Young Consumers with powers to investigate, inspect and order compliance reviews</li><li>Allows administrative penalties up to $10,000 for individuals and $25,000 for companies, or up to $1,000,000 via Tribunal order</li><li>Sets offences with fines up to $5,000,000 or five years imprisonment for false statements or breaking orders</li><li>Lets courts order compensation, cancellation of agreements, and public advertising of judgments against providers</li><li>(Summary based on the start of the official text only: the bill is too long to be read in full.)</li></ul></div>
+            <p class="nl-etude-lien"><a href="/projets-de-loi/12-61-3"><span class="fr-txt" lang="fr">Voir la fiche complète →</span><span class="en-txt" lang="en">See the full page →</span></a></p>
+          </div>
+        </details>
+        <details class="nl-etude-carte th-argent" name="nl-etude-projet">
+          <summary>
+            <span class="nl-etude-num"><span class="fr-txt" lang="fr">Projet de loi 21</span><span class="en-txt" lang="en">Bill 21</span><span class="nl-etude-sujet"><span class="fr-txt" lang="fr">Argent public et démocratie</span><span class="en-txt" lang="en">Public money and democracy</span></span></span>
+            <span class="nl-etude-titre-off"><span class="fr-txt" lang="fr">Loi sur la responsabilisation en matière de dépenses publiques</span><span class="en-txt" lang="en">Spending Accountability Act</span></span><span class="nl-etude-nom"><span class="fr-txt" lang="fr">Le ministre des Finances devrait déposer un plan pour revenir à l’équilibre budgétaire et limiter la croissance des dépenses selon la population et l’inflation dès 2027-2028.</span><span class="en-txt" lang="en">The Finance Minister would have to table a plan to restore balanced budgets and limit spending growth to population and inflation starting in 2027-2028.</span></span>
+          </summary>
+          <div class="nl-etude-corps">
+            <div class="fr-txt" lang="fr"><ul class="bill-summary-list"><li>Oblige le ministre des Finances à déposer un plan pour rétablir l'équilibre budgétaire dans les 60 jours suivant l'entrée en vigueur de la loi</li><li>Chaque budget doit inclure un plan actualisé précisant l'exercice où les recettes égaleront les charges</li><li>Si le déficit dépasse la cible prévue, le ministre doit expliquer les raisons et les mesures correctives</li><li>Les rapports trimestriels doivent détailler tout dépassement de plus de dix millions de dollars par ministère</li><li>Limite la croissance des charges de programme selon la croissance démographique et l'inflation, à partir du budget 2027-2028</li><li>Tous les documents prévus par la loi doivent être publiés en ligne le jour de leur dépôt</li><li>Le ministre doit réviser la loi et déposer un rapport dans les cinq ans suivant son entrée en vigueur</li></ul></div><div class="en-txt" lang="en"><ul class="bill-summary-list"><li>Requires the Finance Minister to table a plan within 60 days to return to a balanced budget</li><li>Plan must set the target year for balance, yearly deficit targets and spending control measures</li><li>Each budget must include an updated balanced-budget plan and explain any delays or missed deficit targets</li><li>Minister must appear before a legislative committee to answer questions on overspending statements if requested</li><li>Requires quarterly reports listing department expenses exceeding budget by more than $10,000,000, with reasons</li><li>All plans, statements and reports must be published on the Department of Finance and Treasury Board website</li><li>Starting with the 2027-2028 budget, program expense growth is capped at population growth plus inflation rate</li></ul></div>
+            <p class="nl-etude-lien"><a href="/projets-de-loi/21-61-3"><span class="fr-txt" lang="fr">Voir la fiche complète →</span><span class="en-txt" lang="en">See the full page →</span></a></p>
+          </div>
+        </details>
+      </div>
+    </details>
+    <h2 class="nl-titre" id="december-2026"><span class="fr-txt" lang="fr">Décembre 2026</span><span class="en-txt" lang="en">December 2026</span></h2>
+    <div class="nl-liste">
+      <article class="nl-carte nl-vert" id="loi-19">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">285 millions de dollars de plus pour l’exercice 2026-2027</span><span class="en-txt" lang="en">$285 million more for the 2026-2027 fiscal year</span></h3>
+        <p><span class="fr-txt" lang="fr">La loi accorde des crédits votés supplémentaires d’au plus 285 000 000 $ pour l’exercice qui se termine le 31 mars 2027. La somme va au Développement social (165 000 000 $), à la Santé (79 000 000 $), aux Transports et à l’Infrastructure (30 000 000 $) ainsi qu’à la Justice et à la Sécurité publique (11 000 000 $).</span><span class="en-txt" lang="en">The Act grants additional voted appropriations of up to $285,000,000 for the fiscal year ending March 31, 2027. The money goes to Social Development ($165,000,000), Health ($79,000,000), Transportation and Infrastructure ($30,000,000) and Justice and Public Safety ($11,000,000).</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 11 décembre 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since December 11, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/19-61-3"><span class="fr-txt" lang="fr">Projet de loi 19 →</span><span class="en-txt" lang="en">Bill 19 →</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-19-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/I-13" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Loi d’interprétation, paragraphe 3(2) : une loi sans date d’entrée en vigueur entre en vigueur à la sanction ↗</span><span class="en-txt" lang="en">Interpretation Act, subsection 3(2): an Act with no commencement date comes into force on assent ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-gris" id="loi-18">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Pas encore en vigueur</span><span class="en-txt" lang="en">Not yet in force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Dons politiques : réservés aux résidents de la province, avec un plafond de 3 500 $</span><span class="en-txt" lang="en">Political donations: residents of the Province only, with a $3,500 limit</span></h3>
+        <p><span class="fr-txt" lang="fr">Seuls les particuliers qui résident habituellement dans la province pourront verser une contribution politique. Le plafond annuel par personne passera de 3 000 $ à 3 500 $, puis à 4 000 $ le 1er janvier 2030. Le Contrôleur l’examinera en 2034, puis tous les quatre ans et fera rapport à l’Assemblée législative. Les annonces des partis hors période électorale devront dire qui a autorisé leur diffusion. Offrir un cadeau ou un emploi, ou faire des menaces, pour influencer un vote dans une course à la direction ou à l’investiture sera une infraction. Les dépenses électorales se calculeront sur toute l’année civile où tombe la période électorale.</span><span class="en-txt" lang="en">Only individuals ordinarily resident in the Province will be able to make a political contribution. The annual limit per person will rise from $3,000 to $3,500, then to $4,000 on January 1, 2030. The Supervisor will review it in 2034 and every four years after that and report to the Legislative Assembly. Party advertising outside an election period will have to say who authorized it. Offering a gift or a job, or making threats, to influence a vote in a leadership or nomination contest will be an offence. Election expenses will be counted over the whole calendar year in which the election period falls.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Le 1er janvier 2027</b> : Toute la loi</span><span class="en-txt" lang="en"><b>On January 1, 2027</b>: The whole Act</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/18-61-3"><span class="fr-txt" lang="fr">Projet de loi 18 →</span><span class="en-txt" lang="en">Bill 18 →</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-18-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-18-SectionArticle3.pdf" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Amendement adopté en comité, article 3 (plafond des contributions) ↗</span><span class="en-txt" lang="en">Amendment carried in committee, section 3 (contribution limit) ↗</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-18-SectionArticle4.pdf" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Amendement adopté en comité, article 4 (courses à la direction et à l’investiture) ↗</span><span class="en-txt" lang="en">Amendment carried in committee, section 4 (leadership and nomination contests) ↗</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-18-SectionArticle20.pdf" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Amendement adopté en comité, article 20 (entrée en vigueur) ↗</span><span class="en-txt" lang="en">Amendment carried in committee, section 20 (commencement) ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-17">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Des greffiers et des registraires de tribunaux nommés selon la Loi sur la Fonction publique</span><span class="en-txt" lang="en">Court clerks and registrars appointed under the Civil Service Act</span></h3>
+        <p><span class="fr-txt" lang="fr">Les registraires adjoints et les greffiers de la Cour du Banc du Roi, les administrateurs de sa Division de la famille ainsi que les greffiers de la Cour des successions sont maintenant nommés selon la Loi sur la Fonction publique plutôt que par le lieutenant-gouverneur en conseil. Les personnes déjà en poste sont réputées avoir été nommées ainsi.</span><span class="en-txt" lang="en">Deputy registrars, clerks and Family Division administrators of the Court of King’s Bench, and clerks of the Probate Court, are now appointed under the Civil Service Act rather than by the Lieutenant-Governor in Council. People already in these positions are deemed to have been appointed that way.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 11 décembre 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since December 11, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/17-61-3"><span class="fr-txt" lang="fr">Projet de loi 17 →</span><span class="en-txt" lang="en">Bill 17 →</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-17-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/I-13" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Loi d’interprétation, paragraphe 3(2) : une loi sans date d’entrée en vigueur entre en vigueur à la sanction ↗</span><span class="en-txt" lang="en">Interpretation Act, subsection 3(2): an Act with no commencement date comes into force on assent ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-15">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Pas de nouveau branchement électrique pour un centre de données sans contrat approuvé</span><span class="en-txt" lang="en">No new power hookup for a data centre without an approved contract</span></h3>
+        <p><span class="fr-txt" lang="fr">Une entreprise de distribution d’électricité ne peut pas alimenter un nouveau centre de données ou une autre entreprise désignée sans un contrat approuvé par écrit par la personne désignée par règlement. La personne désignée ne peut approuver le contrat que si elle peut raisonnablement s’attendre à ce qu’il rapporte un avantage monétaire minimal sans augmenter les coûts des clients existants. Le centre de données paie les coûts directs de son alimentation. Les clients déjà branchés gardent leurs ententes, sauf en cas d’agrandissement.</span><span class="en-txt" lang="en">A distribution electric utility cannot supply a new data centre or other designated business without a contract approved in writing by the person prescribed by regulation. The contract can be approved only if the designated person reasonably expects it to bring a minimum monetary benefit without raising costs for existing customers. The data centre pays the direct costs of its supply. Customers already connected keep their arrangements, except when they expand.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 11 décembre 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since December 11, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/15-61-3"><span class="fr-txt" lang="fr">Projet de loi 15 →</span><span class="en-txt" lang="en">Bill 15 →</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-15-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/I-13" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Loi d’interprétation, paragraphe 3(2) : une loi sans date d’entrée en vigueur entre en vigueur à la sanction ↗</span><span class="en-txt" lang="en">Interpretation Act, subsection 3(2): an Act with no commencement date comes into force on assent ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-gris" id="loi-14">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Pas encore en vigueur</span><span class="en-txt" lang="en">Not yet in force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Crédit d’impôt foncier élargi aux proches et taxe possible sur les biens vacants</span><span class="en-txt" lang="en">Property tax credit extended to family members and a possible levy on vacant property</span></h3>
+        <p><span class="fr-txt" lang="fr">À partir de 2027, un nouveau crédit d’impôt foncier, d’un montant fixé par règlement, s’appliquera aussi quand la propriété servira de résidence principale à un particulier admissible, comme un enfant, un parent, un grand-parent ou un adulte admissible au crédit d’impôt pour personnes handicapées. Le propriétaire devra fournir dans les 45 jours les renseignements demandés pour l’évaluation, sinon il perdra le droit de faire réviser son évaluation de l’année. Les gouvernements locaux pourront, par arrêté, imposer une taxe sur les biens vacants.</span><span class="en-txt" lang="en">Starting in 2027, a new property tax credit, in an amount set by regulation, will also apply when the property is the principal residence of an eligible individual, such as a child, parent, grandparent or adult eligible for the disability tax credit. Owners will have to provide the information requested for the assessment within 45 days, or they will lose the right to have that year’s assessment reviewed. Local governments will be able to impose a vacant property levy by by-law.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Le 1er janvier 2027</b> : Toute la loi sauf l’article 2, le 1er janvier 2027</span><span class="en-txt" lang="en"><b>On January 1, 2027</b>: The whole Act except section 2, on January 1, 2027</span></li><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Article 2 (taxe sur les biens vacants, accords d’avantages communautaires), à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: Section 2 (vacant property levy, community benefit agreements), on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/14-61-3"><span class="fr-txt" lang="fr">Projet de loi 14 →</span><span class="en-txt" lang="en">Bill 14 →</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-14-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-13">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">La constituante d’Edmundston de l’Université de Moncton peut offrir une maîtrise en foresterie</span><span class="en-txt" lang="en">Université de Moncton’s Edmundston campus can offer a master’s in forestry</span></h3>
+        <p><span class="fr-txt" lang="fr">La constituante de Moncton de l’Université de Moncton peut offrir des programmes jusqu’au doctorat. Celle d’Edmundston peut offrir des baccalauréats et des programmes de deuxième cycle en foresterie. Celle de Shippagan peut offrir des baccalauréats, notamment en gestion des zones côtières. Chaque programme doit être approuvé par le Sénat académique et le Conseil des gouverneurs.</span><span class="en-txt" lang="en">The Moncton campus of the Université de Moncton may offer programs up to the doctorate. Edmundston may offer bachelor’s degrees and graduate programs in forestry. Shippagan may offer bachelor’s degrees, including in coastal zone management. Each program must be approved by the Academic Senate and the Board of Governors.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 11 décembre 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since December 11, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/13-61-3"><span class="fr-txt" lang="fr">Projet de loi 13 →</span><span class="en-txt" lang="en">Bill 13 →</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-13-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/I-13" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Loi d’interprétation, paragraphe 3(2) : une loi sans date d’entrée en vigueur entre en vigueur à la sanction ↗</span><span class="en-txt" lang="en">Interpretation Act, subsection 3(2): an Act with no commencement date comes into force on assent ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-11">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Date fixée par le gouvernement</span><span class="en-txt" lang="en">Date set by the government</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Les centres privés de traitement des dépendances avec hébergement auront besoin d’un permis</span><span class="en-txt" lang="en">Private bed-based addiction treatment centres will need a licence</span></h3>
+        <p><span class="fr-txt" lang="fr">Nul ne pourra offrir des services de traitement des dépendances avec hébergement sans un permis du ministre de la Santé. Cela visera aussi les tiers sous contrat avec le ministre ou une régie régionale de la santé, mais pas les services offerts directement par le ministre ou les régies. Une personne de moins de 19 ans ne pourra pas demander de permis. Le demandeur devra se soumettre à une vérification de ses antécédents. Les centres déjà ouverts auront 12 mois pour se conformer.</span><span class="en-txt" lang="en">No one will be allowed to provide bed-based addiction treatment services without a licence from the Minister of Health. This will also cover third parties under contract with the Minister or a regional health authority, but not services provided directly by the Minister or the authorities. No one under 19 will be able to apply. Applicants will have to undergo a background check. Existing centres will have 12 months to comply.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Toute la loi, à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: The whole Act, on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/11-61-3"><span class="fr-txt" lang="fr">Projet de loi 11 →</span><span class="en-txt" lang="en">Bill 11 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.38" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026 · L.N.-B. 2026, ch. 38</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026 · S.N.B. 2026, c. 38</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-10">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">L’immersion en français peut commencer en 1re ou en 6e année</span><span class="en-txt" lang="en">French immersion can start in Grade 1 or Grade 6</span></h3>
+        <p><span class="fr-txt" lang="fr">Le directeur général d’un district scolaire de langue anglaise peut offrir un parcours d’immersion en français dans une école, selon les politiques du ministre. L’élève peut y entrer en 1re année ou en 6e année. À la demande d’un parent, le directeur général peut permettre une entrée à une autre année.</span><span class="en-txt" lang="en">The superintendent of an English-language school district may offer a French immersion pathway in a school, following the Minister’s policies. Pupils may start in Grade 1 or Grade 6. At a parent’s request, the superintendent may allow a pupil to start in another grade.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 11 décembre 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since December 11, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/10-61-3"><span class="fr-txt" lang="fr">Projet de loi 10 →</span><span class="en-txt" lang="en">Bill 10 →</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-10-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/I-13" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Loi d’interprétation, paragraphe 3(2) : une loi sans date d’entrée en vigueur entre en vigueur à la sanction ↗</span><span class="en-txt" lang="en">Interpretation Act, subsection 3(2): an Act with no commencement date comes into force on assent ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-gris" id="loi-9">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Pas encore en vigueur</span><span class="en-txt" lang="en">Not yet in force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Les travaux préparatoires d’un nouveau programme nucléaire à Point Lepreau seront payés par les tarifs à partir de 2030</span><span class="en-txt" lang="en">Pre-development work for a new nuclear program at Point Lepreau will be paid through rates starting in 2030</span></h3>
+        <p><span class="fr-txt" lang="fr">La Société d’énergie du Nouveau-Brunswick devra tenir un compte de report pour les coûts de pré-développement d’un nouveau programme nucléaire à la centrale nucléaire de Point Lepreau, comme l’évaluation du site et la mobilisation des Premières Nations. Ces coûts ne pourront pas être recouvrés avant le 1er avril 2030. À partir de cette date, la Commission de l’énergie et des services publics du Nouveau-Brunswick devra veiller à ce qu’ils soient reflétés dans les tarifs d’électricité. Un règlement fixera le montant maximal inscrit chaque exercice.</span><span class="en-txt" lang="en">The New Brunswick Power Corporation will have to keep a deferral account for pre-development costs of a new nuclear program at the Point Lepreau Nuclear Generating Station, such as site evaluation and engagement with First Nations. These costs will not be recoverable before April 1, 2030. From that date, the New Brunswick Energy and Utilities Board will have to ensure they are reflected in electricity rates. A regulation will set the maximum amount recorded each fiscal year.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Le 1er avril 2027</b> : Toute la loi, le 1er avril 2027</span><span class="en-txt" lang="en"><b>On April 1, 2027</b>: The whole Act, on April 1, 2027</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/9-61-3"><span class="fr-txt" lang="fr">Projet de loi 9 →</span><span class="en-txt" lang="en">Bill 9 →</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-9-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-8">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Date fixée par le gouvernement</span><span class="en-txt" lang="en">Date set by the government</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Le casino en ligne, y compris avec croupier en direct, pourra être exploité au Nouveau-Brunswick</span><span class="en-txt" lang="en">Online casino, including live dealer games, will be able to operate in New Brunswick</span></h3>
+        <p><span class="fr-txt" lang="fr">La Société des loteries et des jeux du Nouveau-Brunswick pourra, avec l’approbation du lieutenant-gouverneur en conseil, confier à une personne morale constituée en vertu d’un accord l’exploitation d’une loterie de casino en ligne dans la province. Cela comprend la loterie de casino en direct, animée par une vraie personne. Le gouvernement pourra fixer par règlement des droits de licence, qui pourront être calculés selon le montant ou la valeur des prix offerts ou attribués.</span><span class="en-txt" lang="en">With the approval of the Lieutenant-Governor in Council, the New Brunswick Lotteries and Gaming Corporation will be able to have a body corporate incorporated under an agreement operate an online casino lottery scheme in the province. This includes live casino games hosted by a real person. The government will be able to set licence fees by regulation, which may be based on the amount or value of prizes offered or awarded.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Toute la loi, à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: The whole Act, on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/8-61-3"><span class="fr-txt" lang="fr">Projet de loi 8 →</span><span class="en-txt" lang="en">Bill 8 →</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-8-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-7">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Date fixée par le gouvernement</span><span class="en-txt" lang="en">Date set by the government</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Les brocanteurs ne pourront plus acheter de fil de cuivre sans licence ou déclaration de provenance</span><span class="en-txt" lang="en">Salvage dealers will no longer be able to buy copper wire without a licence or a statement of origin</span></h3>
+        <p><span class="fr-txt" lang="fr">Un brocanteur ne pourra acheter du fil de cuivre multibrin de huit brins ou plus qu’auprès d’un titulaire d’une licence de catégorie A, comme une entreprise de services publics ou un fournisseur de services de télécommunications. Le fil de moins de huit brins devra venir d’un titulaire de licence ou d’un particulier qui signe une déclaration de provenance. Sans l’approbation du ministre, il sera interdit d’acheter du fil de cuivre qui n’est pas dans son état d’origine ou dont l’isolant a été retiré, brûlé ou endommagé. Les brocanteurs devront filmer leurs dépôts en continu, garder les images au moins 30 jours et signaler à un agent de la paix tout objet qu’ils soupçonnent d’être volé.</span><span class="en-txt" lang="en">A salvage dealer will be able to buy stranded copper wire with eight or more strands only from a Class A licence holder, such as a public utility or a telecommunications service provider. Wire with fewer than eight strands will have to come from a licence holder or from an individual who signs a statement of origin. Without the Minister’s approval, buying copper wire that is not in its original manufactured state or whose insulation has been removed, burned or damaged will be prohibited. Salvage dealers will have to record their yards continuously, keep the recordings at least 30 days and report to a peace officer any item they suspect is stolen.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Toute la loi, à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: The whole Act, on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/7-61-3"><span class="fr-txt" lang="fr">Projet de loi 7 →</span><span class="en-txt" lang="en">Bill 7 →</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-7-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-7-SectionArticle7-11.2(4).pdf" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Amendement adopté en comité le 1er décembre 2026 : retenue de paiement de 48 heures retirée ↗</span><span class="en-txt" lang="en">Amendment carried in committee on December 1, 2026: 48-hour payment hold removed ↗</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-7-SectionArticle7-11.2(5).pdf" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Amendement adopté en comité le 1er décembre 2026 : délai de 48 heures avant revente retiré ↗</span><span class="en-txt" lang="en">Amendment carried in committee on December 1, 2026: 48-hour hold before resale removed ↗</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-7-SectionArticle7-11.2(2).pdf" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Amendement adopté en comité le 1er décembre 2026 : exception pour les objets désignés par règlement ↗</span><span class="en-txt" lang="en">Amendment carried in committee on December 1, 2026: exception for objects prescribed by regulation ↗</span></a><a href="https://legnb.ca/content/house_business/61/3/bills/Bill-7-SectionArticle7-11.2(3).pdf" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Amendement au paragraphe 11.2(3) ↗</span><span class="en-txt" lang="en">Amendment to subsection 11.2(3) ↗</span></a><a href="https://legnb.ca/content/house_business/61/3/bills/Bill-7-SectionArticle7-7(1.1)(c).pdf" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Amendement à l’alinéa 7(1.1)c) ↗</span><span class="en-txt" lang="en">Amendment to paragraph 7(1.1)(c) ↗</span></a><a href="https://legnb.ca/content/house_business/61/3/bills/Bill-7-SectionArticle15.pdf" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Amendement à l’article 15 ↗</span><span class="en-txt" lang="en">Amendment to section 15 ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-jaune" id="loi-6">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur en partie</span><span class="en-txt" lang="en">Partly in force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Les recruteurs de travailleurs étrangers devront avoir une licence</span><span class="en-txt" lang="en">Foreign worker recruiters will need a licence</span></h3>
+        <p><span class="fr-txt" lang="fr">À partir du 1er avril 2028, nul ne pourra agir comme recruteur de travailleurs étrangers sans licence délivrée par le Directeur. L’employeur ou le recruteur ne peut pas faire payer de frais au travailleur étranger ni garder son passeport ou son permis de travail. À partir de cette date, un employeur ne pourra pas non plus recourir à un recruteur sans licence valide. Une plainte pour ces violations peut être déposée dans les 18 mois, au lieu de 12.</span><span class="en-txt" lang="en">Starting April 1, 2028, no one will be allowed to act as a foreign worker recruiter without a licence issued by the Director. An employer or recruiter cannot charge fees to a foreign worker or keep their passport or work permit. From that date, an employer will not be allowed to use a recruiter who does not hold a valid licence. A complaint about these violations can be made within 18 months, instead of 12.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 11 décembre 2026</b> : Articles 3, 3.1, 3.2 et 4 (interdictions visant les employeurs et les recruteurs, plainte dans les 18 mois, pénalités administratives), dès la sanction</span><span class="en-txt" lang="en"><b>Since December 11, 2026</b>: Sections 3, 3.1, 3.2 and 4 (bans on employers and recruiters, 18-month complaint period, administrative penalties), on Royal Assent</span></li><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Le 1er janvier 2028</b> : Articles 2, 5, 6 et 8 (licence de recruteur, registre public, règlements), le 1er janvier 2028</span><span class="en-txt" lang="en"><b>On January 1, 2028</b>: Sections 2, 5, 6 and 8 (recruiter licence, public register, regulations), on January 1, 2028</span></li><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Le 1er avril 2028</b> : Articles 1 et 7 (nouvelle inscription des employeurs, disposition transitoire), le 1er avril 2028</span><span class="en-txt" lang="en"><b>On April 1, 2028</b>: Sections 1 and 7 (new employer registration, transitional provision), on April 1, 2028</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/6-61-3"><span class="fr-txt" lang="fr">Projet de loi 6 →</span><span class="en-txt" lang="en">Bill 6 →</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-6-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-6-SectionArticle3.pdf" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Amendement adopté en comité le 6 novembre 2026 (paragraphe 38.91(10)) ↗</span><span class="en-txt" lang="en">Amendment carried in committee on November 6, 2026 (subsection 38.91(10)) ↗</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-6-SectionArticle3.1.pdf" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Amendement adopté en comité le 6 novembre 2026 (articles 3.1 et 3.2, plainte dans les 18 mois) ↗</span><span class="en-txt" lang="en">Amendment carried in committee on November 6, 2026 (sections 3.1 and 3.2, 18-month complaint period) ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/I-13" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Loi d’interprétation, paragraphe 3(2) : une loi sans date d’entrée en vigueur entre en vigueur à la sanction ↗</span><span class="en-txt" lang="en">Interpretation Act, subsection 3(2): an Act with no commencement date comes into force on assent ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-5">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Les accords de non-divulgation sur le harcèlement ou la violence doivent maintenant respecter des conditions</span><span class="en-txt" lang="en">Non-disclosure agreements about harassment or violence must now meet conditions</span></h3>
+        <p><span class="fr-txt" lang="fr">Une clause de non-divulgation sur un comportement de maltraitance, du harcèlement, de la discrimination, de la violence sexuelle, de la violence entre partenaires intimes ou des représailles est nulle si elle ne respecte pas les conditions de la loi. Elle doit être rédigée en langage clair, avoir une date de fin et être signée sans pression indue. La personne dispose d’un délai de réflexion de 30 jours, prolongé de 15 jours sur demande. Les pénalités automatiques prévues en cas de bris de la clause sont nulles.</span><span class="en-txt" lang="en">A non-disclosure provision about abusive behaviour, harassment, discrimination, sexual violence, intimate partner violence or reprisals is void unless it meets the conditions of the Act. It must be in plain language, have an end date and be signed without undue pressure. The person has a 30-day review period, extended by 15 days on request. Automatic penalties for breaking the provision are void.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 11 décembre 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since December 11, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/5-61-3"><span class="fr-txt" lang="fr">Projet de loi 5 →</span><span class="en-txt" lang="en">Bill 5 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.32" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/I-13" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Loi d’interprétation, paragraphe 3(2) : une loi sans date d’entrée en vigueur entre en vigueur à la sanction ↗</span><span class="en-txt" lang="en">Interpretation Act, subsection 3(2): an Act with no commencement date comes into force on assent ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026 · L.N.-B. 2026, ch. 32</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026 · S.N.B. 2026, c. 32</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-4">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Le juge en chef nomme lui-même les juges d’autres provinces appelés en renfort</span><span class="en-txt" lang="en">The chief judge now appoints judges from other provinces</span></h3>
+        <p><span class="fr-txt" lang="fr">Le juge en chef de la Cour provinciale peut maintenant nommer un juge d’une cour provinciale d’une autre province pour présider une affaire précise. Avant, c’est le lieutenant-gouverneur en conseil qui faisait cette nomination. La loi retire aussi le plafond de dépenses qui limitait le recours aux juges retraités ou démissionnaires, fixé, pour chaque exercice, à 5 % des salaires de 26 juges.</span><span class="en-txt" lang="en">The chief judge of the Provincial Court can now appoint a provincial court judge from another province to preside over a specific matter. Before, the Lieutenant-Governor in Council made that appointment. The Act also removes the spending cap on the use of retired or resigned judges, set for each fiscal year at 5% of the salaries of 26 judges.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 11 décembre 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since December 11, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/4-61-3"><span class="fr-txt" lang="fr">Projet de loi 4 →</span><span class="en-txt" lang="en">Bill 4 →</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-4-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/P-21" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">La Loi sur la Cour provinciale qu’elle modifie ↗</span><span class="en-txt" lang="en">The Provincial Court Act it amends ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/I-13" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Loi d’interprétation, paragraphe 3(2) : une loi sans date d’entrée en vigueur entre en vigueur à la sanction ↗</span><span class="en-txt" lang="en">Interpretation Act, subsection 3(2): an Act with no commencement date comes into force on assent ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-gris" id="loi-3">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Pas encore en vigueur</span><span class="en-txt" lang="en">Not yet in force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Le défenseur des enfants, des jeunes et des aînés s’occupera aussi de santé mentale</span><span class="en-txt" lang="en">The Child, Youth and Senior Advocate will also cover mental health</span></h3>
+        <p><span class="fr-txt" lang="fr">Le défenseur deviendra le défenseur des enfants, des jeunes, des aînés et de la santé mentale. Son mandat s’étendra aux personnes de tout âge vivant avec des difficultés de santé mentale et aux jeunes adultes de 19 à 25 ans qui étaient admissibles, le jour de leurs 19 ans, aux services sociaux prévus par la Loi sur le bien-être des enfants et des jeunes. Il ne pourra pas intervenir au nom d’une personne vivant avec des difficultés de santé mentale dans certaines instances en cours, comme une audience devant un tribunal ou une commission de recours constituée en vertu de la Loi sur la santé mentale.</span><span class="en-txt" lang="en">The Advocate will become the Child, Youth, Senior and Mental Health Advocate. The mandate will extend to persons of any age living with mental health challenges and to young adults aged 19 to 25 who, on their 19th birthday, were eligible for social services under the Child and Youth Well-Being Act. The Advocate will not be able to act on behalf of a person living with mental health challenges in certain ongoing proceedings, such as a hearing before a tribunal or review board under the Mental Health Act.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Le 1er janvier 2027</b> : Toute la loi, le 1er janvier 2027</span><span class="en-txt" lang="en"><b>On January 1, 2027</b>: The whole Act, on January 1, 2027</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/3-61-3"><span class="fr-txt" lang="fr">Projet de loi 3 →</span><span class="en-txt" lang="en">Bill 3 →</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-3-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-2">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Le gouvernement fédéral peut poursuivre les fabricants d’opioïdes devant les tribunaux du Nouveau-Brunswick</span><span class="en-txt" lang="en">The federal government can sue opioid manufacturers in New Brunswick courts</span></h3>
+        <p><span class="fr-txt" lang="fr">La Couronne du chef du Canada obtient un droit d’action direct et distinct contre un fabricant, un grossiste ou un conseiller pour recouvrer le coût des soins de santé causés par une faute liée aux opioïdes. Elle agit en son nom propre et non par subrogation. Le coût réclamé comprend les dépenses fédérales déjà faites et celles prévues pour les assurés touchés.</span><span class="en-txt" lang="en">The Crown in right of Canada gets a direct and distinct action against a manufacturer, wholesaler or consultant to recover health care costs caused by an opioid-related wrong. It sues in its own name and not by subrogation. The cost claimed includes federal spending already made and spending expected for the insured persons affected.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 11 décembre 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since December 11, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/2-61-3"><span class="fr-txt" lang="fr">Projet de loi 2 →</span><span class="en-txt" lang="en">Bill 2 →</span></a><a href="https://www.legnb.ca/content/house_business/61/3/bills/Bill-2-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/I-13" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Loi d’interprétation, paragraphe 3(2) : une loi sans date d’entrée en vigueur entre en vigueur à la sanction ↗</span><span class="en-txt" lang="en">Interpretation Act, subsection 3(2): an Act with no commencement date comes into force on assent ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 11 décembre 2026</span><span class="en-txt" lang="en">Royal Assent on December 11, 2026</span></p>
+      </article>
+    </div>
+    <h2 class="nl-titre" id="june-2026"><span class="fr-txt" lang="fr">Juin 2026</span><span class="en-txt" lang="en">June 2026</span></h2>
+    <div class="nl-liste">
+      <article class="nl-carte nl-vert" id="loi-51">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Une nouvelle loi pour l’Association des agents immobiliers du Nouveau-Brunswick</span><span class="en-txt" lang="en">A new Act for the New Brunswick Real Estate Association</span></h3>
+        <p><span class="fr-txt" lang="fr">La loi proroge l’Association des agents immobiliers du Nouveau-Brunswick, qui réglemente l’exercice des opérations immobilières à titre de profession pour protéger l’intérêt public. Elle remplace sa loi constitutive de 1994.</span><span class="en-txt" lang="en">The Act continues the New Brunswick Real Estate Association, which regulates trading in real estate as a profession to protect the public interest. It replaces its 1994 incorporating Act.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/51-61-2"><span class="fr-txt" lang="fr">Projet de loi 51 →</span><span class="en-txt" lang="en">Bill 51 →</span></a><a href="https://www.legnb.ca/content/house_business/61/2/bills/Bill-51-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-50">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Date fixée par le gouvernement</span><span class="en-txt" lang="en">Date set by the government</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Les infractions aux règlements des Premières Nations pourront être poursuivies devant les tribunaux provinciaux</span><span class="en-txt" lang="en">Offences under First Nations laws will be able to be prosecuted in provincial courts</span></h3>
+        <p><span class="fr-txt" lang="fr">La Loi sur la procédure applicable aux infractions provinciales s’appliquera à la poursuite des infractions prévues par un texte législatif d’une Première Nation, si ce texte le prévoit. Un constable spécial nommé en vertu de la Loi sur la police que la Première Nation a nommé agent chargé d’appliquer ses textes législatifs sera agent de la paix quand il agit à ce titre. Le juge qui inflige une amende pour une telle infraction ne pourra pas y ajouter le montant supplémentaire prévu par la Loi sur les services aux victimes.</span><span class="en-txt" lang="en">The Provincial Offences Procedure Act will apply to the prosecution of offences under a First Nation law, if that law says so. A special constable appointed by a First Nation to enforce its laws will be a peace officer when acting in that role. A judge who fines someone for such an offence cannot add the surcharge under the Victims Services Act.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Toute la loi, à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: The whole Act, on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/50-61-2"><span class="fr-txt" lang="fr">Projet de loi 50 →</span><span class="en-txt" lang="en">Bill 50 →</span></a><a href="https://www.legnb.ca/content/house_business/61/2/bills/Bill-50-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-jaune" id="loi-49">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur en partie</span><span class="en-txt" lang="en">Partly in force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Le taux provincial d’impôt foncier sera rajusté à la baisse quand les évaluations grimpent</span><span class="en-txt" lang="en">The provincial property tax rate will be adjusted down when assessments climb</span></h3>
+        <p><span class="fr-txt" lang="fr">Dès 2027, chaque taux provincial d’impôt foncier sera réduit par une formule quand l’assiette foncière augmente plus vite que l’indice des prix à la consommation et la valeur des nouvelles constructions. Quand cette partie sera proclamée, les propriétaires dont le revenu imposable total ne dépasse pas 35 000 $ auront droit en 2027 à une allocation d’au plus 400 $, 300 $, 200 $ ou 100 $ selon leur revenu, indexée par la suite. Les gouvernements locaux devront expliquer toute hausse qui dépasse le stabilisateur de taux fixé par le ministre. Le délai d’appel d’une évaluation passera à 30 jours et l’avis d’évaluation peut être envoyé par voie électronique.</span><span class="en-txt" lang="en">From 2027, each provincial property tax rate will be reduced by a formula when the tax base grows faster than the Consumer Price Index and the value of new construction. Once this part is proclaimed, owners with a total taxable income of $35,000 or less will get an allowance in 2027 of up to $400, $300, $200 or $100 depending on income, indexed after that. Local governments will have to explain any increase above the rate stabilizer set by the Minister. The deadline to appeal an assessment will become 30 days and assessment notices can be sent electronically.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Paragraphe 1(1) (avis d’évaluation électronique) et article 4 (taux provincial rajusté dès 2027), dès la sanction</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: Subsection 1(1) (electronic assessment notices) and section 4 (provincial rate adjusted from 2027), on Royal Assent</span></li><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Article 3 (stabilisateurs de taux des gouvernements locaux) : à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: Section 3 (local government rate stabilizers): on a day to be fixed by proclamation</span></li><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Paragraphes 1(2) et 1(3) (délais d’appel) et articles 2, 5 et 6 (subventions aux gouvernements locaux, allocation pour faible revenu) : à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: Subsections 1(2) and 1(3) (appeal deadlines) and sections 2, 5 and 6 (grants to local governments, low-income allowance): on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/49-61-2"><span class="fr-txt" lang="fr">Projet de loi 49 →</span><span class="en-txt" lang="en">Bill 49 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.26" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 26</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 26</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-48">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Le gouvernement peut emprunter jusqu’à 3,1 milliards de dollars</span><span class="en-txt" lang="en">The government can borrow up to $3.1 billion</span></h3>
+        <p><span class="fr-txt" lang="fr">Le lieutenant-gouverneur en conseil peut emprunter au plus 3 100 000 000 $, en plus des emprunts permis par d’autres lois. L’argent peut servir aux services publics, au paiement de dettes de la province ou au remboursement du Fonds consolidé et aux travaux publics autorisés par la Législature.</span><span class="en-txt" lang="en">The Lieutenant-Governor in Council can borrow up to $3,100,000,000, on top of borrowing allowed by other Acts. The money can be used for the public service, to pay the province’s debts or reimburse the Consolidated Fund and for public works authorized by the Legislature.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/48-61-2"><span class="fr-txt" lang="fr">Projet de loi 48 →</span><span class="en-txt" lang="en">Bill 48 →</span></a><a href="https://www.legnb.ca/content/house_business/61/2/bills/Bill-48.pdf" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-47">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Date fixée par le gouvernement</span><span class="en-txt" lang="en">Date set by the government</span></span></p>
+        <h3><span class="fr-txt" lang="fr">La Commission de l’énergie pourra trancher les plaintes des clients de la Société d’énergie du Nouveau-Brunswick</span><span class="en-txt" lang="en">The Energy Board will be able to rule on complaints from New Brunswick Power Corporation customers</span></h3>
+        <p><span class="fr-txt" lang="fr">La Commission de l’énergie et des services publics aura une surveillance générale sur la relation entre la Société d’énergie du Nouveau-Brunswick et ses consommateurs et pourra trancher leurs plaintes et questions. Elle pourra ordonner à la Société de modifier ses politiques relatives aux consommateurs ou d’en adopter et ordonner le paiement d’une somme. Après le 1er avril 2027, ou une date plus tardive fixée par règlement, la Société ne pourra plus adopter ni modifier une telle politique sans l’approbation de la Commission. Le défenseur des consommateurs remplacera l’intervenant public dans les lois sur l’énergie et sera réputé partie à toute instance devant la Commission pour les questions qui relèvent de sa charge.</span><span class="en-txt" lang="en">The Energy and Utilities Board will have general supervision over the relationship between the New Brunswick Power Corporation and its consumers and will be able to decide their complaints and questions. It will be able to order the Corporation to change or adopt consumer-related policies and order the payment of an amount. After April 1, 2027, or a later date set by regulation, the Corporation will not be able to adopt or change such a policy without the Board’s approval. The Consumer Advocate will replace the Public Intervener in the energy laws and will be deemed a party to every proceeding before the Board on matters within the Advocate’s jurisdiction.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Toute la loi, à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: The whole Act, on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/47-61-2"><span class="fr-txt" lang="fr">Projet de loi 47 →</span><span class="en-txt" lang="en">Bill 47 →</span></a><a href="https://www.legnb.ca/content/house_business/61/2/bills/Bill-47-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-jaune" id="loi-46">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur en partie</span><span class="en-txt" lang="en">Partly in force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Un défenseur des consommateurs d’énergie remplacera l’intervenant public</span><span class="en-txt" lang="en">An energy consumer advocate will replace the Public Intervener</span></h3>
+        <p><span class="fr-txt" lang="fr">Le Bureau du défenseur des consommateurs du secteur énergétique défendra les consommateurs résidentiels et les petites entreprises devant la Commission de l’énergie et des services publics et aidera les consommateurs d’électricité, de gaz et de produits pétroliers. Le défenseur sera un avocat nommé par le lieutenant-gouverneur en conseil après une sélection au mérite, pour un mandat d’au plus cinq ans et au plus dix ans en tout. Son bureau sera à Saint John. La loi abroge la Loi sur l’intervenant public dans le secteur énergétique.</span><span class="en-txt" lang="en">The Office of the Energy Sector Consumer Advocate will represent residential consumers and small businesses before the Energy and Utilities Board and help consumers of electricity, gas and petroleum products. The Advocate will be a lawyer appointed by the Lieutenant-Governor in Council after a merit-based selection, for terms of up to five years and no more than ten years in total. The office will be in Saint John. The Act repeals the Act Respecting a Public Intervener for the Energy Sector.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Articles 18 et 20, dès la sanction (budget initial à remettre à la Commission au plus tard le 1er septembre 2026 et perception des dépenses)</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: Sections 18 and 20, on Royal Assent (initial budget due to the Board by September 1, 2026 and assessment of expenses)</span></li><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Le reste de la loi, dont la création du Bureau : à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: The rest of the Act, including creating the Office: on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/46-61-2"><span class="fr-txt" lang="fr">Projet de loi 46 →</span><span class="en-txt" lang="en">Bill 46 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.23" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 23</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 23</span></p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-45">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Date fixée par le gouvernement</span><span class="en-txt" lang="en">Date set by the government</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Une nouvelle Loi sur les ressources minérales remplacera la Loi sur les mines</span><span class="en-txt" lang="en">A new Mineral Resources Act will replace the Mining Act</span></h3>
+        <p><span class="fr-txt" lang="fr">La Loi sur les ressources minérales remplacera la Loi sur les mines de 1985. Toutes les terres de la province resteront ouvertes à la prospection et à l’enregistrement de claims, sauf celles que le ministre retire ou que fixe un règlement. Le titulaire d’un permis de prospection enregistrera ses claims dans un registre, moyennant un droit fixé par règlement. Le titulaire d’un bail minier devra mener un programme de remise en état et de réhabilitation de l’environnement approuvé par le ministre.</span><span class="en-txt" lang="en">The Mineral Resources Act will replace the 1985 Mining Act. All land in the province will stay open for prospecting and registering mineral claims, except land the Minister withdraws or land set by regulation. A licensed prospector will register claims in a registry for a fee set by regulation. A mining lease holder will have to carry out an environmental reclamation and rehabilitation program approved by the Minister.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Toute la loi, à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: The whole Act, on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/45-61-2"><span class="fr-txt" lang="fr">Projet de loi 45 →</span><span class="en-txt" lang="en">Bill 45 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.22" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 22</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 22</span></p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-44">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Date fixée par le gouvernement</span><span class="en-txt" lang="en">Date set by the government</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Les lobbyistes devront déclarer chaque mois les élus et fonctionnaires avec qui ils communiquent</span><span class="en-txt" lang="en">Lobbyists will have to report every month who they communicate with</span></h3>
+        <p><span class="fr-txt" lang="fr">Un lobbyiste devra être inscrit au registre avant de faire du lobbyisme auprès d’un titulaire de charge publique et déclarer au commissaire, au plus tard 15 jours après la fin de chaque mois, le nom de la personne jointe, la date et le sujet de chaque communication. Le commissaire rédigera un code de conduite que les lobbyistes devront respecter et pourra enquêter de lui-même ou à la suite d’une plainte. S’il constate une contravention, il pourra publier le nom de la personne, lui interdire le lobbyisme pour au plus deux ans ou lui imposer une pénalité administrative fixée par règlement.</span><span class="en-txt" lang="en">A lobbyist will have to be registered before lobbying a public office holder and report to the Commissioner, no later than 15 days after the end of each month, the name of the person contacted, the date and the subject of each communication. The Commissioner will write a code of conduct lobbyists must follow and may investigate on their own initiative or after a complaint. After a finding of non-compliance, the Commissioner may publish the person’s name, ban them from lobbying for up to two years or impose an administrative penalty set by regulation.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Toute la loi, à une date fixée par proclamation (les sanctions du commissaire n’auront effet qu’un an après l’entrée en vigueur de l’article qui les prévoit)</span><span class="en-txt" lang="en"><b>Date to come</b>: The whole Act, on a day to be fixed by proclamation (the Commissioner’s sanctions take effect only one year after the section providing for them comes into force)</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/44-61-2"><span class="fr-txt" lang="fr">Projet de loi 44 →</span><span class="en-txt" lang="en">Bill 44 →</span></a><a href="https://www.legnb.ca/content/house_business/61/2/bills/Bill-44-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-43">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Date fixée par le gouvernement</span><span class="en-txt" lang="en">Date set by the government</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Un permis sera exigé pour un panneau privé à moins de 150 m d’une route provinciale</span><span class="en-txt" lang="en">A permit will be needed for private signs within 150 m of a provincial highway</span></h3>
+        <p><span class="fr-txt" lang="fr">Il faudra un permis du ministre pour exposer un panneau privé dans une aire réglementée, soit une bande de 150 m de largeur le long d’une route provinciale ou provinciale-municipale, sauf exemption par règlement. Le ministre pourra enlever sans délai un panneau dangereux ou qui distrait les conducteurs et ordonner de modifier, de déplacer ou d’enlever un panneau illégal dans les 30 jours. Le ministre paiera les frais s’il fait déplacer un panneau légal, mais la personne visée paiera pour un panneau illégal. Ne pas respecter un avis visant un panneau illégal sera une infraction qui se poursuit chaque jour.</span><span class="en-txt" lang="en">A permit from the Minister will be required to display a privately owned sign in a regulated area, a strip 150 m wide along a provincial or provincial-municipal highway, unless a regulation exempts it. The Minister will be able to remove a hazardous or distracting sign without delay and order an unlawful sign changed, moved or removed within 30 days. The Minister will pay the costs of moving a lawful sign, but the person served pays for an unlawful one. Failing to comply with a notice about an unlawful sign will be an offence that continues each day.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Toute la loi, à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: The whole Act, on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/43-61-2"><span class="fr-txt" lang="fr">Projet de loi 43 →</span><span class="en-txt" lang="en">Bill 43 →</span></a><a href="https://www.legnb.ca/content/house_business/61/2/bills/Bill-43-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-42">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Les ordres professionnels peuvent obtenir des renseignements de protection de l’enfance pour une enquête</span><span class="en-txt" lang="en">Professional regulators can obtain child protection information for an investigation</span></h3>
+        <p><span class="fr-txt" lang="fr">Des renseignements protégés par la Loi sur le bien-être des enfants et des jeunes et par la Loi sur les services à la famille peuvent être communiqués à un organisme de réglementation professionnelle. L’organisme doit être habilité par une loi privée de la Législature à recueillir des renseignements dans une enquête sur les services professionnels d’un de ses membres.</span><span class="en-txt" lang="en">Information protected under the Child and Youth Well-Being Act and the Family Services Act can be disclosed to a professional regulatory body. The body must be authorized by a private Act of the Legislature to collect information in an investigation of professional services provided by one of its members.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/42-61-2"><span class="fr-txt" lang="fr">Projet de loi 42 →</span><span class="en-txt" lang="en">Bill 42 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.19" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 19</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 19</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-41">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Les municipalités peuvent produire de l’énergie propre et la vendre</span><span class="en-txt" lang="en">Municipalities can produce and sell clean energy</span></h3>
+        <p><span class="fr-txt" lang="fr">Un gouvernement local peut construire ou exploiter une installation de production d’énergie propre, utiliser l’électricité, la vendre selon la Loi sur l’électricité ou vendre les attributs environnementaux, mais pas la distribuer à ses résidents. Il peut créer une personne morale à but lucratif pour le faire et les profits vont à son fonds de fonctionnement général pour des fins municipales. Le conseil doit annoncer son intention par résolution. Le gouvernement local peut déléguer certains de ces pouvoirs à une commission de services régionaux, par arrêté et avec son accord.</span><span class="en-txt" lang="en">A local government can build or operate a clean energy generation facility, use the electricity, sell it under the Electricity Act or sell the environmental attributes, but cannot distribute it to its residents. It can set up a for-profit corporation to do so and the profits go to its general operating fund for municipal purposes. Council must state its intention by resolution. The local government may delegate some of these powers to a regional service commission by by-law, with the commission’s consent.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/41-61-2"><span class="fr-txt" lang="fr">Projet de loi 41 →</span><span class="en-txt" lang="en">Bill 41 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.18" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 18</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 18</span></p>
+      </article>
+      <article class="nl-carte nl-jaune" id="loi-40">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur en partie</span><span class="en-txt" lang="en">Partly in force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Les patients doivent être avisés des incidents qui leur causent un préjudice</span><span class="en-txt" lang="en">Patients must be told about incidents that harm them</span></h3>
+        <p><span class="fr-txt" lang="fr">L’organisme de soins de santé doit aviser le patient dès que possible et lui communiquer les faits et les soins requis quand un incident lié à sa sécurité lui a causé un préjudice ou présente un risque continu. Il doit mener un examen de la qualité après un événement critique ou un événement touchant plusieurs patients. Il doit aussi aviser le ministre de la Santé d’un incident qui menace la sécurité publique ou la confiance du public et le ministre peut retenir le financement d’un organisme qui ne respecte pas la loi. Le ministre crée un comité consultatif sur la qualité des soins et la sécurité des patients du Nouveau-Brunswick.</span><span class="en-txt" lang="en">A health care organization must notify a patient as soon as possible and disclose the facts and the care they need when a patient safety incident harmed them or creates an ongoing risk. It must conduct a quality review after a critical event or a multiple-patient event. It must also notify the Minister of Health of an incident that threatens public safety or public confidence and the Minister may withhold funding from an organization that does not comply. A provincial Quality of Care and Patient Safety Advisory Committee is created.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Toute la loi, dès la sanction, sauf les deux règles qui suivent</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: The whole Act, on Royal Assent, except the two rules below</span></li><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Le 1er avril 2027</b> : Transmission par les régies régionales de la santé de renseignements de surveillance à l’Institut canadien d’information sur la santé</span><span class="en-txt" lang="en"><b>On April 1, 2027</b>: Regional health authorities disclose surveillance information to the Canadian Institute for Health Information</span></li><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Le 1er décembre 2027</b> : Transmission de renseignements de surveillance à l’Institut pour la sécurité des médicaments aux patients du Canada</span><span class="en-txt" lang="en"><b>On December 1, 2027</b>: Disclosure of surveillance information to the Institute for Safe Medication Practices Canada</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/40-61-2"><span class="fr-txt" lang="fr">Projet de loi 40 →</span><span class="en-txt" lang="en">Bill 40 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.17" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 17</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 17</span></p>
+      </article>
+      <article class="nl-carte nl-jaune" id="loi-39">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur en partie</span><span class="en-txt" lang="en">Partly in force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Crédit d’impôt aux investisseurs : jusqu’à 1 million investi dans un secteur stratégique</span><span class="en-txt" lang="en">Investor tax credit: up to $1 million invested in a strategic sector</span></h3>
+        <p><span class="fr-txt" lang="fr">Un particulier a droit à un crédit d’impôt de 50 % sur au plus 250 000 $ investis dans une petite entreprise admissible, ou sur au plus 1 000 000 $ si l’entreprise exerce ses activités dans un secteur stratégique fixé par règlement. Pour une corporation ou une fiducie, le crédit est de 25 % sur au plus 500 000 $, ou 1 000 000 $ dans un secteur stratégique. Les débentures convertibles en actions deviennent admissibles. Ces règles s’appliquent depuis le 17 mars 2026, avant même la sanction.</span><span class="en-txt" lang="en">An individual can get a 50% tax credit on up to $250,000 invested in an eligible small business, or on up to $1,000,000 if the business is in a strategic sector set by regulation. For a corporation or trust, the credit is 25% on up to $500,000, or $1,000,000 in a strategic sector. Convertible debentures become eligible. These rules apply from March 17, 2026, before Royal Assent.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 17 mars 2026</b> : La plus grande partie de la loi, réputée en vigueur le 17 mars 2026 (effet rétroactif, la loi a été sanctionnée le 12 juin 2026)</span><span class="en-txt" lang="en"><b>Since March 17, 2026</b>: Most of the Act, deemed in force on March 17, 2026 (retroactive, the Act received Royal Assent on June 12, 2026)</span></li><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Paragraphes 2(8), 2(11), 2(16), 2(19), 2(22), 2(23), 2(29) à 2(32) et 2(34), alinéas 2(12)b), 2(15)c) et 2(33)b) et article 3 (dont les pénalités administratives de 140 $ à 10 200 $ de la nouvelle annexe B) : à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: Subsections 2(8), 2(11), 2(16), 2(19), 2(22), 2(23), 2(29) to 2(32) and 2(34), paragraphs 2(12)(b), 2(15)(c) and 2(33)(b) and section 3 (including the administrative penalties of $140 to $10,200 in the new Schedule B): on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/39-61-2"><span class="fr-txt" lang="fr">Projet de loi 39 →</span><span class="en-txt" lang="en">Bill 39 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.16" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 16</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 16</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-38">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Le budget 2026-2027 : 14,5 milliards de dollars de crédits</span><span class="en-txt" lang="en">The 2026-2027 budget: $14.5 billion in spending</span></h3>
+        <p><span class="fr-txt" lang="fr">Crédits votés : au plus 14 544 369 000 $ pour l’exercice du 1er avril 2026 au 31 mars 2027, selon le Budget principal et le Budget de capital. Au compte ordinaire, le ministère de la Santé reçoit 4 801 268 000 $, l’Éducation et le Développement de la petite enfance 2 230 558 000 $ et le Développement social 2 012 195 000 $. Les Transports et l’Infrastructure reçoivent 1 101 173 000 $ au compte de capital.</span><span class="en-txt" lang="en">Votes passed: up to $14,544,369,000 for the fiscal year from April 1, 2026 to March 31, 2027, based on the Main Estimates and the Capital Estimates. In the ordinary account, Health gets $4,801,268,000, Education and Early Childhood Development $2,230,558,000 and Social Development $2,012,195,000. Transportation and Infrastructure gets $1,101,173,000 in capital.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/38-61-2"><span class="fr-txt" lang="fr">Projet de loi 38 →</span><span class="en-txt" lang="en">Bill 38 →</span></a><a href="https://www.legnb.ca/content/house_business/61/2/bills/Bill-38-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-37">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">121,5 millions de dollars de plus pour l’exercice 2024-2025</span><span class="en-txt" lang="en">$121.5 million more for the 2024-2025 fiscal year</span></h3>
+        <p><span class="fr-txt" lang="fr">Crédits votés : au plus 121 503 446,55 $ de plus pour l’exercice du 1er avril 2024 au 31 mars 2025, selon le Budget supplémentaire, volume 2. La plus grande part va au gouvernement général (61 097 114,24 $) et au ministère de la Santé (57 618 528,13 $).</span><span class="en-txt" lang="en">Votes passed: up to $121,503,446.55 more for the fiscal year from April 1, 2024 to March 31, 2025, based on the Supplementary Estimates, Volume 2. Most goes to General Government ($61,097,114.24) and the Department of Health ($57,618,528.13).</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/37-61-2"><span class="fr-txt" lang="fr">Projet de loi 37 →</span><span class="en-txt" lang="en">Bill 37 →</span></a><a href="https://www.legnb.ca/content/house_business/61/2/bills/Bill-37-e.htm" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-36">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Les policiers peuvent recevoir les affidavits dans les dossiers de suspension du permis</span><span class="en-txt" lang="en">Police can take affidavits in licence suspension files</span></h3>
+        <p><span class="fr-txt" lang="fr">Pour l’application des articles 310.04 et 310.06 de la Loi sur les véhicules à moteur, qui touchent la suspension administrative et la suspension immédiate au bord de la route, les agents de la paix, les agents de police nommés en vertu de la Loi sur la police et les membres de la GRC sont d’office commissaires à la prestation des serments.</span><span class="en-txt" lang="en">For sections 310.04 and 310.06 of the Motor Vehicle Act, which deal with administrative licence suspensions, peace officers, police officers appointed under the Police Act and RCMP members are commissioners for taking affidavits by virtue of their office.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/36-61-2"><span class="fr-txt" lang="fr">Projet de loi 36 →</span><span class="en-txt" lang="en">Bill 36 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.13" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/M-17" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">La Loi sur les véhicules à moteur qu’elle modifie ↗</span><span class="en-txt" lang="en">The Motor Vehicle Act it amends ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 13</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 13</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-35">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Impôt d’homologation : 200 $ jusqu’à 20 000 $, puis 5 $ ou 15 $ par tranche de 1 000 $</span><span class="en-txt" lang="en">Probate tax: $200 up to $20,000, then $5 or $15 per $1,000</span></h3>
+        <p><span class="fr-txt" lang="fr">L’impôt payé par une succession pour obtenir des lettres d’homologation ou d’administration est de 200 $ si sa valeur ne dépasse pas 20 000 $. Entre 20 000 $ et 100 000 $, il est de 200 $ plus 5 $ par tranche ou fraction de 1 000 $ au-delà de 20 000 $. Au-delà de 100 000 $, il est de 600 $ plus 15 $ par tranche ou fraction de 1 000 $ au-delà de 100 000 $.</span><span class="en-txt" lang="en">The tax an estate pays for letters probate or letters of administration is $200 if the estate is worth $20,000 or less. Between $20,000 and $100,000, it is $200 plus $5 per $1,000 or part of $1,000 above $20,000. Above $100,000, it is $600 plus $15 per $1,000 or part of $1,000 above $100,000.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/35-61-2"><span class="fr-txt" lang="fr">Projet de loi 35 →</span><span class="en-txt" lang="en">Bill 35 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.12" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 12</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 12</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-34">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Pesée des véhicules : le véhicule est identifié par son numéro d’identification et sa plaque</span><span class="en-txt" lang="en">Vehicle weighing: the vehicle is identified by its VIN and plate</span></h3>
+        <p><span class="fr-txt" lang="fr">Le certificat de pesée d’un technicien qualifié fait preuve qu’il s’agit du véhicule visé par l’infraction s’il porte le même numéro d’identification et le même numéro de plaque d’immatriculation. Les brocanteurs doivent aussi noter le numéro d’identification et le numéro de plaque d’immatriculation des véhicules, au lieu du seul numéro d’immatriculation.</span><span class="en-txt" lang="en">A qualified technician’s weighing certificate is evidence that it concerns the vehicle in the alleged offence if the vehicle bears the same vehicle identification number and the same registration plate number. Salvage dealers must also record the vehicle identification number and the registration plate number, instead of the registration number alone.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/34-61-2"><span class="fr-txt" lang="fr">Projet de loi 34 →</span><span class="en-txt" lang="en">Bill 34 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.11" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/H-5" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">La Loi sur la voirie qu’elle modifie ↗</span><span class="en-txt" lang="en">The Highway Act it amends ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 11</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 11</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-33">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Les gens de métier certifiés ailleurs au Canada sont reconnus au N.-B.</span><span class="en-txt" lang="en">Tradespeople certified elsewhere in Canada are recognized in N.B.</span></h3>
+        <p><span class="fr-txt" lang="fr">Une personne qui détient un titre équivalent à un certificat d’aptitude ou à un diplôme d’apprentissage d’une autre province ou d’un territoire est réputée détenir le titre du N.-B. si elle respecte les normes fixées par la Commission dans un arrêté. L’inscription comme apprenti coûte 0 $ pour une personne déjà inscrite comme apprentie ailleurs au Canada (25 $ pour les autres) et l’évaluation de sa formation pour obtenir des crédits est gratuite. Un agent d’éducation et de conformité peut délivrer un ordre d’observation, puis infliger une amende administrative s’il n’est pas respecté.</span><span class="en-txt" lang="en">A person who holds a credential equivalent to a certificate of qualification or diploma of apprenticeship from another province or territory is deemed to hold the N.B. credential if they meet the standards set by the Board in an order. Registering as an apprentice costs $0 for someone already registered as an apprentice elsewhere in Canada ($25 for others) and assessing their training for credits is free. An education and compliance officer can issue a compliance order, then impose an administrative penalty if it is not followed.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 1er septembre 2026</b> : Toute la loi, le 1er septembre 2026</span><span class="en-txt" lang="en"><b>Since September 1, 2026</b>: The whole Act, on September 1, 2026</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/33-61-2"><span class="fr-txt" lang="fr">Projet de loi 33 →</span><span class="en-txt" lang="en">Bill 33 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.10" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 10</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 10</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-32">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Retraite obligatoire à 75 ans pour les adjudicateurs</span><span class="en-txt" lang="en">Mandatory retirement at 75 for adjudicators</span></h3>
+        <p><span class="fr-txt" lang="fr">Les adjudicateurs nommés en vertu de la Loi sur l’organisation judiciaire doivent prendre leur retraite à 75 ans.</span><span class="en-txt" lang="en">Adjudicators appointed under the Judicature Act must retire at age 75.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/32-61-2"><span class="fr-txt" lang="fr">Projet de loi 32 →</span><span class="en-txt" lang="en">Bill 32 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.9" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 9</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 9</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-31">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Un nouveau processus de plaintes contre les juges de la Cour provinciale et les adjudicateurs</span><span class="en-txt" lang="en">A new complaints process for Provincial Court judges and adjudicators</span></h3>
+        <p><span class="fr-txt" lang="fr">Toute personne peut porter plainte au registraire, par la poste ou par courriel, contre un juge à la Cour provinciale ou un adjudicateur pour inconduite, manquement à son devoir, inaptitude ou incapacité. Le registraire examine la plainte dans les 20 jours ouvrables et peut la rejeter si elle est frivole ou vexatoire, sans fondement ou mal appuyée. Sinon, un juge du comité des plaintes l’examine et un comité d’enquête peut tenir une audience. Les sanctions vont de la réprimande aux excuses jusqu’à la recommandation de révoquer la nomination, que le lieutenant-gouverneur en conseil doit alors suivre.</span><span class="en-txt" lang="en">Anyone can file a complaint with the Registrar, by mail or email, against a Provincial Court judge or an adjudicator for misconduct, neglect of duty or inability to perform their duties. The Registrar reviews it within 20 business days and may dismiss it if it is frivolous or vexatious, without merit or not supported by enough evidence. Otherwise, a judge on the complaints committee reviews it and an inquiry panel may hold a hearing. Sanctions range from a reprimand or an apology to a recommendation that the appointment be revoked, which the Lieutenant-Governor in Council must then follow.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/31-61-2"><span class="fr-txt" lang="fr">Projet de loi 31 →</span><span class="en-txt" lang="en">Bill 31 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.8" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 8</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 8</span></p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-30">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Date fixée par le gouvernement</span><span class="en-txt" lang="en">Date set by the government</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Le curateur public pourra régler les successions jusqu’à 25 000 $ sans ordonnance</span><span class="en-txt" lang="en">The Public Trustee will handle estates up to $25,000 without a court order</span></h3>
+        <p><span class="fr-txt" lang="fr">Le curateur public pourra administrer une succession sans être nommé par ordonnance de la Cour des successions si sa valeur homologuée ne dépasse pas 25 000 $, au lieu de 3 000 $. Il pourra aussi remettre au représentant personnel les biens d’une personne décédée sur présentation d’une copie authentique du testament quand ces biens valent au plus 25 000 $.</span><span class="en-txt" lang="en">The Public Trustee will be able to administer an estate without a Probate Court order if its probate value does not exceed $25,000, up from $3,000. The Public Trustee will also be able to hand a deceased person’s property to the personal representative on an authentic copy of the will when the property is worth $25,000 or less.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Toute la loi, à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: The whole Act, on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/30-61-2"><span class="fr-txt" lang="fr">Projet de loi 30 →</span><span class="en-txt" lang="en">Bill 30 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.7" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/P-17.1" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">La Loi sur la Cour des successions qu’elle modifie ↗</span><span class="en-txt" lang="en">The Probate Court Act it amends ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/P-26.5" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">La Loi sur le curateur public qu’elle modifie ↗</span><span class="en-txt" lang="en">The Public Trustee Act it amends ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 7</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 7</span></p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-29">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Date fixée par le gouvernement</span><span class="en-txt" lang="en">Date set by the government</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Des règles claires pour savoir quand un tribunal du N.-B. peut entendre une cause</span><span class="en-txt" lang="en">Clear rules on when an N.B. court can hear a case</span></h3>
+        <p><span class="fr-txt" lang="fr">La loi fixe les seuls cas où la Cour du Banc du Roi, la Cour des successions et la Cour des petites créances ont compétence territoriale, par exemple si le défendeur réside habituellement au N.-B. ou s’il existe un lien réel et substantiel entre le N.-B. et les faits. Un tribunal sans compétence pourra quand même entendre l’affaire s’il n’existe aucun autre tribunal où intenter l’action ou si on ne peut raisonnablement l’exiger. La Cour du Banc du Roi pourra demander à un tribunal d’une autre province ou d’un autre pays d’accepter le transfert d’une instance ou accepter elle-même un transfert.</span><span class="en-txt" lang="en">The Act sets out the only cases where the Court of King’s Bench, the Probate Court and the Small Claims Court have territorial competence, for example when the defendant is ordinarily resident in N.B. or there is a real and substantial connection between N.B. and the facts. A court without territorial competence may still hear the case if there is no other court where it can be brought or if bringing it there cannot reasonably be required. The Court of King’s Bench will be able to ask a court in another province or country to accept the transfer of a case or accept a transfer itself.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Toute la loi, à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: The whole Act, on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/29-61-2"><span class="fr-txt" lang="fr">Projet de loi 29 →</span><span class="en-txt" lang="en">Bill 29 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.6" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 6</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 6</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-28">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Les jugements et les ordonnances de protection des autres provinces s’appliquent au N.-B.</span><span class="en-txt" lang="en">Judgments and protection orders from other provinces now apply in N.B.</span></h3>
+        <p><span class="fr-txt" lang="fr">Depuis le 1er décembre 2026, un jugement civil d’une autre province ou d’un territoire peut être enregistré auprès d’un greffier de la Cour du Banc du Roi, puis exécuté comme un jugement de cette cour. Une ordonnance civile de protection canadienne, par exemple l’interdiction de s’approcher d’une personne ou de communiquer avec elle, est réputée être une ordonnance de la Cour du Banc du Roi et la police du N.-B. peut la faire respecter même sans enregistrement. Un jugement contre un résident du N.-B. qui n’a pas pris part à l’instance ne peut pas être enregistré s’il porte sur un contrat de consommation au N.-B. ou sur un emploi au N.-B. La loi remplace la Loi sur les jugements canadiens.</span><span class="en-txt" lang="en">Since December 1, 2026, a civil judgment from another province or territory can be registered with a clerk of the Court of King’s Bench and then enforced as a judgment of that court. A Canadian civil protection order, such as an order not to approach or contact a person, is deemed an order of the Court of King’s Bench and N.B. police can enforce it even if it is not registered. A judgment against an N.B. resident who did not take part in the case cannot be registered if it enforces a consumer contract in N.B. or an employment contract for work in N.B. The Act replaces the Canadian Judgments Act.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 1er décembre 2026</b> : Toute la loi, proclamée en vigueur le 1er décembre 2026</span><span class="en-txt" lang="en"><b>Since December 1, 2026</b>: The whole Act, proclaimed in force on December 1, 2026</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/28-61-2"><span class="fr-txt" lang="fr">Projet de loi 28 →</span><span class="en-txt" lang="en">Bill 28 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.5" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a><a href="https://laws.gnb.ca/en/document/cs/2026,%20c.5" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">La version codifiée, qui note l’entrée en vigueur du 1er décembre 2026 ↗</span><span class="en-txt" lang="en">The consolidated version, which notes the December 1, 2026 commencement ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 5</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 5</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-27">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Aucun délai pour poursuivre après un acte de nature sexuelle ou une violence entre partenaires, même pour les actes passés</span><span class="en-txt" lang="en">No time limit to sue over sexual acts or intimate partner violence, even for past acts</span></h3>
+        <p><span class="fr-txt" lang="fr">Aucun délai de prescription ne s’applique pour réclamer des dommages-intérêts pour atteinte directe, voie de fait ou batterie quand l’acte est de nature sexuelle. C’est aussi le cas si la victime avait une relation personnelle intime avec le défendeur ou dépendait de lui sur le plan financier, affectif ou physique. La règle vaut aussi pour les actes passés et fait renaître le droit des personnes dont la poursuite avait été rejetée pour la seule raison que le délai était expiré. Elle ne vise pas une réclamation déjà réglée par une entente qui lie les parties ni une réclamation rejetée pour un autre motif sans appel possible.</span><span class="en-txt" lang="en">There is no limitation period for a claim for damages for trespass to the person, assault or battery when the act is of a sexual nature. The same applies if the victim was in an intimate personal relationship with the defendant or was financially, emotionally or physically dependent on them. The rule also covers past acts and revives the right of people whose case was dismissed only because the time limit had expired. It does not apply to a claim already settled by a binding settlement or to a claim dismissed on other grounds with no appeal left.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Toute la loi, dès la sanction (elle s’applique aussi aux actes commis avant)</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: The whole Act, on Royal Assent (it also applies to acts that happened before)</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/27-61-2"><span class="fr-txt" lang="fr">Projet de loi 27 →</span><span class="en-txt" lang="en">Bill 27 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.4" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 4</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 4</span></p>
+      </article>
+      <article class="nl-carte nl-vert" id="loi-26">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur</span><span class="en-txt" lang="en">In force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Congé sans solde de 27 semaines pour une maladie ou une blessure de longue durée</span><span class="en-txt" lang="en">27 weeks of unpaid leave for long-term illness or injury</span></h3>
+        <p><span class="fr-txt" lang="fr">L’employeur doit accorder au salarié qui le demande un congé sans solde d’au plus 27 semaines par période de 52 semaines en cas de maladie ou de blessure de longue durée. Le salarié doit travailler pour cet employeur depuis plus de 90 jours consécutifs. Le congé se prend par tranches d’au moins une semaine et l’employeur peut exiger un certificat d’un médecin, d’une infirmière praticienne ou d’une sage-femme. Au retour, le salarié reprend son poste ou un poste équivalent sans baisse de salaire ni perte des avantages accumulés.</span><span class="en-txt" lang="en">Employers must grant an employee, on request, up to 27 weeks of unpaid leave in any 52-week period for long-term illness or injury. The employee must have worked for the employer for more than 90 continuous days. The leave is taken in periods of at least one week and the employer may require a certificate from a medical practitioner, nurse practitioner or midwife. On return, the employee gets the same or an equivalent position with no cut in pay or loss of accrued benefits.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Toute la loi, dès la sanction</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: The whole Act, on Royal Assent</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/26-61-2"><span class="fr-txt" lang="fr">Projet de loi 26 →</span><span class="en-txt" lang="en">Bill 26 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.3" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 3</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 3</span></p>
+      </article>
+      <article class="nl-carte nl-gouvernement" id="loi-25">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">Date fixée par le gouvernement</span><span class="en-txt" lang="en">Date set by the government</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Les étudiantes sages-femmes auront leur propre registre</span><span class="en-txt" lang="en">Student midwives will get their own register</span></h3>
+        <p><span class="fr-txt" lang="fr">La loi crée un volet des étudiantes sages-femmes au tableau de l’Ordre, pour les personnes inscrites à un programme de formation de sage-femme dans une école reconnue. Seules les personnes inscrites pourront se présenter comme « étudiante sage-femme » et elles travailleront sous la supervision directe d’une sage-femme en exercice actif. La pratique de sage-femme comprendra les soins de santé reproductive, la grossesse, l’accouchement, le post-partum et les accouchements vaginaux à faible risque. Le conseil de l’Ordre passera de 7 membres à au plus 10 membres, dont une à quatre personnes profanes.</span><span class="en-txt" lang="en">The Act creates a student register for people enrolled in a midwifery program at an approved school of midwives. Only registered students will be able to call themselves a “student midwife” and they will work under the direct supervision of a midwife in active practice. The practice of midwifery will cover reproductive health care, pregnancy, labour, the postpartum period and low-risk vaginal deliveries. The Council will grow from 7 members to up to 10 members, including one to four lay persons.</span></p>
+        <ul class="nl-quand"><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Toute la loi, à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: The whole Act, on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/25-61-2"><span class="fr-txt" lang="fr">Projet de loi 25 →</span><span class="en-txt" lang="en">Bill 25 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.2" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 2</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 2</span></p>
+      </article>
+      <article class="nl-carte nl-jaune" id="loi-24">
+        <p class="nl-meta"><span class="nl-statut"><span class="fr-txt" lang="fr">En vigueur en partie</span><span class="en-txt" lang="en">Partly in force</span></span></p>
+        <h3><span class="fr-txt" lang="fr">Le salaire doit figurer dans les offres d’emploi</span><span class="en-txt" lang="en">Job postings must show the pay</span></h3>
+        <p><span class="fr-txt" lang="fr">Depuis le 12 juin 2026, l’employeur doit indiquer dans tout nouvel avis de concours public ou interne le salaire ou la fourchette de salaire attendus pour le poste. Il ne peut pas demander à une personne candidate l’historique de sa rémunération ni en tenir compte. Les employeurs de 50 salariés ou plus devront déposer chaque année un rapport sur la transparence salariale, au plus tard le 31 mars 2028 pour les employeurs des services publics, 2029 pour 100 salariés ou plus et de 2030 pour 50 à 99 salariés. Il sera aussi interdit de punir un salarié qui parle de sa rémunération ou de lui faire signer un accord de confidentialité à ce sujet.</span><span class="en-txt" lang="en">Since June 12, 2026, employers must include the expected hourly wage or salary, or its range, in every new public or internal job posting. They cannot ask applicants for their compensation history or rely on it. Employers with 50 or more employees will have to file an annual pay transparency report, by March 31, 2028 for public service employers, 2029 for 100 or more employees and 2030 for 50 to 99 employees. It will also be prohibited to punish an employee for discussing pay or to make them sign a non-disclosure agreement about it.</span></p>
+        <ul class="nl-quand"><li class="nl-fait"><span class="fr-txt" lang="fr"><b>Depuis le 12 juin 2026</b> : Articles 1 à 5, 9 et 20 à 22, dès la sanction (dont le salaire dans les offres d’emploi)</span><span class="en-txt" lang="en"><b>Since June 12, 2026</b>: Sections 1 to 5, 9 and 20 to 22, on Royal Assent (including pay in job postings)</span></li><li class="nl-avenir"><span class="fr-txt" lang="fr"><b>Date à venir</b> : Articles 6 à 8 et 10 à 19 (rapports annuels, protection contre les représailles, inspecteurs, pénalités et infractions) : à une date fixée par proclamation</span><span class="en-txt" lang="en"><b>Date to come</b>: Sections 6 to 8 and 10 to 19 (annual reports, protection from reprisal, inspectors, penalties and offences): on a day to be fixed by proclamation</span></li></ul>
+        <p class="nl-liens"><a class="nl-fiche" href="/projets-de-loi/24-61-2"><span class="fr-txt" lang="fr">Projet de loi 24 →</span><span class="en-txt" lang="en">Bill 24 →</span></a><a href="https://laws.gnb.ca/en/document/as/2026,%20c.1" target="_blank" rel="noopener"><span class="fr-txt" lang="fr">Le texte officiel ↗</span><span class="en-txt" lang="en">The official text ↗</span></a></p>
+        <p class="nl-sanction"><span class="fr-txt" lang="fr">Sanctionnée le 12 juin 2026 · L.N.-B. 2026, ch. 1</span><span class="en-txt" lang="en">Royal Assent on June 12, 2026 · S.N.B. 2026, c. 1</span></p>
+      </article>
+    </div>
+    <p class="regles-suite"><span class="fr-txt" lang="fr">Sources : le texte de chaque projet de loi et, s’il a été amendé, les procès-verbaux des amendements, publiés par l’Assemblée législative du Nouveau-Brunswick (legnb.ca), lu le 22 décembre 2026. « Date à venir » : la loi laisse au gouvernement le soin de fixer la date, par proclamation ou par règlement. Nous ne l’affirmons qu’après l’avoir lue dans une source officielle. Les résumés sont rédigés par une IA. Le texte officiel fait toujours foi.</span><span class="en-txt" lang="en">Sources: the text of each bill and, if amended, the minutes of the amendments, published by the Legislative Assembly of New Brunswick (legnb.ca), read on December 22, 2026. “Date to come”: the Act lets the government set the date, by proclamation or by regulation. We only state it once we have read it in an official source. Summaries are written by an AI. The official text always prevails.</span></p>
+  </section>
+
+  <!-- MINISTRES & DÉPUTÉS -->
+  
+
+  <!-- PROJETS DE LOI -->
+  
+
+  <!-- VOTES -->
+  
+
+  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
+       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
+       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
+       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
+  <!-- N.-B. (Martin, 7 nov. 2026) : vue de l'abonnement retirée pour l'instant (à reprendre de DossierQuébec). -->
+
+  <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
+       envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
+       quelqu'un de Bathurst n'y trouvait rien. DossierNBrunswick a maintenant la sienne, avec les
+       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
+       Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
+       qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
+       /api/represente, qui envoie le tout par courriel. -->
+  
+
+  <!-- ARCHIVES (N.-B., Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
+       chacune (projets de loi, votes), dessinées par commun/dq.js (renderArchives) depuis
+       data/archives/index.json. La 61e y entrera seule à l'ouverture de la 62e ; d'ici là, la
+       page le dit. Pas de promesses ni d'anciens ministres, contrairement à DQ. -->
+  <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
+  
+
+  
+
+  <!-- LEXIQUE (fusion : personnes, lexique, apropos) -->
+  
+
+  <!-- PAGE CACHÉE — la BD « l'idée derrière le site ». Aucun onglet n'y mène :
+       accessible seulement par le « et moi » du bas de page (à côté de
+       « Construit avec Claude »). goToTab('bd') fonctionne sans bouton d'onglet. -->
+  <!-- /mon-dossier : l'espace de la personne connectée, côté ASSEMBLÉE seulement (Martin,
+       22 sept. 2026 : « mes dossiers provincial et les villes doivent être complètement séparés »).
+       Les villes y ont leur section (#villes) depuis le 30 sept. 2026 ; avant, /mes-dossiers. Tout le contenu
+       est rempli par commun/dq.js (renderMonDossier) : rien de personnel n'est dans le HTML. -->
+  <!-- LES RÈGLES (Martin, 5 oct. 2026 : « on pourrait quasiment faire une page de ça… à côté de
+       Facebook »). Les règles de sources du site, écrites une fois pour être montrées à quelqu'un :
+       tout ce que les encadrés de méthode disent page par page, réuni. Lien dans le pied de page. -->
+  
+
+  <!-- N.-B. (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête. -->
+  
+
+  <!-- LA PAGE 404 (Martin, 6 oct. 2026 : « faut une page drôle 404 », puis : avec le jaune et tout
+       le kit du site, « morte dans l'œuf », et pas de blanc sur noir). Vercel sert 404.html, avec le
+       code 404, pour toute adresse qui n'existe pas ; avant, c'était le message brut de l'hébergeur,
+       en anglais. Fabriquée comme les autres pages (scripts/build-section-pages.js, vue
+       « introuvable »), donc avec l'en-tête, le menu et le pied du site.
+       « Morte dans l'œuf » est le libellé des projets de loi jamais rendus plus loin que la
+       présentation. Le faux vote est ÉTIQUETÉ comme une blague : ce site n'invente jamais de donnée. -->
+  
+
+  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
+       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
+       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
+       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
+
+  
+
+  
+
+</div>
+
+<!-- Footer maquette : texte à gauche (avec « construit avec Claude » suivi du
+     lien caché « et moi » vers la BD), liens texte en majuscules à droite. -->
+<footer>
+  <nav class="footer-nav" aria-label="Plan du site">
+    <a href="/" data-i18n="nav.apercu">Aperçu</a>
+    <a href="/ministres" data-i18n="nav.ministres">Ministres</a>
+    <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
+    <a href="/votes" data-i18n="nav.votes">Votes</a>
+    <a href="/archives" data-i18n="nav.archives">Archives</a>
+    <a href="/nouvelles-lois" data-i18n="fil.nouvelleslois">Nouvelles lois</a>
+    <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
+    <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>
+    <a href="/mon-dossier" data-i18n="nav.mondossier">Mon dossier</a>
+    <span class="footer-nav-villes"><span data-i18n="footer.villes">Villes :</span>
+      <a class="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a>
+    </span>
+  </nav>
+  <div class="footer-inner">
+  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l'Assemblée législative du Nouveau-Brunswick ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-right-group">
+    <a class="footer-gh" href="/regles" data-i18n="footer.regles">Les règles</a>
+    <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernbrunswick" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
+  </span>
+  </div>
+</footer>
+
+<button id="backToTop" class="dq-remonter" aria-label="Remonter en haut" title="Remonter en haut" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/commun/apercu.js"></script>
+<script src="/commun/dq.js"></script>
+<!-- Vercel Web Analytics — sans cookie, sans donnée personnelle (donc pas de
+     bannière de consentement requise). Le script est servi automatiquement par
+     Vercel quand Web Analytics est activé dans le tableau de bord du projet. -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

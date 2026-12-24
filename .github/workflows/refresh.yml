@@ -1,0 +1,147 @@
+# Rafraîchissement automatique des données de DossierNBrunswick.
+#
+# Une fois par jour au plus, en un seul lot : relance tous les scrapers + builds (npm run refresh), puis, s'il
+# y a un changement, committe et pousse. Le push sur `master` déclenche le
+# redéploiement automatique du site sur Vercel — donc un nouveau projet de loi ou
+# un nouveau vote apparu la veille se retrouve en ligne sans intervention.
+#
+# legnb.ca demande 10 s entre deux pages (robots.txt, crawl-delay) : le passage est long.
+#
+# Clé API des résumés IA (ajoutée le 1er oct. 2026) : elle vit dans le dépôt sous
+#   Settings > Secrets and variables > Actions > New repository secret
+#   Nom : ANTHROPIC_API_KEY
+# Sans ce secret, tout tourne quand même, sauf les nouveaux résumés.
+
+name: Rafraîchissement des données (une fois par jour)
+
+on:
+  # Réactivé à la demande de Martin (22 nov. 2026).
+  schedule:
+    # Le Nouveau-Brunswick est à UTC−4 (UTC−3 l'été). 12:00 UTC = 8 h ou 9 h à Fredericton.
+    - cron: '0 12 * * *'
+  workflow_dispatch: {} # permet aussi de lancer à la main (bouton « Run workflow »)
+
+# Nécessaire pour que le job puisse committer et pousser les données mises à jour.
+permissions:
+  contents: write
+
+# Deux exécutions de CE workflow ne doivent pas se marcher dessus, mais rien n'empêche un
+# volet de tourner en même temps : chacun n'écrit que son dossier, et la boucle de poussée
+# plus bas rebase et réessaie. Un groupe partagé faisait annuler les runs en attente.
+concurrency:
+  group: refresh-assemblee
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    # Filet de sécurité : un job ne doit jamais s'emballer (par défaut GitHub le
+    # laisserait tourner jusqu'à 6 h). Le rafraîchissement incrémental prend
+    # longtemps (10 s entre deux pages de legnb.ca) ; 90 min laisse de la marge.
+    timeout-minutes: 90
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v5
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      # --omit=dev : les scrapers n'utilisent que les dependencies (cheerio,
+      # csv-parse, pdf-parse, @anthropic-ai/sdk). Playwright (devDependency) n'est
+      # pas nécessaire — aucun scraper n'a besoin de navigateur.
+      - name: Installer les dépendances
+        run: npm ci --omit=dev
+
+      - name: Rafraîchir toutes les données
+        id: refresh
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npm run refresh
+
+      # Rafraîchissement tolérant : `npm run refresh` sort 0 même si un scraper a
+      # échoué (il expose `builds_ok`/`failed` via $GITHUB_OUTPUT). On sort != 0
+      # UNIQUEMENT si un build/garde-fou a cassé — auquel cas l'étape ci-dessus a
+      # déjà échoué et le commit est sauté. Sinon on committe les données fraîches
+      # des sources qui ont fonctionné.
+      - name: Committer et pousser s'il y a des changements
+        id: publication
+        run: |
+          git config user.name "dossier-nbrunswick-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Aucun changement — rien à committer."
+          else
+            # Le sitemap est daté par scripts/build-section-pages.js : seules les pages
+            # dont le HTML a vraiment changé prennent la date du jour. Le dater ici,
+            # comme avant, avançait TOUTES les dates chaque matin (les horodatages des
+            # données changent toujours) — et Google finit par ignorer un lastmod faux.
+            TODAY=$(date -u +%Y-%m-%d)
+            git commit -m "Rafraîchissement auto des données ($TODAY)"
+            # Quelqu'un a pu pousser pendant les scrapers (un volet, ou du travail à la main) :
+            # on se remet à jour avant de réessayer, comme les workflows des volets.
+            for essai in 1 2 3; do
+              git pull --rebase && git push && break
+              [ "$essai" = 3 ] && { echo "::error::Push refusé trois fois — rien n'est publié aujourd'hui."; exit 1; }
+              echo "Push refusé (essai $essai) — nouvel essai dans $((essai * 10)) s."
+              sleep $((essai * 10))
+            done
+            echo "publie=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Seulement si quelque chose a été publié (3 déc. 2026). Doux : une panne d'IndexNow ne rougit pas le run.
+      - name: Annoncer les pages changées (IndexNow)
+        if: ${{ steps.publication.outputs.publie == 'oui' }}
+        continue-on-error: true
+        run: |
+          sleep 120   # le temps que Vercel mette la nouvelle version en ligne
+          node scripts/indexnow.js --du-jour
+
+      # L'infolettre de l'Assemblée (scripts/infolettre-assemblee.js), portée de DossierQuébec le
+      # 18 déc. 2026, deuxième province après l'Alberta : chaque matin, le numéro du mois précédent
+      # est fabriqué et publié s'il n'existe pas déjà (--si-nouveau). Le cron du site
+      # (api/infolettre-envoi.js, 15 h UTC) l'envoie ensuite aux inscrits.
+      # Les essais du module passent AVANT la publication. Un échec la saute : mieux vaut pas de
+      # numéro qu'un numéro cassé envoyé à tout le monde.
+      - name: Essais du module « L'abonnement »
+        id: essais_abonnement
+        if: ${{ !cancelled() && steps.refresh.outcome == 'success' }}
+        continue-on-error: true
+        run: npm run test:abonnement:robot
+
+      - name: Publier l'infolettre de l'Assemblée du mois précédent
+        if: ${{ !cancelled() && steps.refresh.outcome == 'success' && steps.essais_abonnement.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/infolettre-assemblee.js --publier --si-nouveau
+
+      # Les deux étapes ci-dessus sont continue-on-error : sans cette alerte, un essai cassé
+      # sauterait la publication en silence et le run resterait vert.
+      - name: Alerter si l'infolettre n'a pas pu être publiée
+        if: ${{ !cancelled() && steps.essais_abonnement.outcome == 'failure' }}
+        run: |
+          echo "::error::Les essais du module « L'abonnement » ont échoué : l'infolettre de l'Assemblée N'A PAS été publiée ce matin."
+          echo "Lancer « npm run test:abonnement » en local pour voir lequel casse."
+          exit 1
+
+      # Après le commit : si un ou des scrapers ont échoué, on marque quand même le run en
+      # échec pour être alerté qu'une source est tombée. Le !cancelled() fait que l'étape parle
+      # aussi quand le commit a été sauté ou la poussée refusée — dans ce cas, rien n'a été
+      # publié, et il ne faut pas écrire le contraire : on lit l'issue de l'étape de poussée.
+      - name: Alerter si des scrapers ont échoué
+        if: ${{ !cancelled() && steps.refresh.outputs.failed != '' }}
+        env:
+          FAILED: ${{ steps.refresh.outputs.failed }}
+          PUBLICATION: ${{ steps.publication.outcome }}
+        run: |
+          echo "::warning::Scrapers en échec (données de la veille conservées) : $FAILED"
+          if [ "$PUBLICATION" = "success" ]; then
+            echo "Le reste des données a été publié. Vérifier la ou les sources en panne."
+          else
+            echo "Rien n'a été publié ce matin : la poussée n'a pas abouti. Voir l'étape plus haut."
+          fi
+          exit 1

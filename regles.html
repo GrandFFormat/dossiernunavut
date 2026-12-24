@@ -1,22 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
-     La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6CZX26581K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-6CZX26581K', { content_group: 'Assemblée' });
-</script>
-<script src="/commun/consentement.js" defer></script>
+<!-- Mesure : Vercel Web Analytics, sans témoin. Pas de Google Analytics. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
@@ -44,12 +29,12 @@
   }catch(e){}
 })();
 </script>
-<title>Les règles de sources du site — DossierNBrunswick</title>
-<meta name="description" content="Les neuf règles de DossierNBrunswick sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, citations mot pour mot, aucun verdict.">
-<link rel="canonical" href="https://dossiernbrunswick.ca/regles">
-<link rel="alternate" hreflang="fr-CA" href="https://dossiernbrunswick.ca/regles">
-<link rel="alternate" hreflang="en-CA" href="https://dossiernbrunswick.ca/en/regles">
-<link rel="alternate" hreflang="x-default" href="https://dossiernbrunswick.ca/regles">
+<title>Les règles de sources du site — DossierNWT</title>
+<meta name="description" content="Les six règles de DossierNWT sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, refus des sites respecté, texte officiel d’abord.">
+<link rel="canonical" href="https://dossiernwt.ca/regles">
+<link rel="alternate" hreflang="fr-CA" href="https://dossiernwt.ca/regles">
+<link rel="alternate" hreflang="en-CA" href="https://dossiernwt.ca/en/rules">
+<link rel="alternate" hreflang="x-default" href="https://dossiernwt.ca/regles">
 <!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
      21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
 <meta name="robots" content="index, follow">
@@ -57,27 +42,27 @@
 
 <!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DossierNBrunswick">
+<meta property="og:site_name" content="DossierNWT">
 <meta property="og:locale" content="fr_CA">
-<meta property="og:title" content="Les règles de sources du site — DossierNBrunswick">
-<meta property="og:description" content="Les neuf règles de DossierNBrunswick sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, citations mot pour mot, aucun verdict.">
-<meta property="og:url" content="https://dossiernbrunswick.ca/regles">
-<meta property="og:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta property="og:title" content="Les règles de sources du site — DossierNWT">
+<meta property="og:description" content="Les six règles de DossierNWT sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, refus des sites respecté, texte officiel d’abord.">
+<meta property="og:url" content="https://dossiernwt.ca/regles">
+<meta property="og:image" content="https://dossiernwt.ca/dossiernwt-partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DossierNBrunswick — veille citoyenne de l'Assemblée législative du Nouveau-Brunswick">
+<meta property="og:image:alt" content="DossierNWT — veille citoyenne de l’Assemblée législative des Territoires du Nord-Ouest">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Les règles de sources du site — DossierNBrunswick">
-<meta name="twitter:description" content="Les neuf règles de DossierNBrunswick sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, citations mot pour mot, aucun verdict.">
-<meta name="twitter:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta name="twitter:title" content="Les règles de sources du site — DossierNWT">
+<meta name="twitter:description" content="Les six règles de DossierNWT sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, refus des sites respecté, texte officiel d’abord.">
+<meta name="twitter:image" content="https://dossiernwt.ca/dossiernwt-partage.png">
 
-<link rel="icon" type="image/svg+xml" href="/commun/nb.svg">
+<link rel="icon" type="image/svg+xml" href="/commun/nt.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="/commun/nb-48.png">
-<link rel="icon" type="image/png" sizes="512x512" href="/commun/nb-512.png">
-<link rel="apple-touch-icon" href="/commun/nb-512.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/commun/nt-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/commun/nt-512.png">
+<link rel="apple-touch-icon" href="/commun/nt-512.png">
 
 <!-- Données structurées (aide Google à comprendre le site) -->
 <script type="application/ld+json">
@@ -89,21 +74,21 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Accueil",
-      "item": "https://dossiernbrunswick.ca/"
+      "item": "https://dossiernwt.ca/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Les règles",
-      "item": "https://dossiernbrunswick.ca/regles"
+      "item": "https://dossiernwt.ca/regles"
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/commun/dq.css">
-<!-- Le design du Nouveau-Brunswick, posé par-dessus dq.css. Il apporte ses polices (Barlow,
-     servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
-<link rel="stylesheet" href="/commun/nb.css">
+<!-- Le design des Territoires du Nord-Ouest (nt.css), posé par-dessus dq.css. Il apporte ses polices
+     (Barlow, servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
+<link rel="stylesheet" href="/commun/nt.css">
 </head>
 <body data-page="regles" data-donnees="stats">
 <a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Aller au contenu</a>
@@ -112,8 +97,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierNWT — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierNWT — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -128,7 +113,7 @@
            (Pas de balise écrite en toutes lettres dans ce commentaire : elle
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
-      <div class="brand-title">Dossier<span class="brand-blue">NBrunswick</span></div>
+      <div class="brand-title">Dossier<span class="brand-blue">NWT</span></div>
       <p>Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
@@ -151,8 +136,7 @@
         <span data-i18n="nav.villes">Villes</span>
       </summary>
       <ul>
-        <!-- Les volets de ville (N.-B.) : Fredericton depuis le 19 nov. 2026. Barre oblique finale obligatoire. -->
-        <li><a href="/fredericton/">Fredericton</a></li>
+        <!-- Territoires du Nord-Ouest : aucun volet de ville pour l'instant. -->
         <li class="villes-rtv"><a id="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a></li>
       </ul>
     </details>
@@ -176,11 +160,7 @@
     <a href="/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Projets de loi</span></a>
     <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
          loi, et /votes reste lié du pied de page et de la page des projets. -->
-    <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
-         législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
-    <a href="/nouvelles-lois" data-view="nouvelles-lois"><span class="n">04</span><span data-i18n="nav.nouvelleslois">Loi +</span></a>
-    <a href="/archives" data-view="archives"><span class="n">05</span><span data-i18n="nav.archives">Archives</span></a>
-    <a href="/lexique" data-view="lexique"><span class="n">06</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a href="/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Lexique</span></a>
     <a href="/mon-dossier" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -253,11 +233,11 @@ function goToFederal(evt){
     <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="/" data-i18n="fil.accueil">Accueil</a><span class="sep" aria-hidden="true">›</span><span aria-current="page" data-i18n="fil.regles">Les règles</span></nav>
     <div class="view-hero">
       <h1 class="hero-h1 hero-h1-md">
-        <span class="hero-sujet" data-i18n="sujet.regles">Les règles de sources de DossierNBrunswick</span>
+        <span class="hero-sujet" data-i18n="sujet.regles">Les règles de sources de DossierNWT</span>
         <span data-i18n="regleshero.l1">Les règles,</span>
         <span class="hero-outline" data-i18n="regleshero.l2">noir sur blanc.</span>
       </h1>
-      <p class="view-hero-sub" data-i18n="regleshero.sub">Le site ne publie que ce qu'une institution ou un parti a lui-même publié, tel quel, avec un lien vers l'original. <b>Et il dit clairement ce qui manque.</b></p>
+      <p class="view-hero-sub" data-i18n="regleshero.sub">Le site publie ce que les institutions ont elles-mêmes publié, avec un lien vers l’original. <b>Et il dit clairement ce qui manque.</b></p>
     </div>
     <ol class="regles-liste">
       <li class="regle">
@@ -266,35 +246,23 @@ function goToFederal(evt){
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">2</span><span data-i18n="regles.2.h">Sources primaires seulement</span></h2>
-        <p data-i18n="regles.2.p">On cite l'institution elle-même, jamais quelqu'un qui en parle : l'<b>Assemblée législative du Nouveau-Brunswick</b> (legnb.ca) pour les projets de loi, leurs étapes, les votes nominatifs consignés dans ses Journaux, les député·e·s et le Conseil exécutif.</p>
+        <p data-i18n="regles.2.p">On cite l’institution elle-même, jamais quelqu’un qui en parle : l’Assemblée législative des Territoires du Nord-Ouest (<a href="https://www.ntlegislativeassembly.ca/" target="_blank" rel="noopener">ntlegislativeassembly.ca</a>) pour les député·e·s et le Conseil exécutif, puis pour les projets de loi et les votes quand on pourra les relever. Deux exceptions, écrites sur les pages : la population des municipalités vient de Wikipédia, en attendant de la confirmer. Les titres français des ministres sont traduits par DossierNWT.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">3</span><span data-i18n="regles.3.h">Aucun média</span></h2>
-        <p data-i18n="regles.3.p">Rien n'est tiré de la presse québécoise ou canadienne. Les médias ont retiré leur contenu de l'usage par l'intelligence artificielle, et nos demandes d'autorisation sont restées sans réponse. Une promesse faite en conférence de presse, mais jamais publiée par le parti, n'apparaît donc pas sur le site.</p>
+        <p data-i18n="regles.3.p">Rien n'est tiré des médias.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">4</span><span data-i18n="regles.4.h">On respecte les refus des sites</span></h2>
-        <p data-i18n="regles.4.p">Si un site demande aux outils automatisés de ne pas le lire, on ne le lit pas, même quand ce serait techniquement possible. On respecte aussi le rythme qu'il demande : legnb.ca demande dix secondes entre deux lectures, et le site les attend. On ne contourne jamais un CAPTCHA ni une protection contre les robots : c'est pourquoi les courriels des député·e·s, que legnb.ca masque, n'apparaissent pas ici. Quand l'accès est bloqué, on écrit à l'organisme pour demander la permission.</p>
+        <p data-i18n="regles.4.p">Si un site demande aux outils automatisés de ne pas le lire, on ne le lit pas, même quand ce serait techniquement possible. On garde aussi un rythme lent : dix secondes entre deux lectures sur ntlegislativeassembly.ca. On ne contourne jamais un CAPTCHA ni une protection contre les robots : c’est pourquoi les courriels des député·e·s, protégés par le site de l’Assemblée, ne sont pas ici. Quand l’accès est bloqué, on s’arrête : il faut une permission.</p>
       </li>
       <li class="regle">
-        <h2 class="regle-titre"><span class="regle-no">5</span><span data-i18n="regles.5.h">Les promesses sont citées mot pour mot</span></h2>
-        <p data-i18n="regles.5.p">Chaque promesse est une citation exacte du document du parti. Une citation qui ne se retrouve pas telle quelle dans la source est rejetée automatiquement, tout comme une citation coupée en plein mot. Chaque carte porte un lien « Voir la source », qui mène au document d'origine. Ce garde-fou existe parce qu'à la toute première saisie, deux promesses sur quatre étaient fausses.</p>
+        <h2 class="regle-titre"><span class="regle-no">5</span><span data-i18n="regles.8.h">Le texte officiel fait toujours foi</span></h2>
+        <p data-i18n="regles.8.p">Quand le site publiera des résumés, ils seront faits à partir du texte officiel, avec un lien vers le texte intégral. En cas d'écart, c'est le document d'origine qui compte. Le site est indépendant et n'a aucun caractère officiel.</p>
       </li>
       <li class="regle">
-        <h2 class="regle-titre"><span class="regle-no">6</span><span data-i18n="regles.6.h">La même règle pour tous les partis</span></h2>
-        <p data-i18n="regles.6.p">On publie tous les engagements concrets que chaque parti a mis sur son site, sans plafond et sans tri par importance. Le nombre de cartes varie d'un parti à l'autre : il reflète ce que chacun a publié, pas un choix du site.</p>
-      </li>
-      <li class="regle">
-        <h2 class="regle-titre"><span class="regle-no">7</span><span data-i18n="regles.7.h">Aucun verdict</span></h2>
-        <p data-i18n="regles.7.p">Le site ne dit jamais « promesse tenue » ou « promesse brisée ». Il met côte à côte la promesse et l'action, chacune avec sa source. C'est vous qui jugez.</p>
-      </li>
-      <li class="regle">
-        <h2 class="regle-titre"><span class="regle-no">8</span><span data-i18n="regles.8.h">Le texte officiel fait toujours foi</span></h2>
-        <p data-i18n="regles.8.p">Les résumés en langage clair sont faits à partir du texte officiel, et le texte intégral reste à un clic. En cas d'écart, c'est le document d'origine qui compte. Le site est indépendant et n'a aucun caractère officiel.</p>
-      </li>
-      <li class="regle">
-        <h2 class="regle-titre"><span class="regle-no">9</span><span data-i18n="regles.9.h">On explique ce qui manque</span></h2>
-        <p data-i18n="regles.9.p">Quand une source est absente ou incomplète, la page le dit et dit pourquoi. Une absence ne doit jamais être lue comme un silence du parti ou de la Ville.</p>
+        <h2 class="regle-titre"><span class="regle-no">6</span><span data-i18n="regles.9.h">On explique ce qui manque</span></h2>
+        <p data-i18n="regles.9.p">Quand une source est absente ou incomplète, la page le dit et dit pourquoi. Une absence ne doit jamais être lue comme un silence de la personne.</p>
       </li>
     </ol>
     <p class="regles-suite" data-i18n="regles.suite">Ces règles s'appliquent partout sur le site. Suivez ce qui change dans les <a href="/sources">mises à jour du site</a>. Tout le contenu du site est gratuit.</p>
@@ -317,21 +285,15 @@ function goToFederal(evt){
 
   <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
        envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
-       quelqu'un de Bathurst n'y trouvait rien. DossierNBrunswick a maintenant la sienne, avec les
-       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
+       DossierNWT a la sienne, avec douze municipalités et l'état de chacune, relevé le 23 déc. 2026.
        Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
        qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
        /api/represente, qui envoie le tout par courriel. -->
   
 
-  <!-- ARCHIVES (N.-B., Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
-       chacune (projets de loi, votes), dessinées par commun/dq.js (renderArchives) depuis
-       data/archives/index.json. La 61e y entrera seule à l'ouverture de la 62e ; d'ici là, la
-       page le dit. Pas de promesses ni d'anciens ministres, contrairement à DQ. -->
   <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
   
 
-  
 
   <!-- LEXIQUE (fusion : personnes, lexique, apropos) -->
   
@@ -378,9 +340,6 @@ function goToFederal(evt){
     <a href="/" data-i18n="nav.apercu">Aperçu</a>
     <a href="/ministres" data-i18n="nav.ministres">Ministres</a>
     <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
-    <a href="/votes" data-i18n="nav.votes">Votes</a>
-    <a href="/archives" data-i18n="nav.archives">Archives</a>
-    <a href="/nouvelles-lois" data-i18n="fil.nouvelleslois">Nouvelles lois</a>
     <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
     <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>
     <a href="/mon-dossier" data-i18n="nav.mondossier">Mon dossier</a>
@@ -389,11 +348,11 @@ function goToFederal(evt){
     </span>
   </nav>
   <div class="footer-inner">
-  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l'Assemblée législative du Nouveau-Brunswick ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-left-line"><span id="footerLeft">Site non officiel — informations publiées par l’Assemblée législative des Territoires du Nord-Ouest ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
   <span class="footer-right-group">
     <a class="footer-gh" href="/regles" data-i18n="footer.regles">Les règles</a>
     <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
-    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernbrunswick" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernwt" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
   </span>
   </div>
 </footer>

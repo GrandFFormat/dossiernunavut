@@ -1,5 +1,4 @@
-// LA SECTION « POUR LES ABONNÉ·E·S » de l'infolettre mensuelle sur l'Assemblée législative du
-// Nouveau-Brunswick (21 oct. 2026 à DossierQuébec, portée ici le 18 déc. 2026).
+// LA SECTION « POUR LES ABONNÉ·E·S » de l'infolettre mensuelle sur l’Assemblée législative (21 oct. 2026).
 // Le « _ » : Vercel n'en fait pas une route. Aucune nouvelle fonction, aucune tâche planifiée.
 //
 // Trois blocs, calculés pour le mois couvert par le numéro, tous tirés des données officielles déjà
@@ -23,22 +22,13 @@ const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 
 const nomMois = (aaaamm) => { const [a, m] = aaaamm.split('-').map(Number); return `${MOIS[m - 1]} ${a}`; };
 const e = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const SITE = 'https://dossiernbrunswick.ca';
-// L'abonnement ne se vend que sur DossierQuébec : un seul compte, un seul prix, reconnu sur les 8
-// sites. Ici /abonnement est redirigé vers l'accueil, alors le bouton de l'aperçu doit sortir du
-// site, sinon il mène nulle part.
-const SITE_ABONNEMENT = 'https://dossierquebec.ca';
+const SITE = 'https://dossiernwt.ca';
 const POLICE = "font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const ENCRE = '#16191D';
 const GRIS = '#5B6470';
 const OR = '#F5B301';
 
-// Les étapes qui valent une adoption, de la plus forte à la plus faible. Au Nouveau-Brunswick,
-// la troisième lecture adopte le projet de loi et la deuxième adopte son principe : les mots
-// « Adoption » et « Adoption du principe » de DossierQuébec ne paraissent jamais dans
-// data/votes.json d'ici, alors la liste du Québec ne trouvait aucun vote et le bloc le plus riche
-// de la section ne sortait jamais.
-const ADOPTIONS = ['Troisième lecture', 'Deuxième lecture'];
+const ADOPTIONS = ['Adoption', 'Adoption du principe'];
 const SANS_PARTI = new Set(['IND', '', null, undefined]);   // les indépendants ne forment pas un parti
 const court = (s, n = 110) => { const t = String(s ?? '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t; };
 const nombre = (n) => n.toLocaleString('fr-CA');
@@ -102,27 +92,12 @@ export function calculerSection(mois, { consultations, votes }) {
     }
     return Object.entries(t).sort((a, b) => (b[1].pour + b[1].contre + b[1].abstentions) - (a[1].pour + a[1].contre + a[1].abstentions));
   };
-  // Le sujet n'est repris QUE pour un vote qui porte un numéro de projet de loi. Les votes sur une
-  // motion, un amendement ou un sous-amendement n'ont pas de sujet dans les journaux du Nouveau-
-  // Brunswick : le scraper range alors un bout de la phrase anglaise du journal, souvent coupé en
-  // plein mot (« opment of a mineral strategy »). 29 des 35 votes lus sont dans ce cas. Mieux vaut
-  // l'étape et la date seules qu'un charabia anglais dans un courriel français.
-// Le « n° » est optionnel dans le nettoyage du préfixe : le Nouveau-Brunswick écrit « Projet de
-// loi 15, » là où le Québec écrit « Projet de loi n° 15, ». Sans cela le titre se répétait.
-  const fiche = (v) => ({ num: v.num, date: v.date, stage: v.stage, billNum: v.billNum ?? null, sujet: v.billNum ? String(v.subject || v.title || '').replace(/^Projet de loi (n° ?)?\d+,\s*/, '') : '', url: v.url, ...tot(v) });
+  const fiche = (v) => ({ num: v.num, date: v.date, stage: v.stage, billNum: v.billNum ?? null, sujet: String(v.subject || v.title || '').replace(/^Projet de loi n° ?\d+,\s*/, ''), url: v.url, ...tot(v) });
 
-  // Une lecture ou une adoption PEUT ÊTRE BATTUE : 16 deuxièmes lectures rejetées en Alberta, une au
-  // Nouveau-Brunswick. Comme le tri ci-dessous prend d'abord le vote qui a le plus de « contre », un
-  // projet battu gagnait à tout coup et le courriel l'annonçait sous le titre « L'adoption à
-  // retenir ». Deux gardes, parce que les dépôts ne portent pas les mêmes champs : le « resultat »
-  // quand il existe (l'Alberta), le décompte partout ailleurs. Ici on exige une adoption POSITIVE,
-  // pas l'absence de rejet : une égalité ou un vote dont les listes n'ont pas été lues (0-0) ne
-  // doit pas se faire annoncer comme l'adoption du mois.
-  const adopte = (v) => (v.resultat === 'adopte' || tot(v).pour > tot(v).contre);
   // L'adoption à retenir : une adoption ou une adoption du principe ; la plus contestée (le plus de
   // « contre »), puis l'adoption finale avant le principe, puis la plus récente.
   const adoption = duMois
-    .filter((v) => ADOPTIONS.includes(v.stage) && adopte(v))
+    .filter((v) => ADOPTIONS.includes(v.stage))
     .sort((a, b) => tot(b).contre - tot(a).contre || ADOPTIONS.indexOf(a.stage) - ADOPTIONS.indexOf(b.stage) || b.date.localeCompare(a.date))[0] ?? null;
 
   // Les moins larges : plus petit écart pour/contre, seulement s'il y a eu des « contre ».
@@ -161,7 +136,7 @@ const lien = (url, texte) => (url ? `<a href="${e(url)}" style="color:#0B5CAD;te
 const pl = (num) => `projet de loi n° ${e(num)}`;
 const nomVote = (v) => {
   const quoi = v.billNum ? `${e(v.stage)} — ${pl(v.billNum)}` : e(v.stage);
-  return `${quoi}<br><span style="color:${GRIS};font-size:13px">${v.sujet ? `${e(court(v.sujet, 120))} · ` : ''}${e(dateLongue(v.date))}</span>`;
+  return `${quoi}<br><span style="color:${GRIS};font-size:13px">${e(court(v.sujet, 120))} · ${e(dateLongue(v.date))}</span>`;
 };
 const decompte = (v) => `${nombre(v.pour)} pour, ${nombre(v.contre)} contre${v.abstentions ? `, ${nombre(v.abstentions)} abst.` : ''}`;
 const repartition = (t) => [t.pour && `${t.pour} pour`, t.contre && `${t.contre} contre`, t.abstentions && `${t.abstentions} abst.`].filter(Boolean).join(', ');
@@ -179,7 +154,7 @@ function entete(mois) {
     <td style="${POLICE};font-size:21px;font-weight:800;color:${ENCRE};padding:0 10px 0 0">Pour les abonné·e·s</td>
     <td style="${POLICE};font-size:12px;font-weight:700;color:${ENCRE};background:${OR};border-radius:999px;padding:3px 10px;white-space:nowrap">Abonné·e</td>
   </tr></table></td></tr>
-  ${phrase(`<span style="color:${GRIS}">Ce que ${e(nomMois(mois))} a apporté à l'Assemblée législative, en chiffres et en liens. Source : Assemblée législative du Nouveau-Brunswick.</span>`)}`;
+  ${phrase(`<span style="color:${GRIS}">Ce que ${e(nomMois(mois))} a apporté à l’Assemblée législative, en chiffres et en liens. Source : Assemblée législative des Territoires du Nord-Ouest.</span>`)}`;
 }
 // Un tableau autonome (pas une rangée) : il se glisse aussi bien dans une cellule que dans un div.
 const enveloppe = (contenu) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:660px;margin:8px 0 18px;text-align:left">${contenu}</table>`;
@@ -212,8 +187,8 @@ export function sectionComplete(s) {
     blocs.push(phrase(`<strong>${pluriel(v.total, 'vote nominal', 'votes nominaux')}</strong> ce mois-ci.`));
     if (v.adoption) {
       const a = v.adoption;
-      blocs.push(sousTitre(a.stage === ADOPTIONS[0] ? 'L’adoption à retenir' : 'L’adoption du principe à retenir'));
-      blocs.push(phrase(`${lien(a.url, a.billNum ? `${e(a.stage)} du ${pl(a.billNum)}` : e(a.stage))}${a.sujet ? ` — ${e(court(a.sujet, 140))}` : ''}, le ${e(dateLongue(a.date))} : <strong>${decompte(a)}</strong>.`));
+      blocs.push(sousTitre(a.stage === 'Adoption' ? 'L’adoption à retenir' : 'L’adoption du principe à retenir'));
+      blocs.push(phrase(`${lien(a.url, a.billNum ? `${e(a.stage)} du ${pl(a.billNum)}` : e(a.stage))} — ${e(court(a.sujet, 140))}, le ${e(dateLongue(a.date))} : <strong>${decompte(a)}</strong>.`));
       blocs.push(tableau(a.partis.map((p) => [e(p.parti), repartition(p)])));
     }
     if (v.moinsLarges.length) {
@@ -254,14 +229,14 @@ export function sectionApercu(s) {
   if (v.total) {
     blocs.push(titreBloc('Les votes à surveiller'));
     const a = v.adoption;
-    const quoi = a ? (a.billNum ? `${a.stage === ADOPTIONS[0] ? 'l’adoption' : 'l’adoption du principe'} du ${pl(a.billNum)}` : null) : null;
+    const quoi = a ? (a.billNum ? `${a.stage === 'Adoption' ? 'l’adoption' : 'l’adoption du principe'} du ${pl(a.billNum)}` : null) : null;
     blocs.push(phrase(`${pluriel(v.total, 'vote nominal', 'votes nominaux')}${quoi ? `, dont ${quoi}` : ''}.`));
   }
   if (s.fichiers.votes) {
     blocs.push(titreBloc('Les fichiers du mois'));
     blocs.push(phrase(`${pluriel(s.fichiers.lignesDeputes, 'ligne', 'lignes')} « qui a voté quoi » en CSV.`));
   }
-  blocs.push(`<tr><td style="padding:18px 0 4px"><a href="${SITE_ABONNEMENT}/abonnement" style="display:inline-block;${POLICE};font-size:15px;font-weight:700;color:${ENCRE};background:${OR};border-radius:8px;padding:11px 18px;text-decoration:none">Voir l’abonnement — dès 9,99 $ par mois</a></td></tr>`);
+  blocs.push(`<tr><td style="padding:18px 0 4px"><a href="${SITE}/abonnement" style="display:inline-block;${POLICE};font-size:15px;font-weight:700;color:${ENCRE};background:${OR};border-radius:8px;padding:11px 18px;text-decoration:none">Voir l’abonnement — dès 9,99 $ par mois</a></td></tr>`);
   return enveloppe(blocs.join('\n'));
 }
 

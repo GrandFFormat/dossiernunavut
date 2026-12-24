@@ -1,22 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
-     La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6CZX26581K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-6CZX26581K', { content_group: 'Assemblée' });
-</script>
-<script src="/commun/consentement.js" defer></script>
+<!-- Mesure : Vercel Web Analytics, sans témoin. Pas de Google Analytics. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
@@ -44,12 +29,12 @@
   }catch(e){}
 })();
 </script>
-<title>Le Conseil exécutif du Nouveau-Brunswick — DossierNBrunswick</title>
-<meta name="description" content="Qui siège au Conseil exécutif du Nouveau-Brunswick : chaque ministre et ses portefeuilles, puis les 49 député·e·s de l'Assemblée législative, parti par parti.">
-<link rel="canonical" href="https://dossiernbrunswick.ca/ministres">
-<link rel="alternate" hreflang="fr-CA" href="https://dossiernbrunswick.ca/ministres">
-<link rel="alternate" hreflang="en-CA" href="https://dossiernbrunswick.ca/en/ministres">
-<link rel="alternate" hreflang="x-default" href="https://dossiernbrunswick.ca/ministres">
+<title>Le Conseil exécutif des T.N.‑O. — DossierNWT</title>
+<meta name="description" content="Qui siège au Conseil exécutif des Territoires du Nord-Ouest : chaque ministre et ses responsabilités, puis les autres député·e·s de l’Assemblée. Aucun parti.">
+<link rel="canonical" href="https://dossiernwt.ca/ministres">
+<link rel="alternate" hreflang="fr-CA" href="https://dossiernwt.ca/ministres">
+<link rel="alternate" hreflang="en-CA" href="https://dossiernwt.ca/en/ministers">
+<link rel="alternate" hreflang="x-default" href="https://dossiernwt.ca/ministres">
 <!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
      21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
 <meta name="robots" content="index, follow">
@@ -57,27 +42,27 @@
 
 <!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DossierNBrunswick">
+<meta property="og:site_name" content="DossierNWT">
 <meta property="og:locale" content="fr_CA">
-<meta property="og:title" content="Le Conseil exécutif du Nouveau-Brunswick — DossierNBrunswick">
-<meta property="og:description" content="Qui siège au Conseil exécutif du Nouveau-Brunswick : chaque ministre et ses portefeuilles, puis les 49 député·e·s de l'Assemblée législative, parti par parti.">
-<meta property="og:url" content="https://dossiernbrunswick.ca/ministres">
-<meta property="og:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta property="og:title" content="Le Conseil exécutif des T.N.‑O. — DossierNWT">
+<meta property="og:description" content="Qui siège au Conseil exécutif des Territoires du Nord-Ouest : chaque ministre et ses responsabilités, puis les autres député·e·s de l’Assemblée. Aucun parti.">
+<meta property="og:url" content="https://dossiernwt.ca/ministres">
+<meta property="og:image" content="https://dossiernwt.ca/dossiernwt-partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DossierNBrunswick — veille citoyenne de l'Assemblée législative du Nouveau-Brunswick">
+<meta property="og:image:alt" content="DossierNWT — veille citoyenne de l’Assemblée législative des Territoires du Nord-Ouest">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Le Conseil exécutif du Nouveau-Brunswick — DossierNBrunswick">
-<meta name="twitter:description" content="Qui siège au Conseil exécutif du Nouveau-Brunswick : chaque ministre et ses portefeuilles, puis les 49 député·e·s de l'Assemblée législative, parti par parti.">
-<meta name="twitter:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta name="twitter:title" content="Le Conseil exécutif des T.N.‑O. — DossierNWT">
+<meta name="twitter:description" content="Qui siège au Conseil exécutif des Territoires du Nord-Ouest : chaque ministre et ses responsabilités, puis les autres député·e·s de l’Assemblée. Aucun parti.">
+<meta name="twitter:image" content="https://dossiernwt.ca/dossiernwt-partage.png">
 
-<link rel="icon" type="image/svg+xml" href="/commun/nb.svg">
+<link rel="icon" type="image/svg+xml" href="/commun/nt.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="/commun/nb-48.png">
-<link rel="icon" type="image/png" sizes="512x512" href="/commun/nb-512.png">
-<link rel="apple-touch-icon" href="/commun/nb-512.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/commun/nt-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/commun/nt-512.png">
+<link rel="apple-touch-icon" href="/commun/nt-512.png">
 
 <!-- Données structurées (aide Google à comprendre le site) -->
 <script type="application/ld+json">
@@ -89,21 +74,21 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Accueil",
-      "item": "https://dossiernbrunswick.ca/"
+      "item": "https://dossiernwt.ca/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Ministres et député·e·s",
-      "item": "https://dossiernbrunswick.ca/ministres"
+      "item": "https://dossiernwt.ca/ministres"
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/commun/dq.css">
-<!-- Le design du Nouveau-Brunswick, posé par-dessus dq.css. Il apporte ses polices (Barlow,
-     servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
-<link rel="stylesheet" href="/commun/nb.css">
+<!-- Le design des Territoires du Nord-Ouest (nt.css), posé par-dessus dq.css. Il apporte ses polices
+     (Barlow, servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
+<link rel="stylesheet" href="/commun/nt.css">
 </head>
 <body data-page="ministres" data-donnees="ministers,deputesRaw,deputeEmails,presences,historiqueLeg,billsParrains,stats">
 <a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Aller au contenu</a>
@@ -112,8 +97,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierNWT — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierNWT — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -128,7 +113,7 @@
            (Pas de balise écrite en toutes lettres dans ce commentaire : elle
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
-      <div class="brand-title">Dossier<span class="brand-blue">NBrunswick</span></div>
+      <div class="brand-title">Dossier<span class="brand-blue">NWT</span></div>
       <p>Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
@@ -151,8 +136,7 @@
         <span data-i18n="nav.villes">Villes</span>
       </summary>
       <ul>
-        <!-- Les volets de ville (N.-B.) : Fredericton depuis le 19 nov. 2026. Barre oblique finale obligatoire. -->
-        <li><a href="/fredericton/">Fredericton</a></li>
+        <!-- Territoires du Nord-Ouest : aucun volet de ville pour l'instant. -->
         <li class="villes-rtv"><a id="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a></li>
       </ul>
     </details>
@@ -176,11 +160,7 @@
     <a href="/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Projets de loi</span></a>
     <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
          loi, et /votes reste lié du pied de page et de la page des projets. -->
-    <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
-         législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
-    <a href="/nouvelles-lois" data-view="nouvelles-lois"><span class="n">04</span><span data-i18n="nav.nouvelleslois">Loi +</span></a>
-    <a href="/archives" data-view="archives"><span class="n">05</span><span data-i18n="nav.archives">Archives</span></a>
-    <a href="/lexique" data-view="lexique"><span class="n">06</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a href="/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Lexique</span></a>
     <a href="/mon-dossier" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -254,25 +234,24 @@ function goToFederal(evt){
     <!-- Hero de vue (refonte brutaliste) -->
     <div class="view-hero">
       <h1 class="hero-h1 hero-h1-md">
-        <span class="hero-sujet" data-i18n="sujet.ministres">Ministres et député·e·s du Nouveau-Brunswick</span>
+        <span class="hero-sujet" data-i18n="sujet.ministres">Ministres et député·e·s des Territoires du Nord-Ouest</span>
         <span data-i18n="minhero.l1">Conseil exécutif</span>
         <span class="hero-outline" data-i18n="minhero.l2">&amp; toute l'Assemblée.</span>
       </h1>
-      <p class="view-hero-sub" data-i18n="minhero.sub">Les membres du Conseil exécutif, puis les député·e·s de tous les partis (<b>les député·e·s sont plus bas</b>) — <b>une seule recherche pour les deux.</b></p>
+      <p class="view-hero-sub" data-i18n="minhero.sub">Les membres du Conseil exécutif, puis les autres député·e·s (<b>plus bas</b>) — <b>une seule recherche pour tout le monde.</b> Il n’y a pas de partis à l’Assemblée des Territoires du Nord-Ouest.</p>
 
       <!-- Grande recherche façon maquette : loupe sur cellule jaune. Même rangée
            que sur Projets de loi (.projets-controls = flex + retour à la ligne). -->
       <div class="projets-controls">
         <div class="brutal-search">
           <span class="bs-icon" aria-hidden="true">🔍</span>
-          <input type="text" id="searchMinistres" data-i18n-placeholder="ph.searchMinistres" placeholder="Nom, circonscription, parti…">
+          <input type="text" id="searchMinistres" data-i18n-placeholder="ph.searchMinistres" placeholder="Nom ou circonscription…">
         </div>
         <!-- Ce que la recherche a trouvé, juste sous la boîte (retourRecherche, commun/dq.js) : les
              résultats s'affichent plus bas, hors de l'écran, et rien ne bougeait près de la boîte. -->
         <div class="search-retour" id="searchRetour" aria-live="polite" hidden></div>
         <!-- Tri par assiduité aux votes. La logique (toggleMinistresSort) existait
              depuis le début, mais AUCUN bouton ne la déclenchait. -->
-        <button class="sort-toggle" id="ministresSortToggle" onclick="toggleMinistresSort()">Trier : ordre par défaut</button>
       </div>
     </div>
 
@@ -283,7 +262,7 @@ function goToFederal(evt){
       <div>
         <h2 data-i18n="h.composition">Composition de l'Assemblée</h2>
       </div>
-      <span class="head-note" data-i18n="apercu.composition.sub">Répartition des sièges par parti</span>
+      <span class="head-note" data-i18n="apercu.composition.sub">Qui siège à quel titre</span>
     </div>
     <div class="compo-wrap">
       <div class="compo-bar" id="compoBar"></div>
@@ -296,23 +275,6 @@ function goToFederal(evt){
          du reste de l'Assemblée, en dessous. L'échelle et les chiffres (étendue, médiane) sont
          calculés par dq.js (renderLegendePresence) à partir de `presences`. Aucune couleur de
          jugement : le site ne donne pas de verdict. -->
-    <div class="legende-presence" id="legendePresence">
-      <div class="lp-tete">
-        <b class="lp-titre" data-i18n="lp.titre">Lire la présence aux votes</b>
-        <a class="lp-lien" href="/lexique" data-i18n="lp.lien">Définition complète → Lexique</a>
-      </div>
-      <p class="lp-formule" data-i18n="lp.formule"><b>88 %</b> : sur 100 votes par appel nominal tenus depuis son premier vote de la législature, la personne a voté à 88 — pour ou contre, peu importe le sens.</p>
-      <div class="lp-echelle" id="lpEchelle"></div>
-      <ul class="lp-notes">
-        <li data-i18n="lp.debut">Le compte part du premier vote de chacun : une personne élue en cours de mandat n'est pas comptée absente des votes tenus avant son arrivée.</li>
-        <li data-i18n="lp.pres"><b>—</b> : la présidence de l'Assemblée*. Par neutralité, elle ne vote que pour départager une égalité : un taux bas ne voudrait pas dire une absence.</li>
-        <li data-i18n="lp.nd"><b>n/d</b> : aucun vote enregistré pour cette personne.</li>
-        <li data-i18n="lp.officiel">Ce n'est pas une mesure officielle : l'Assemblée ne publie pas d'assiduité, et un vote manqué n'en dit pas la raison.</li>
-      </ul>
-      <p class="lp-asterisque" data-i18n="lp.aster">* La présidence de l'Assemblée n'est pas la même chose que le ou la première ministre : elle dirige les débats et reste neutre, alors que le ou la première ministre dirige le gouvernement et vote comme les autres élus. <a href="/lexique#role-presidence">Voir la présidence de l'Assemblée dans le Lexique →</a></p>
-      <p class="lp-asterisque lp-asterisque-suite" data-i18n="lp.aster2">** Mis à jour chaque semaine : le site relit les votes nominatifs consignés dans les Journaux de l'Assemblée et recalcule le taux de chacun, puis la médiane, les couleurs et les nombres ci-dessus. Un vote apparaît ici une fois son Journal publié.</p>
-    </div>
-
     <div class="role-group-title" id="combinedTitle" style="display:none;"></div>
 
     <div class="section-head min-group-head" id="ministresTitle">
@@ -320,33 +282,21 @@ function goToFederal(evt){
            député·e·s, par présence aux votes. ↑ : les plus présents d'abord ; ↓ : les moins présents
            d'abord ; un second clic sur la flèche active revient à l'ordre habituel. Remplie par
            updateMinistresSortLabel (commun/dq.js). -->
-      <div class="tri-vote-rang"><h2 data-i18n="h.ministres2">Les ministres</h2><span class="tri-vote" id="triVoteMinistres"></span></div>
-      <span class="head-note"><span id="ministresCount"></span><span data-i18n="min.sub2b"> membres du Conseil exécutif en fonction (legnb.ca)</span><br><span data-i18n="min.legende43">Présence et projets parrainés : la législature en cours seulement. « n/d » et 0 pour qui n'y a pas encore voté ni parrainé de projet.</span></span>
+      <div class="tri-vote-rang"><h2 data-i18n="h.ministres2">Les ministres</h2></div>
+      <span class="head-note"><span id="ministresCount"></span><span data-i18n="min.sub2b"> membres du Conseil exécutif (plan officiel de la Chambre)</span><br><span data-i18n="min.sansvotes">Présence aux votes et projets parrainés : pas encore relevés. Titres français traduits par DossierNWT.</span></span>
     </div>
     <div class="grid" id="ministresGrid"></div>
     <div class="prerendu" data-prerendu="ministers">
       <ul aria-label="Conseil exécutif">
-        <li><b><a href="/ministres/susan-holt">Susan Holt</a></b> — Première ministre · Présidente du Conseil exécutif · Ministre responsable des Langues officielles <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/lyne-chantal-boudreau">Lyne Chantal Boudreau</a></b> — Ministre des Aînés · Ministre responsable de l’équité des femmes et des genres <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/chuck-chiasson">Chuck Chiasson</a></b> — Ministre des Transports et de l'Infrastructure <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/keith-chiasson">Keith Chiasson</a></b> — Ministre des Affaires autochtones <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/jean-claude-d-amours">Jean-Claude D'Amours</a></b> — Ministre de l'Éducation postsecondaire, de la Formation et du Travail · Ministre des Affaires intergouvernementales · Ministre responsable de l'Immigration · Ministre responsable des Affaires militaires · Ministre responsable du Conseil de la recherche et de la productivité <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/john-dornan">John Dornan</a></b> — Ministre de la Santé <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/pat-finnigan">Pat Finnigan</a></b> — Ministre de l'Agriculture, de l’Aquaculture et des Pêches <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/robert-gauvin">Robert Gauvin</a></b> — Ministre de la Sécurité publique · Ministre responsable de la Francophonie <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/john-herron">John Herron</a></b> — Ministre des Ressources naturelles <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/david-hickey">David Hickey</a></b> — Ministre responsable de la Société d’habitation du Nouveau-Brunswick <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/claire-johnson">Claire Johnson</a></b> — Ministre de l’Éducation et du Développement de la petite enfance <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/aaron-kennedy">Aaron Kennedy</a></b> — Ministre des Gouvernements locaux · Ministre responsable de Services Nouveau-Brunswick <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/rene-legacy">René Legacy</a></b> — Vice-premier ministre · Ministre des Finances et du Conseil du Trésor · Ministre de l’Énergie · Ministre responsable de la Loi sur le droit à l’information et la protection de la vie privée <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/gilles-lepage">Gilles LePage</a></b> — Ministre de l'Environnement et du Changement climatique · Ministre responsable de la Société de développement régional <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/robert-mckee">Robert McKee</a></b> — Ministre de la Justice · Procureur général · Ministre responsable des Services de santé mentale et de traitement des dépendances <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/cindy-miles">Cindy Miles</a></b> — Ministre du Développement social · Ministre responsable de la Société de l’inclusion économique et sociale <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/luke-randall">Luke Randall</a></b> — Ministre responsable d’Opportunités NB · Ministre responsable du Développement économique et des Petites Entreprises · Ministre responsable d’Alcool NB et de Cannabis NB · Ministre responsable de la Loi sur la responsabilisation et la présentation de rapports en matière de réglementation <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/isabelle-theriault">Isabelle Thériault</a></b> — Ministre du Tourisme, du Patrimoine et de la Culture <span class="pr-meta">(LIB)</span></li>
-        <li><b><a href="/ministres/alyson-townsend">Alyson Townsend</a></b> — Ministre responsable du Travail <span class="pr-meta">(LIB)</span></li>
+        <li><b><a href="/ministres/r-j-simpson">R.J. Simpson</a></b> — Premier ministre · Ministre de l’Exécutif et des Affaires autochtones</li>
+        <li><b><a href="/ministres/caitlin-cleveland">Caitlin Cleveland</a></b> — Ministre de l’Industrie, du Tourisme et de l’Investissement · Ministre de l’Éducation, de la Culture et de la Formation</li>
+        <li><b><a href="/ministres/lucy-kuptana">Lucy Kuptana</a></b> — Ministre responsable d’Habitation TNO · Ministre responsable de la Condition féminine</li>
+        <li><b><a href="/ministres/jay-macdonald">Jay Macdonald</a></b> — Ministre de l’Environnement et du Changement climatique · Ministre de la Justice · Leader du gouvernement à l’Assemblée</li>
+        <li><b><a href="/ministres/vince-mckay">Vince McKay</a></b> — Ministre de l’Infrastructure · Ministre des Affaires municipales et communautaires · Ministre responsable de la Commission de la sécurité au travail et de l’indemnisation des travailleurs · Ministre responsable de la Régie des entreprises de service public</li>
+        <li><b><a href="/ministres/denny-rodgers">Denny Rodgers</a></b> — Ministre de la Santé et des Services sociaux</li>
+        <li><b><a href="/ministres/caroline-wawzonek">Caroline Wawzonek</a></b> — Vice-première ministre · Ministre des Finances · Ministre des Infrastructures stratégiques, de l’Énergie et des Chaînes d’approvisionnement · Ministre responsable de la Société d’énergie des Territoires du Nord-Ouest</li>
       </ul>
-      <p class="pr-note">Le Conseil exécutif du Nouveau-Brunswick compte 19 membres, dont Susan Holt, première ministre (au 23 décembre 2026). Source officielle : <a href="https://www.legnb.ca/fr/parlementaires/conseil-executif" rel="noopener">legnb.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
+      <p class="pr-note">Le Conseil exécutif des Territoires du Nord-Ouest compte 7 membres, dont R.J. Simpson, premier ministre (au 23 décembre 2026). Source officielle : <a href="https://www.ntlegislativeassembly.ca/file/chamber-seating-plan" rel="noopener">ntlegislativeassembly.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
     </div>
 
     <!-- N.-B. (Martin, 7 nov. 2026) : pas de bande « Finances publiques » : ses données sont celles de
@@ -354,45 +304,27 @@ function goToFederal(evt){
 
     <div class="section-head min-group-head" id="deputesTitle">
       <div><h2 data-i18n="min.restTitle">Le reste de l'Assemblée</h2></div>
-      <span class="head-note" data-i18n="min.restNote">Tous les partis</span>
+      <span class="head-note" data-i18n="min.restNote">Sans parti : gouvernement de consensus</span>
     </div>
     <div class="grid" id="deputesList"></div>
     <div class="prerendu" data-prerendu="deputesRaw">
       <ul aria-label="Le reste de l’Assemblée">
-        <li>Richard Ames — Carleton-York <span class="pr-meta">(PC)</span></li>
-        <li>Guy Arseneault — Restigouche-Est <span class="pr-meta">(LIB)</span></li>
-        <li>Kris Austin — Fredericton-Grand Lake <span class="pr-meta">(PC)</span></li>
-        <li>Kathy Bockus — Sainte-Croix <span class="pr-meta">(PC)</span></li>
-        <li>Benoît Bourque — Beausoleil-Grand-Bouctouche-Kent <span class="pr-meta">(LIB)</span></li>
-        <li>Michelle Conroy — Miramichi-Est <span class="pr-meta">(PC)</span></li>
-        <li>David Coon — Fredericton-Lincoln <span class="pr-meta">(VERT)</span></li>
-        <li>Ryan Cullins — Fredericton-York <span class="pr-meta">(PC)</span></li>
-        <li>Alexandre Cédric Doucet — Moncton-Est <span class="pr-meta">(LIB)</span></li>
-        <li>Bill Hogan — Woodstock-Hartland <span class="pr-meta">(PC)</span></li>
-        <li>Margaret Johnson — Carleton-Victoria <span class="pr-meta">(PC)</span></li>
-        <li>Sam Johnston — Baie-de-Miramichi-Neguac <span class="pr-meta">(LIB)</span></li>
-        <li>Francine Landry — Madawaska-Les-Lacs-Edmundston <span class="pr-meta">(LIB)</span></li>
-        <li>Jacques LeBlanc — Shediac-Cap-Acadie <span class="pr-meta">(LIB)</span></li>
-        <li>Marco LeBlanc — Belle-Baie-Belledune <span class="pr-meta">(LIB)</span></li>
-        <li>Ian Lee — Fundy-The Isles-Saint John Lorneville <span class="pr-meta">(PC)</span></li>
-        <li>Eric Mallet — Shippagan-Les-Îles <span class="pr-meta">(LIB)</span></li>
-        <li>Megan Mitton — Tantramar <span class="pr-meta">(VERT)</span></li>
-        <li>Don Monahan — Arcadia-Butternut Valley-Maple Hills <span class="pr-meta">(PC)</span></li>
-        <li>Bill Oliver — Kings-Centre <span class="pr-meta">(PC)</span></li>
-        <li>Luc Robichaud — Hautes-Terres-Nepisiguit <span class="pr-meta">(LIB)</span></li>
-        <li>Kevin Russell — Miramichi-Ouest <span class="pr-meta">(PC)</span></li>
-        <li>Glen Savoie — Saint John-Est <span class="pr-meta">(PC)</span></li>
-        <li>Tammy Scott-Wallace — Sussex-Three Rivers <span class="pr-meta">(PC)</span></li>
-        <li>Tania Sodhi — Moncton-Nord-Ouest <span class="pr-meta">(LIB)</span></li>
-        <li>Natacha Vautour — Dieppe-Memramcook <span class="pr-meta">(LIB)</span></li>
-        <li>Rob Weir — Riverview <span class="pr-meta">(PC)</span></li>
-        <li>Kate Wilcott — Saint John-Ouest-Lancaster <span class="pr-meta">(LIB)</span></li>
-        <li>Mary Wilson — Oromocto-Sunbury <span class="pr-meta">(PC)</span></li>
-        <li>Sherry Wilson — Albert-Riverview <span class="pr-meta">(PC)</span></li>
+        <li>Richard Edjericon — Tu Nedhé-Wiilideh</li>
+        <li>Mataya Gillis — Inuvik Twin Lakes</li>
+        <li>Robert Hawkins — Yellowknife Centre</li>
+        <li>Daniel McNeely — Sahtu</li>
+        <li>Shauna Morgan — Yellowknife North</li>
+        <li>Julian Morse — Frame Lake</li>
+        <li>George Nerysoo — Mackenzie Delta</li>
+        <li>Kate Reid — Great Slave</li>
+        <li>Kieron Testart — Range Lake</li>
+        <li>Shane Thompson — Nahendeh, présidence de l’Assemblée</li>
+        <li>Jane Weyallon Armstrong — Monfwi</li>
+        <li>Sheryl Yakeleya — Dehcho</li>
       </ul>
-      <p class="pr-note">Les 30 autres député·e·s. Source officielle : <a href="https://www.legnb.ca/" rel="noopener">legnb.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
+      <p class="pr-note">Les 12 autres député·e·s. Source officielle : <a href="https://www.ntlegislativeassembly.ca/" rel="noopener">ntlegislativeassembly.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
     </div>
-    <div class="info-box" id="deputesInfoBox" data-i18n="trouve.info">Ces entrées viennent directement de la liste officielle des député·e·s en fonction à l'Assemblée législative du Nouveau-Brunswick. Certains sièges peuvent changer entre deux mises à jour (démission, élection partielle) — cette liste est une photo prise au moment de la dernière mise à jour, pas un flux automatiquement à jour.</div>
+    <div class="info-box" id="deputesInfoBox" data-i18n="trouve.info">Cette liste vient du plan officiel de la Chambre, publié par l’Assemblée législative et lu le 23 décembre 2026. Un siège peut avoir changé depuis, par exemple après une démission ou une élection partielle. Les courriels ne sont pas affichés : l’Assemblée les protège contre les robots. Ils sont sur la fiche officielle de chaque député·e.</div>
   </section>
 
   <!-- MINISTRES & DÉPUTÉS -->
@@ -412,21 +344,15 @@ function goToFederal(evt){
 
   <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
        envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
-       quelqu'un de Bathurst n'y trouvait rien. DossierNBrunswick a maintenant la sienne, avec les
-       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
+       DossierNWT a la sienne, avec douze municipalités et l'état de chacune, relevé le 23 déc. 2026.
        Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
        qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
        /api/represente, qui envoie le tout par courriel. -->
   
 
-  <!-- ARCHIVES (N.-B., Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
-       chacune (projets de loi, votes), dessinées par commun/dq.js (renderArchives) depuis
-       data/archives/index.json. La 61e y entrera seule à l'ouverture de la 62e ; d'ici là, la
-       page le dit. Pas de promesses ni d'anciens ministres, contrairement à DQ. -->
   <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
   
 
-  
 
   <!-- LEXIQUE (fusion : personnes, lexique, apropos) -->
   
@@ -473,9 +399,6 @@ function goToFederal(evt){
     <a href="/" data-i18n="nav.apercu">Aperçu</a>
     <a href="/ministres" data-i18n="nav.ministres">Ministres</a>
     <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
-    <a href="/votes" data-i18n="nav.votes">Votes</a>
-    <a href="/archives" data-i18n="nav.archives">Archives</a>
-    <a href="/nouvelles-lois" data-i18n="fil.nouvelleslois">Nouvelles lois</a>
     <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
     <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>
     <a href="/mon-dossier" data-i18n="nav.mondossier">Mon dossier</a>
@@ -484,11 +407,11 @@ function goToFederal(evt){
     </span>
   </nav>
   <div class="footer-inner">
-  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l'Assemblée législative du Nouveau-Brunswick ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-left-line"><span id="footerLeft">Site non officiel — informations publiées par l’Assemblée législative des Territoires du Nord-Ouest ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
   <span class="footer-right-group">
     <a class="footer-gh" href="/regles" data-i18n="footer.regles">Les règles</a>
     <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
-    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernbrunswick" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernwt" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
   </span>
   </div>
 </footer>

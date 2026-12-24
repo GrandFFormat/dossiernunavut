@@ -1,22 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
-     La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6CZX26581K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-6CZX26581K', { content_group: 'Assemblée' });
-</script>
-<script src="/commun/consentement.js" defer></script>
+<!-- Mesure : Vercel Web Analytics, sans témoin. Pas de Google Analytics. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
@@ -44,40 +29,40 @@
   }catch(e){}
 })();
 </script>
-<title>Projets de loi du Nouveau-Brunswick — DossierNBrunswick</title>
-<meta name="description" content="Les projets de loi de l'Assemblée législative du Nouveau-Brunswick, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.">
-<link rel="canonical" href="https://dossiernbrunswick.ca/projets-de-loi">
-<link rel="alternate" hreflang="fr-CA" href="https://dossiernbrunswick.ca/projets-de-loi">
-<link rel="alternate" hreflang="en-CA" href="https://dossiernbrunswick.ca/en/projets-de-loi">
-<link rel="alternate" hreflang="x-default" href="https://dossiernbrunswick.ca/projets-de-loi">
+<title>Projets de loi des Territoires du Nord-Ouest — DossierNWT</title>
+<meta name="description" content="Les projets de loi de l’Assemblée législative des Territoires du Nord-Ouest, avec leur étape réelle et la date de chaque lecture et le lien vers le texte officiel.">
+<link rel="canonical" href="https://dossiernwt.ca/projets-de-loi">
+<link rel="alternate" hreflang="fr-CA" href="https://dossiernwt.ca/projets-de-loi">
+<link rel="alternate" hreflang="en-CA" href="https://dossiernwt.ca/en/bills">
+<link rel="alternate" hreflang="x-default" href="https://dossiernwt.ca/projets-de-loi">
 <!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
      21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#0E4FC1">
 
 <!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DossierNBrunswick">
+<meta property="og:site_name" content="DossierNWT">
 <meta property="og:locale" content="fr_CA">
-<meta property="og:title" content="Projets de loi du Nouveau-Brunswick — DossierNBrunswick">
-<meta property="og:description" content="Les projets de loi de l'Assemblée législative du Nouveau-Brunswick, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.">
-<meta property="og:url" content="https://dossiernbrunswick.ca/projets-de-loi">
-<meta property="og:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta property="og:title" content="Projets de loi des Territoires du Nord-Ouest — DossierNWT">
+<meta property="og:description" content="Les projets de loi de l’Assemblée législative des Territoires du Nord-Ouest, avec leur étape réelle et la date de chaque lecture et le lien vers le texte officiel.">
+<meta property="og:url" content="https://dossiernwt.ca/projets-de-loi">
+<meta property="og:image" content="https://dossiernwt.ca/dossiernwt-partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DossierNBrunswick — veille citoyenne de l'Assemblée législative du Nouveau-Brunswick">
+<meta property="og:image:alt" content="DossierNWT — veille citoyenne de l’Assemblée législative des Territoires du Nord-Ouest">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Projets de loi du Nouveau-Brunswick — DossierNBrunswick">
-<meta name="twitter:description" content="Les projets de loi de l'Assemblée législative du Nouveau-Brunswick, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.">
-<meta name="twitter:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta name="twitter:title" content="Projets de loi des Territoires du Nord-Ouest — DossierNWT">
+<meta name="twitter:description" content="Les projets de loi de l’Assemblée législative des Territoires du Nord-Ouest, avec leur étape réelle et la date de chaque lecture et le lien vers le texte officiel.">
+<meta name="twitter:image" content="https://dossiernwt.ca/dossiernwt-partage.png">
 
-<link rel="icon" type="image/svg+xml" href="/commun/nb.svg">
+<link rel="icon" type="image/svg+xml" href="/commun/nt.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="/commun/nb-48.png">
-<link rel="icon" type="image/png" sizes="512x512" href="/commun/nb-512.png">
-<link rel="apple-touch-icon" href="/commun/nb-512.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/commun/nt-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/commun/nt-512.png">
+<link rel="apple-touch-icon" href="/commun/nt-512.png">
 
 <!-- Données structurées (aide Google à comprendre le site) -->
 <script type="application/ld+json">
@@ -89,21 +74,21 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Accueil",
-      "item": "https://dossiernbrunswick.ca/"
+      "item": "https://dossiernwt.ca/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Projets de loi",
-      "item": "https://dossiernbrunswick.ca/projets-de-loi"
+      "item": "https://dossiernwt.ca/projets-de-loi"
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/commun/dq.css">
-<!-- Le design du Nouveau-Brunswick, posé par-dessus dq.css. Il apporte ses polices (Barlow,
-     servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
-<link rel="stylesheet" href="/commun/nb.css">
+<!-- Le design des Territoires du Nord-Ouest (nt.css), posé par-dessus dq.css. Il apporte ses polices
+     (Barlow, servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
+<link rel="stylesheet" href="/commun/nt.css">
 </head>
 <body data-page="projets" data-donnees="bills,deputesRaw,stats">
 <a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Aller au contenu</a>
@@ -112,8 +97,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierNWT — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierNWT — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -128,7 +113,7 @@
            (Pas de balise écrite en toutes lettres dans ce commentaire : elle
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
-      <div class="brand-title">Dossier<span class="brand-blue">NBrunswick</span></div>
+      <div class="brand-title">Dossier<span class="brand-blue">NWT</span></div>
       <p>Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
@@ -151,8 +136,7 @@
         <span data-i18n="nav.villes">Villes</span>
       </summary>
       <ul>
-        <!-- Les volets de ville (N.-B.) : Fredericton depuis le 19 nov. 2026. Barre oblique finale obligatoire. -->
-        <li><a href="/fredericton/">Fredericton</a></li>
+        <!-- Territoires du Nord-Ouest : aucun volet de ville pour l'instant. -->
         <li class="villes-rtv"><a id="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a></li>
       </ul>
     </details>
@@ -176,11 +160,7 @@
     <a class="active" aria-current="page" href="/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Projets de loi</span></a>
     <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
          loi, et /votes reste lié du pied de page et de la page des projets. -->
-    <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
-         législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
-    <a href="/nouvelles-lois" data-view="nouvelles-lois"><span class="n">04</span><span data-i18n="nav.nouvelleslois">Loi +</span></a>
-    <a href="/archives" data-view="archives"><span class="n">05</span><span data-i18n="nav.archives">Archives</span></a>
-    <a href="/lexique" data-view="lexique"><span class="n">06</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a href="/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Lexique</span></a>
     <a href="/mon-dossier" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -254,24 +234,12 @@ function goToFederal(evt){
     <!-- Hero de vue (refonte brutaliste) -->
     <div class="view-hero">
       <h1 class="hero-h1 hero-h1-md">
-        <span class="hero-sujet" data-i18n="sujet.projets">Projets de loi du Nouveau-Brunswick</span>
+        <span class="hero-sujet" data-i18n="sujet.projets">Projets de loi des Territoires du Nord-Ouest</span>
         <span data-i18n="projhero.l1">Projets de loi,</span>
         <span class="hero-outline" data-i18n="projhero.l2">traduits en clair.</span>
       </h1>
-      <p class="view-hero-sub" data-i18n="projhero.sub">Chaque projet avec son étape réelle et la date de chaque lecture. <b>Le texte intégral reste toujours à un clic, sur legnb.ca.</b></p>
+      <p class="view-hero-sub" data-i18n="projhero.vide">Les projets de loi paraîtront ici dès que le site pourra les relever. <b>D’ici là, voici les étapes que suit un projet.</b></p>
 
-      <!-- Recherche façon maquette + 4 filtres rapides (actif = noir/jaune) -->
-      <div class="projets-controls">
-        <div class="brutal-search">
-          <span class="bs-icon" aria-hidden="true">🔍</span>
-          <input type="text" id="searchBills" data-i18n-placeholder="ph.searchBills" placeholder="Numéro, titre ou mot-clé…">
-        </div>
-        <!-- Tri par activité. La logique existait déjà (toggleBillsSort) mais
-             AUCUN bouton ne la déclenchait : la liste était figée sur « activité
-             la plus récente » sans que personne puisse en sortir. -->
-        <button class="sort-toggle" id="sortToggle" onclick="toggleBillsSort()">↓ Activité récente</button>
-        <div class="quick-filters" id="billsQuickFilters"></div>
-      </div>
     </div>
 
     <!-- Bande légende : le chemin d'un projet (les 3 étapes RÉELLES du site) -->
@@ -287,127 +255,12 @@ function goToFederal(evt){
     </div>
     <!-- Les votes nominaux sont dans chaque carte (« Qui a voté… ») ; la liste complète, motions
          comprises, reste sur /votes (30 oct. 2026). -->
-    <p class="archives-note" id="lienTousVotes"><a href="/votes" data-i18n="projets.tousvotes">Tous les votes nominaux, motions comprises →</a></p>
 
     <!-- Titre de résultats (change avec le filtre actif) -->
-    <div class="section-head min-group-head" id="billsResultHead">
-      <div><h2 id="billsResultTitle">Tous les projets</h2></div>
-      <span class="head-note" id="billsResultNote"></span>
-    </div>
 
     <div id="billsList"></div>
     <div class="prerendu" data-prerendu="bills">
-      <ul aria-label="Projets de loi">
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/19-61-3">Projet de loi n° 19</a></b> — Loi supplémentaire de 2026-2027 (1) portant affectation de crédits</span> <span class="enbref-tag">En bref · </span>Le gouvernement débloquerait 285 000 000 $ de plus pour 2026-2027, surtout pour le Développement social et la Santé, pour des dépenses imprévues. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/18-61-3">Projet de loi n° 18</a></b> — Loi modifiant la Loi sur le financement de l’activité politique</span> <span class="enbref-tag">En bref · </span>Les particuliers vivant au Nouveau-Brunswick pourraient seuls contribuer aux partis et le plafond annuel de dons passerait de 3 000 $ à 3 500 $ en 2027, puis à 4 000 $ en 2030. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/17-61-3">Projet de loi n° 17</a></b> — Loi concernant la Loi sur l’organisation judiciaire et la Loi sur la Cour des successions</span> <span class="enbref-tag">En bref · </span>Les registraires adjoints et greffiers des tribunaux seraient désormais nommés selon la Loi sur la Fonction publique plutôt que par le lieutenant-gouverneur en conseil. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/15-61-3">Projet de loi n° 15</a></b> — Loi modifiant la Loi sur l’électricité</span> <span class="enbref-tag">En bref · </span>Les distributeurs d’électricité devraient obtenir une approbation avant de signer un contrat avec un centre de données, sans hausse de coûts pour les clients actuels. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/14-61-3">Projet de loi n° 14</a></b> — Loi concernant les mesures de réforme de l’impôt foncier</span> <span class="enbref-tag">En bref · </span>Les propriétaires du Nouveau-Brunswick verraient de nouvelles règles d’évaluation, une taxe possible sur les logements vacants et un crédit d’impôt résidentiel dès 2027. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/13-61-3">Projet de loi n° 13</a></b> — Loi modifiant la Loi sur l’Université de Moncton</span> <span class="enbref-tag">En bref · </span>Les campus de Moncton, Edmundston et Shippagan de l’Université de Moncton auraient des programmes d’études précis, approuvés par le Sénat académique et le Conseil des gouverneurs. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/11-61-3">Projet de loi n° 11</a></b> — Loi sur les permis visant les services de traitement des dépendances</span> <span class="enbref-tag">En bref · </span>Les centres de traitement des dépendances avec hébergement devraient obtenir un permis et vérifier les antécédents judiciaires de leur personnel. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/10-61-3">Projet de loi n° 10</a></b> — Loi modifiant la Loi sur l’éducation</span> <span class="enbref-tag">En bref · </span>Les élèves des écoles anglophones pourraient suivre un parcours d’immersion en français dès la 1re ou la 6e année, avec possibilité d’exception demandée par un parent. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/9-61-3">Projet de loi n° 9</a></b> — Loi modifiant la Loi sur l’électricité</span> <span class="enbref-tag">En bref · </span>Énergie NB créerait un compte spécial pour suivre les coûts d’un possible projet nucléaire à Point Lepreau, inclus dans les tarifs dès le 1er avril 2030. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/8-61-3">Projet de loi n° 8</a></b> — Loi modifiant la Loi sur la réglementation des jeux</span> <span class="enbref-tag">En bref · </span>La Société des jeux pourrait confier à un organisme l’exploitation de loteries de casino en ligne et en direct au Nouveau-Brunswick. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/7-61-3">Projet de loi n° 7</a></b> — Loi modifiant la Loi sur les licences de brocanteurs</span> <span class="enbref-tag">En bref · </span>Les brocanteurs devraient obtenir des licences pour le fil de cuivre, vérifier l’identité des vendeurs et installer des caméras conservant les images 30 jours. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/6-61-3">Projet de loi n° 6</a></b> — Loi modifiant la Loi sur les normes d’emploi</span> <span class="enbref-tag">En bref · </span>Les employeurs et recruteurs de travailleurs étrangers devraient s’inscrire dès avril 2028 et ne pourraient plus leur facturer de frais ni garder leurs documents. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/5-61-3">Projet de loi n° 5</a></b> — Loi sur les accords de non-divulgation</span> <span class="enbref-tag">En bref · </span>Les personnes signant une entente de non-divulgation après harcèlement ou violence sexuelle auraient droit à un délai de réflexion de 30 jours et à des protections précises. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/4-61-3">Projet de loi n° 4</a></b> — Loi modifiant la Loi sur la Cour provinciale</span> <span class="enbref-tag">En bref · </span>Le juge en chef, plutôt que le lieutenant-gouverneur en conseil, nommerait certains juges de la Cour provinciale. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/3-61-3">Projet de loi n° 3</a></b> — Loi concernant le défenseur des enfants, des jeunes, des aînés et de la santé mentale</span> <span class="enbref-tag">En bref · </span>Le Bureau du défenseur des enfants, des jeunes et des aînés deviendrait aussi responsable de la santé mentale et des jeunes adultes de 19 à 26 ans, dès le 1er janvier 2027. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/2-61-3">Projet de loi n° 2</a></b> — Loi modifiant la Loi sur le recouvrement des dommages-intérêts et des coûts des soins de santé imputables aux opioïdes</span> <span class="enbref-tag">En bref · </span>Le Canada pourrait aussi poursuivre les fabricants d’opioïdes pour récupérer les coûts de soins de santé, comme le fait déjà le Nouveau-Brunswick. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/20-61-3">Projet de loi n° 20</a></b> — Loi modifiant la Loi de la taxe sur l’essence et les carburants</span> <span class="enbref-tag">En bref · </span>Les automobilistes du Nouveau-Brunswick verraient la taxe sur l’essence et le diesel suspendue trois mois, puis tant que le pétrole dépasserait un seuil fixé par règlement. <span class="pr-meta">· Rejeté le 2026-12-10</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/21-61-3">Projet de loi n° 21</a></b> — Loi sur la responsabilisation en matière de dépenses publiques</span> <span class="enbref-tag">En bref · </span>Le ministre des Finances devrait déposer un plan pour revenir à l’équilibre budgétaire et limiter la croissance des dépenses selon la population et l’inflation dès 2027-2028. <span class="pr-meta">· Déposé le 2026-12-08</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/16-61-3">Projet de loi n° 16</a></b> — Loi sur la responsabilisation en matière d’accessibilité financière</span> <span class="enbref-tag">En bref · </span>Le ministre des Finances devrait publier le coût réel de toute hausse de taxe ou de droit pour les ménages et petites entreprises avant qu’elle ne s’applique. <span class="pr-meta">· Rejeté le 2026-12-03</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/12-61-3">Projet de loi n° 12</a></b> — Loi concernant les jeunes, les marchés numériques et l’utilisation de la technologie</span> <span class="enbref-tag">En bref · </span>Les jeunes de moins de 16 ans sur des plateformes comme Instagram seraient protégés contre les pratiques déloyales, avec des amendes pouvant atteindre 5 000 000 $. <span class="pr-meta">· Déposé le 2026-11-03</span></li>
-        <li><b><a href="/projets-de-loi/1-61-3">Projet de loi n° 1</a></b> — Loi perpétuant un droit traditionnel spécifique <span class="pr-meta">· Déposé le 2026-10-20</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/51-61-2">Projet de loi n° 51</a></b> — Loi relative à l’Association des agents immobiliers du Nouveau-Brunswick</span> <span class="enbref-tag">En bref · </span>L’Association des agents immobiliers du Nouveau-Brunswick pourrait réglementer la profession et imposer des amendes allant jusqu’à 100 000 $. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/50-61-2">Projet de loi n° 50</a></b> — Loi concernant l’application des textes législatifs des Premières Nations et la poursuite des infractions qui y sont prévues</span> <span class="enbref-tag">En bref · </span>Les Premières Nations pourraient faire appliquer leurs propres textes législatifs comme des lois provinciales et garder les amendes perçues pour les infractions. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/49-61-2">Projet de loi n° 49</a></b> — Loi concernant la réforme du régime d’impôt foncier</span> <span class="enbref-tag">En bref · </span>Les propriétaires et municipalités verraient leurs avis fonciers, délais, taux d’imposition et dégrèvements revus, avec des allocations jusqu’à 400 $. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><b><a href="/projets-de-loi/48-61-2">Projet de loi n° 48</a></b> — Loi sur les emprunts de 2026 <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/47-61-2">Projet de loi n° 47</a></b> — Loi concernant le défenseur des consommateurs du secteur énergétique</span> <span class="enbref-tag">En bref · </span>Un défenseur des consommateurs d’énergie remplacerait l’intervenant public et la Commission pourrait ordonner des remboursements aux clients d’Énergie NB. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/46-61-2">Projet de loi n° 46</a></b> — Loi sur le défenseur des consommateurs du secteur énergétique</span> <span class="enbref-tag">En bref · </span>Un Bureau du défenseur des consommateurs d’énergie serait créé à Saint John pour représenter les usagers d’électricité, de gaz et de pétrole devant la Commission de l’énergie. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/45-61-2">Projet de loi n° 45</a></b> — Loi sur les ressources minérales</span> <span class="enbref-tag">En bref · </span>Les prospecteurs et entreprises minières devraient obtenir un permis dès 19 ans et respecter un nouveau cadre pour explorer et exploiter les minéraux au Nouveau-Brunswick. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/44-61-2">Projet de loi n° 44</a></b> — Loi modifiant la Loi sur l’inscription des lobbyistes</span> <span class="enbref-tag">En bref · </span>Les lobbyistes devraient s’inscrire avant d’agir et déclarer chaque mois leurs activités, sous la surveillance d’un commissaire qui pourrait enquêter et imposer des pénalités. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/43-61-2">Projet de loi n° 43</a></b> — Loi modifiant la Loi sur la voirie</span> <span class="enbref-tag">En bref · </span>Les propriétaires de panneaux publicitaires près des routes provinciales devraient obtenir un permis et respecter les ordres du ministre, sous peine d’amendes doublées. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/42-61-2">Projet de loi n° 42</a></b> — Loi concernant la communication de renseignements aux organismes de réglementation professionnelle</span> <span class="enbref-tag">En bref · </span>Les ordres professionnels créés par une loi privée pourraient recevoir des renseignements confidentiels sans consentement pour enquêter sur un membre. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/41-61-2">Projet de loi n° 41</a></b> — Loi modifiant la Loi sur la gouvernance locale</span> <span class="enbref-tag">En bref · </span>Les municipalités du Nouveau-Brunswick pourraient construire et exploiter des installations d’énergie propre, sans la distribuer aux résidents. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/40-61-2">Projet de loi n° 40</a></b> — Loi concernant la qualité des soins de santé et la sécurité des patients</span> <span class="enbref-tag">En bref · </span>Les patients du Nouveau-Brunswick seraient avisés rapidement d’un incident préjudiciable et les organismes de santé devraient produire un rapport annuel sur la qualité des soins. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/39-61-2">Projet de loi n° 39</a></b> — Loi concernant la Loi de l’impôt sur le revenu du Nouveau-Brunswick et la Loi sur le crédit d’impôt pour les investisseurs dans les petites entreprises</span> <span class="enbref-tag">En bref · </span>Les investisseurs en petites entreprises pourraient investir jusqu’à 1 000 000 $ par an dans un secteur stratégique avec de nouvelles débentures admissibles. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/38-61-2">Projet de loi n° 38</a></b> — Loi de 2026-2027 portant affectation de crédits</span> <span class="enbref-tag">En bref · </span>Le gouvernement du Nouveau-Brunswick pourrait dépenser jusqu’à 14 544 369 000 $ en 2026-2027 dont environ 4,8 milliards pour la Santé. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/37-61-2">Projet de loi n° 37</a></b> — Loi supplémentaire de 2024-2025 (2) portant affectation de crédits</span> <span class="enbref-tag">En bref · </span>Le gouvernement du Nouveau-Brunswick puiserait 121 503 446,55 $ dans le Fonds consolidé pour couvrir des dépenses supplémentaires de 2024-2025, surtout en santé. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/36-61-2">Projet de loi n° 36</a></b> — Loi modifiant la Loi sur les véhicules à moteur</span> <span class="enbref-tag">En bref · </span>Les agents de police et de la GRC deviendraient automatiquement commissaires à la prestation des serments pour certaines démarches sur les véhicules à moteur. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/35-61-2">Projet de loi n° 35</a></b> — Loi modifiant la Loi sur la Cour des successions</span> <span class="enbref-tag">En bref · </span>Les successions au Nouveau-Brunswick paieraient un impôt fixé à 200 $ jusqu’à 20 000 $ puis davantage par tranche au-delà de ce montant. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/34-61-2">Projet de loi n° 34</a></b> — Loi concernant la Loi sur la voirie et la Loi sur les licences de brocanteurs</span> <span class="enbref-tag">En bref · </span>Les véhicules liés à une infraction routière et ceux vendus par des brocanteurs devraient être identifiés par numéro d’identification et numéro de plaque. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/33-61-2">Projet de loi n° 33</a></b> — Loi concernant la Loi sur l’apprentissage et la certification professionnelle</span> <span class="enbref-tag">En bref · </span>Les apprentis certifiés ailleurs au Canada pourraient s’inscrire gratuitement au Nouveau-Brunswick dès 2026, avec des amendes en cas de non-respect des règles. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/32-61-2">Projet de loi n° 32</a></b> — Loi modifiant la Loi sur l’organisation judiciaire</span> <span class="enbref-tag">En bref · </span>Les adjudicateurs du Nouveau-Brunswick devraient obligatoirement prendre leur retraite à 75 ans. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/31-61-2">Projet de loi n° 31</a></b> — Loi sur le processus relatif au traitement des plaintes contre les juges à la Cour provinciale et les adjudicateurs</span> <span class="enbref-tag">En bref · </span>Les plaintes contre les juges de la Cour provinciale et les adjudicateurs suivraient un nouveau processus d’examen pouvant mener à une suspension ou une révocation. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/30-61-2">Projet de loi n° 30</a></b> — Loi concernant la Loi sur la Cour des successions et la Loi sur le curateur public</span> <span class="enbref-tag">En bref · </span>Les successions de 25 000 $ ou moins pourraient être réglées plus simplement, contre 3 000 $ aujourd’hui et le curateur public pourrait accepter une copie certifiée du testament. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/29-61-2">Projet de loi n° 29</a></b> — Loi sur la compétence des tribunaux et la transmission des instances</span> <span class="enbref-tag">En bref · </span>Les tribunaux du Nouveau-Brunswick auraient des règles claires pour juger une cause et pourraient la transférer à un tribunal d’une autre province. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/28-61-2">Projet de loi n° 28</a></b> — Loi sur l’exécution des jugements canadiens</span> <span class="enbref-tag">En bref · </span>Les tribunaux et organismes du Nouveau-Brunswick pourraient enregistrer et exécuter des jugements civils et ordonnances de protection rendus ailleurs au Canada. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/27-61-2">Projet de loi n° 27</a></b> — Loi modifiant la Loi sur la prescription</span> <span class="enbref-tag">En bref · </span>Les victimes d’agression sexuelle ou de violence dans une relation de confiance pourraient poursuivre sans délai de prescription, même pour des faits anciens. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/26-61-2">Projet de loi n° 26</a></b> — Loi modifiant la Loi sur les normes d’emploi</span> <span class="enbref-tag">En bref · </span>Les salariés en poste depuis plus de 90 jours pourraient prendre jusqu’à 27 semaines de congé sans solde pour maladie ou blessure longue durée et retrouver leur poste au retour. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/25-61-2">Projet de loi n° 25</a></b> — Loi modifiant la Loi sur les sages-femmes</span> <span class="enbref-tag">En bref · </span>Les étudiantes sages-femmes auraient un statut officiel et les employeurs devraient vérifier chaque année le permis des sages-femmes et étudiantes. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/24-61-2">Projet de loi n° 24</a></b> — Loi sur la transparence salariale</span> <span class="enbref-tag">En bref · </span>Les employeurs devraient afficher les salaires dans leurs offres d’emploi et les entreprises de 50 salariés ou plus devraient produire un rapport annuel sur l’équité salariale. <span class="pr-meta">· Sanctionné le 2026-06-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/23-61-2">Projet de loi n° 23</a></b> — Loi concernant le droit à un environnement sain</span> <span class="enbref-tag">En bref · </span>Les résidents du Nouveau-Brunswick obtiendraient le droit à un environnement sain et pourraient contester en cour les décisions nuisibles sous un nouveau commissaire. <span class="pr-meta">· Rejeté le 2026-03-26</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/22-61-2">Projet de loi n° 22</a></b> — Loi supplémentaire de 2025-2026 (1) portant affectation de crédits</span> <span class="enbref-tag">En bref · </span>Le gouvernement du Nouveau-Brunswick dépenserait 465 000 000 $ de plus en 2025-2026, surtout pour la Santé et le Développement social. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/21-61-2">Projet de loi n° 21</a></b> — Loi modifiant la Loi sur le bien-être des enfants et des jeunes</span> <span class="enbref-tag">En bref · </span>Le ministre du Développement social pourrait conclure des accords avec un parent pour protéger un enfant sans le lui retirer, validés depuis le 26 janvier 2024. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><b><a href="/projets-de-loi/20-61-2">Projet de loi n° 20</a></b> — Loi modifiant la Loi concernant certains parcs et certaines rues dans la cité de Fredericton <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/19-61-2">Projet de loi n° 19</a></b> — Loi relative à l’Association des ergothérapeutes du Nouveau-Brunswick</span> <span class="enbref-tag">En bref · </span>L’Association des ergothérapeutes du N.-B. réglementerait la profession, délivrerait les permis et traiterait les plaintes contre ses membres. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/18-61-2">Projet de loi n° 18</a></b> — Loi sur le projet d’atteinte de durée de vie utile de la centrale de Mactaquac</span> <span class="enbref-tag">En bref · </span>Le projet de réfection de la centrale de Mactaquac aurait des règles spéciales, avec moins de garanties exigées des entrepreneurs et une retenue de garantie réduite à 5 %. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/17-61-2">Projet de loi n° 17</a></b> — Loi modifiant la Loi sur les véhicules à moteur</span> <span class="enbref-tag">En bref · </span>Les automobilistes du Nouveau-Brunswick recevraient leur certificat d’immatriculation en papier ou imprimable à la maison et n’auraient plus de vignette sur leur plaque. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/16-61-2">Projet de loi n° 16</a></b> — Loi modifiant la Loi sur la réglementation des alcools</span> <span class="enbref-tag">En bref · </span>Les petits brasseurs et distillateurs pourraient vendre dans les marchés des fermiers et il faudrait 19 ans pour obtenir une licence d’alcool. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/15-61-2">Projet de loi n° 15</a></b> — Loi concernant les prestations de pension</span> <span class="enbref-tag">En bref · </span>Les anciens participants à faible pension pourraient recevoir une somme forfaitaire et les non-résidents du Canada pourraient retirer la valeur de leur pension différée. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/14-61-2">Projet de loi n° 14</a></b> — Loi sur le libre-échange au Canada</span> <span class="enbref-tag">En bref · </span>Les biens, services et travailleurs certifiés ailleurs au Canada seraient reconnus comme conformes aux règles du Nouveau-Brunswick. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/13-61-2">Projet de loi n° 13</a></b> — Loi modifiant la Loi sur les testaments</span> <span class="enbref-tag">En bref · </span>Les jeunes de 16 ans pourraient faire un testament valide et le divorce annulerait automatiquement les legs prévus pour l’ex-conjoint, sauf indication contraire. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/12-61-2">Projet de loi n° 12</a></b> — Loi modifiant la Loi sur les commissaires à la prestation des serments</span> <span class="enbref-tag">En bref · </span>Les titulaires d’un permis de travail valide pourraient désormais devenir commissaires à la prestation des serments au Nouveau-Brunswick. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/11-61-2">Projet de loi n° 11</a></b> — Loi modifiant la Loi sur la statistique</span> <span class="enbref-tag">En bref · </span>Le ministre, plutôt que le lieutenant-gouverneur en conseil, désignerait désormais le directeur de l’Agence de la statistique du Nouveau-Brunswick. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/10-61-2">Projet de loi n° 10</a></b> — Loi modifiant la Loi sur la réglementation des jeux</span> <span class="enbref-tag">En bref · </span>Les organismes religieux ou de bienfaisance suivraient des règles précises pour leur licence de loterie et devraient utiliser les recettes nettes dans la province. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/9-61-2">Projet de loi n° 9</a></b> — Loi concernant la Loi sur le service d’urgence 911</span> <span class="enbref-tag">En bref · </span>Le service 911 serait mieux encadré, avec des normes fixées par le ministre, un partage obligatoire de renseignements et un rapport annuel public sur son rendement. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/8-61-2">Projet de loi n° 8</a></b> — Loi modifiant la Loi créant l’Ordre du Nouveau-Brunswick</span> <span class="enbref-tag">En bref · </span>Le conseil de l’Ordre du Nouveau-Brunswick passerait de cinq à dix membres nommés et pourrait révoquer un membre pour motif valable. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/7-61-2">Projet de loi n° 7</a></b> — Loi concernant la Loi sur les services à la petite enfance</span> <span class="enbref-tag">En bref · </span>Les garderies verraient leur permis durer jusqu’à trois ans au lieu d’un an et la limite d’âge passerait de dix à treize ans dès le 30 juin 2026. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/6-61-2">Projet de loi n° 6</a></b> — Loi modifiant la Loi sur l’Université du Nouveau-Brunswick</span> <span class="enbref-tag">En bref · </span>L’Université du Nouveau-Brunswick obtiendrait un nouveau poste de provost et plus de sièges pour les bibliothécaires et les chargés de cours au Sénat et au Conseil. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><b><a href="/projets-de-loi/5-61-2">Projet de loi n° 5</a></b> — Loi modifiant la Loi constituant Opportunités Nouveau-Brunswick <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/4-61-2">Projet de loi n° 4</a></b> — Loi concernant la Loi sur la Commission d’appel du secteur agricole et la Loi sur les abeilles</span> <span class="enbref-tag">En bref · </span>Les apiculteurs pourraient porter en appel leurs décisions contestées devant la Commission d’appel du secteur agricole plutôt qu’auprès du ministre. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/3-61-2">Projet de loi n° 3</a></b> — Loi modifiant la Loi sur les valeurs mobilières</span> <span class="enbref-tag">En bref · </span>Les règles sur les valeurs mobilières changeraient : plus de pouvoirs pour le directeur général, amendes jusqu’à 5 000 000 $ et meilleure protection des dénonciateurs. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/2-61-2">Projet de loi n° 2</a></b> — Loi modifiant la Loi sur la santé publique</span> <span class="enbref-tag">En bref · </span>La province créerait un poste de médecin-hygiéniste en chef adjoint et limiterait le mandat du médecin-hygiéniste en chef à sept ans, renouvelable jusqu’à dix ans. <span class="pr-meta">· Sanctionné le 2025-12-12</span></li>
-        <li><b><a href="/projets-de-loi/1-61-2">Projet de loi n° 1</a></b> — Loi perpétuant un droit traditionnel spécifique <span class="pr-meta">· Mort au Feuilleton à la fin de la session 2, dernière activité le 2025-10-21</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/36-61-1">Projet de loi n° 36</a></b> — Loi sur l’ostéopathie</span> <span class="enbref-tag">En bref · </span>Les ostéopathes du Nouveau-Brunswick devraient s’inscrire à un nouvel ordre professionnel qui les encadrerait, avec des amendes jusqu’à 10 200 $ pour exercice illégal. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/35-61-1">Projet de loi n° 35</a></b> — Loi sur le statut de l’artiste</span> <span class="enbref-tag">En bref · </span>Les artistes du Nouveau-Brunswick pourraient obtenir un statut professionnel et les organismes publics devraient signer un contrat écrit avec eux dès le 1er avril 2027 <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/34-61-1">Projet de loi n° 34</a></b> — Loi sur la massothérapie</span> <span class="enbref-tag">En bref · </span>Les massothérapeutes du Nouveau-Brunswick devraient s’inscrire à un registre et avoir une assurance pour exercer, sous peine d’amendes allant jusqu’à 10 200 $. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/33-61-1">Projet de loi n° 33</a></b> — Loi modifiant la Loi sur le financement communautaire</span> <span class="enbref-tag">En bref · </span>Les communautés du Nouveau-Brunswick recevraient un financement calculé sur une moyenne de quatre ans et un nouveau fonds pour renouveler leurs infrastructures. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/32-61-1">Projet de loi n° 32</a></b> — Loi supplémentaire de 2023-2024 (1) portant affectation de crédits</span> <span class="enbref-tag">En bref · </span>Le gouvernement du Nouveau-Brunswick prélèverait 140 614 162,15 $ de plus sur le Fonds consolidé pour 2023-2024, dont 89 824 094,17 $ pour la Santé. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/31-61-1">Projet de loi n° 31</a></b> — Loi de 2025-2026 portant affectation de crédits</span> <span class="enbref-tag">En bref · </span>Le gouvernement du Nouveau-Brunswick pourrait prélever jusqu’à 13 308 622 000 $ pour financer ses ministères et organismes de 2025 à 2026. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/30-61-1">Projet de loi n° 30</a></b> — Loi sur les emprunts de 2025</span> <span class="enbref-tag">En bref · </span>Le gouvernement du Nouveau-Brunswick pourrait emprunter jusqu’à 1 500 000 000 $ en 2025 pour les services publics et les dettes de la province. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/29-61-1">Projet de loi n° 29</a></b> — Loi modifiant la Loi sur le Conseil exécutif</span> <span class="enbref-tag">En bref · </span>Le ministère des Ressources naturelles et de l’Énergie serait séparé en deux ministères distincts, avec effet rétroactif au 1er avril 2025. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/28-61-1">Projet de loi n° 28</a></b> — Loi modifiant la Loi sur les actes d’intrusion</span> <span class="enbref-tag">En bref · </span>La définition de « terre forestière » changerait dans la Loi sur les actes d’intrusion, précisant ce qui est inclus et exclu pour les propriétaires et le public. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/27-61-1">Projet de loi n° 27</a></b> — Loi modifiant la Loi sur la Cour provinciale</span> <span class="enbref-tag">En bref · </span>Les juges retraités de la Cour provinciale pourraient siéger jusqu’à 80 ans et devraient fournir un certificat médical chaque année passé 75 ans. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/26-61-1">Projet de loi n° 26</a></b> — Loi modifiant la Loi sur la Commission des courses attelées des provinces de l’Atlantique</span> <span class="enbref-tag">En bref · </span>La Commission des courses attelées des provinces de l’Atlantique serait renommée « provinces maritimes » et passerait de huit à six membres. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/25-61-1">Projet de loi n° 25</a></b> — Loi concernant les fonctionnaires de justice</span> <span class="enbref-tag">En bref · </span>Les agents d’audience et juges de paix en chef seraient renommés adjudicateurs et juges de paix principaux dans les lois du Nouveau-Brunswick. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/24-61-1">Projet de loi n° 24</a></b> — Loi modifiant la Loi sur la santé mentale</span> <span class="enbref-tag">En bref · </span>Les malades mentaux au Nouveau-Brunswick auraient de nouvelles règles sur le consentement, la garde et les plans de soins, avec un service de défenseurs créé pour les aider. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/23-61-1">Projet de loi n° 23</a></b> — Loi concernant la Loi sur la surveillance pharmaceutique</span> <span class="enbref-tag">En bref · </span>Les prescripteurs devraient consulter le profil du patient avant de prescrire des médicaments contrôlés et transmettre les ordonnances par voie électronique. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/22-61-1">Projet de loi n° 22</a></b> — Loi concernant les mesures favorisant l’abordabilité à l’impôt foncier</span> <span class="enbref-tag">En bref · </span>Les propriétaires de résidences admissibles verraient leur évaluation foncière plafonnée dès 2025 pour limiter la hausse de l’impôt foncier. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/21-61-1">Projet de loi n° 21</a></b> — Loi modifiant la Loi de l’impôt sur le revenu du Nouveau-Brunswick</span> <span class="enbref-tag">En bref · </span>La loi sur l’impôt du Nouveau-Brunswick serait harmonisée aux règles fédérales sur les frais de garde et les prestations pour enfants, parfois dès 2013. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/20-61-1">Projet de loi n° 20</a></b> — Loi spéciale de 2025 portant affectation de crédits</span> <span class="enbref-tag">En bref · </span>Le gouvernement du Nouveau-Brunswick dépenserait 217 900 000 $ de plus avant le 31 mars 2025, surtout en santé et développement social. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/18-61-1">Projet de loi n° 18</a></b> — Loi modifiant la Loi constituant l’Association des orthophonistes et audiologistes du Nouveau-Brunswick</span> <span class="enbref-tag">En bref · </span>L’Association des orthophonistes et audiologistes deviendrait un ordre professionnel, avec des règles d’assurance, de plaintes et des amendes pouvant atteindre 10 000 $. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/17-61-1">Projet de loi n° 17</a></b> — Loi concernant les bandes de motards hors la loi</span> <span class="enbref-tag">En bref · </span>Les policiers pourraient expulser des bars les personnes jugées liées à des bandes de motards et l’amende pour refus serait doublée. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><b><a href="/projets-de-loi/16-61-1">Projet de loi n° 16</a></b> — Loi modifiant la Loi sur l’organisation judiciaire <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/15-61-1">Projet de loi n° 15</a></b> — Loi concernant la Loi sur la voirie</span> <span class="enbref-tag">En bref · </span>La Loi sur la voirie permettrait des contrats et ventes de terrains sans l’approbation du Cabinet sous certains seuils et créerait une catégorie de chemins non entretenus. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/14-61-1">Projet de loi n° 14</a></b> — Loi modifiant la Loi sur les pratiques d’inscription équitables dans les professions réglementées</span> <span class="enbref-tag">En bref · </span>Les personnes déjà inscrites dans une profession réglementée ailleurs au Canada pourraient exercer plus facilement au Nouveau-Brunswick pendant l’étude de leur demande. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/13-61-1">Projet de loi n° 13</a></b> — Loi concernant la Loi sur l’indemnisation des pompiers et la Loi sur les accidents du travail</span> <span class="enbref-tag">En bref · </span>Les conjoints survivants de pompiers ou travailleurs décédés recevraient 90 % du salaire moyen net dès le 1er juillet 2025. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/12-61-1">Projet de loi n° 12</a></b> — Loi abrogeant la Loi sur la pérennité et le transfert de régimes de pension</span> <span class="enbref-tag">En bref · </span>La Loi sur la pérennité et le transfert de régimes de pension serait abrogée et l’autorité créée pour ce régime perdrait sa désignation. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/11-61-1">Projet de loi n° 11</a></b> — Loi modifiant la Loi sur les véhicules à moteur</span> <span class="enbref-tag">En bref · </span>Les conducteurs sur chemins de forêt pourraient obtenir du ministre une autorisation de 12 mois pour dépasser les limites de taille ou de poids. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/10-61-1">Projet de loi n° 10</a></b> — Loi concernant la sécurité à motocyclette</span> <span class="enbref-tag">En bref · </span>Les motocyclistes seraient obligés de retirer leur casque si un policier le demande et devraient respecter de nouvelles règles de sécurité sur la route. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/9-61-1">Projet de loi n° 9</a></b> — Loi modifiant la Loi sur l’organisation judiciaire</span> <span class="enbref-tag">En bref · </span>La Cour du Banc du Roi compterait un juge en chef et jusqu’à vingt-cinq autres juges dont au moins onze à la Division de la famille. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/8-61-1">Projet de loi n° 8</a></b> — Loi concernant la Loi sur l’attribution de grades universitaires</span> <span class="enbref-tag">En bref · </span>Les établissements d’enseignement du Nouveau-Brunswick devraient obtenir l’autorisation du ministre avant d’attribuer des grades universitaires ou d’ajouter de nouveaux programmes. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/7-61-1">Projet de loi n° 7</a></b> — Loi concernant les soins infirmiers itinérants</span> <span class="enbref-tag">En bref · </span>Le contrat de 2022 entre Vitalité et Canadian Health Labs sur les soins infirmiers itinérants serait annulé sans recours possible. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/6-61-1">Projet de loi n° 6</a></b> — Loi modifiant la Loi sur la réglementation des alcools</span> <span class="enbref-tag">En bref · </span>Les personnes de 19 ans et plus pourraient importer de l’alcool d’autres provinces pour le consommer chez elles ou en train. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/4-61-1">Projet de loi n° 4</a></b> — Loi concernant la fixation des prix des produits pétroliers</span> <span class="enbref-tag">En bref · </span>Les prix des produits pétroliers au Nouveau-Brunswick ne tiendraient plus compte de la majoration liée au coût du carbone. <span class="pr-meta">· Sanctionné le 2025-06-06</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/19-61-1">Projet de loi n° 19</a></b> — Loi concernant le droit à un environnement sain</span> <span class="enbref-tag">En bref · </span>Les gens du Nouveau-Brunswick obtiendraient un droit légal à un environnement sain, surveillé par un nouveau commissaire aux droits environnementaux. <span class="pr-meta">· Mort au Feuilleton à la fin de la session 1, dernière activité le 2025-05-29</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/5-61-1">Projet de loi n° 5</a></b> — Loi supplémentaire de 2024-2025 (1) portant affectation de crédits</span> <span class="enbref-tag">En bref · </span>Le gouvernement du Nouveau-Brunswick autoriserait 327 500 000 $ de dépenses supplémentaires pour 2024-2025, dont 193 000 000 $ pour la Santé. <span class="pr-meta">· Sanctionné le 2024-12-13</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/3-61-1">Projet de loi n° 3</a></b> — Loi modifiant la Loi sur la location de locaux d’habitation</span> <span class="enbref-tag">En bref · </span>Les locataires verraient leur loyer plafonné à 3 % par année dès le 1er février 2025 sauf hausse approuvée jusqu’à 9 % pour rénovations prouvées. <span class="pr-meta">· Sanctionné le 2024-12-13</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/2-61-1">Projet de loi n° 2</a></b> — Loi modifiant la Loi sur le Conseil exécutif</span> <span class="enbref-tag">En bref · </span>La province créerait le ministère des Affaires intergouvernementales et mettrait à jour des titres ministériels, rétroactif au 4 novembre 2024. <span class="pr-meta">· Sanctionné le 2024-12-13</span></li>
-        <li><b><a href="/projets-de-loi/1-61-1">Projet de loi n° 1</a></b> — Loi abrogeant la Loi sur les récipients à boisson <span class="pr-meta">· Mort au Feuilleton à la fin de la session 1, dernière activité le 2024-11-20</span></li>
-      </ul>
-      <p class="pr-note">Les 108 projets de loi, du plus récemment actif au plus ancien. Texte intégral de chacun : <a href="https://www.legnb.ca/" rel="noopener">legnb.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
+      <p class="no-results">Aucun projet de loi ici pour l’instant. Le site de l’Assemblée législative limite les lectures automatiques et on n’a pas encore pu tout relever. Les projets de loi se consultent sur <a href="https://www.ntlegislativeassembly.ca/" rel="noopener">ntlegislativeassembly.ca</a>.</p>
     </div>
 
 
@@ -433,21 +286,15 @@ function goToFederal(evt){
 
   <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
        envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
-       quelqu'un de Bathurst n'y trouvait rien. DossierNBrunswick a maintenant la sienne, avec les
-       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
+       DossierNWT a la sienne, avec douze municipalités et l'état de chacune, relevé le 23 déc. 2026.
        Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
        qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
        /api/represente, qui envoie le tout par courriel. -->
   
 
-  <!-- ARCHIVES (N.-B., Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
-       chacune (projets de loi, votes), dessinées par commun/dq.js (renderArchives) depuis
-       data/archives/index.json. La 61e y entrera seule à l'ouverture de la 62e ; d'ici là, la
-       page le dit. Pas de promesses ni d'anciens ministres, contrairement à DQ. -->
   <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
   
 
-  
 
   <!-- LEXIQUE (fusion : personnes, lexique, apropos) -->
   
@@ -494,9 +341,6 @@ function goToFederal(evt){
     <a href="/" data-i18n="nav.apercu">Aperçu</a>
     <a href="/ministres" data-i18n="nav.ministres">Ministres</a>
     <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
-    <a href="/votes" data-i18n="nav.votes">Votes</a>
-    <a href="/archives" data-i18n="nav.archives">Archives</a>
-    <a href="/nouvelles-lois" data-i18n="fil.nouvelleslois">Nouvelles lois</a>
     <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
     <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>
     <a href="/mon-dossier" data-i18n="nav.mondossier">Mon dossier</a>
@@ -505,11 +349,11 @@ function goToFederal(evt){
     </span>
   </nav>
   <div class="footer-inner">
-  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l'Assemblée législative du Nouveau-Brunswick ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-left-line"><span id="footerLeft">Site non officiel — informations publiées par l’Assemblée législative des Territoires du Nord-Ouest ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
   <span class="footer-right-group">
     <a class="footer-gh" href="/regles" data-i18n="footer.regles">Les règles</a>
     <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
-    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernbrunswick" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernwt" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
   </span>
   </div>
 </footer>

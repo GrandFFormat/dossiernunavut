@@ -1,22 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
-     La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6CZX26581K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-6CZX26581K', { content_group: 'Assemblée' });
-</script>
-<script src="/commun/consentement.js" defer></script>
+<!-- Mesure : Vercel Web Analytics, sans témoin. Pas de Google Analytics. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
@@ -44,12 +29,12 @@
   }catch(e){}
 })();
 </script>
-<title>L'Assemblée du Nouveau-Brunswick en clair — DossierNBrunswick</title>
-<meta name="description" content="Suivez l'Assemblée législative du Nouveau-Brunswick en langage clair : projets de loi et leurs étapes, votes nominatifs de chaque député·e, Conseil exécutif.">
-<link rel="canonical" href="https://dossiernbrunswick.ca/">
-<link rel="alternate" hreflang="fr-CA" href="https://dossiernbrunswick.ca/">
-<link rel="alternate" hreflang="en-CA" href="https://dossiernbrunswick.ca/en/">
-<link rel="alternate" hreflang="x-default" href="https://dossiernbrunswick.ca/">
+<title>L’Assemblée législative des T.N.‑O. en clair — DossierNWT</title>
+<meta name="description" content="Qui siège à l’Assemblée législative des Territoires du Nord-Ouest : les 19 député·e·s, le Conseil exécutif et le vocabulaire parlementaire, en langage clair.">
+<link rel="canonical" href="https://dossiernwt.ca/">
+<link rel="alternate" hreflang="fr-CA" href="https://dossiernwt.ca/">
+<link rel="alternate" hreflang="en-CA" href="https://dossiernwt.ca/en/">
+<link rel="alternate" hreflang="x-default" href="https://dossiernwt.ca/">
 <!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
      21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
 <meta name="robots" content="index, follow">
@@ -57,27 +42,27 @@
 
 <!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DossierNBrunswick">
+<meta property="og:site_name" content="DossierNWT">
 <meta property="og:locale" content="fr_CA">
-<meta property="og:title" content="L'Assemblée du Nouveau-Brunswick en clair — DossierNBrunswick">
-<meta property="og:description" content="Suivez l'Assemblée législative du Nouveau-Brunswick en langage clair : projets de loi et leurs étapes, votes nominatifs de chaque député·e, Conseil exécutif.">
-<meta property="og:url" content="https://dossiernbrunswick.ca/">
-<meta property="og:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta property="og:title" content="L’Assemblée législative des T.N.‑O. en clair — DossierNWT">
+<meta property="og:description" content="Qui siège à l’Assemblée législative des Territoires du Nord-Ouest : les 19 député·e·s, le Conseil exécutif et le vocabulaire parlementaire, en langage clair.">
+<meta property="og:url" content="https://dossiernwt.ca/">
+<meta property="og:image" content="https://dossiernwt.ca/dossiernwt-partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DossierNBrunswick — veille citoyenne de l'Assemblée législative du Nouveau-Brunswick">
+<meta property="og:image:alt" content="DossierNWT — veille citoyenne de l’Assemblée législative des Territoires du Nord-Ouest">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="L'Assemblée du Nouveau-Brunswick en clair — DossierNBrunswick">
-<meta name="twitter:description" content="Suivez l'Assemblée législative du Nouveau-Brunswick en langage clair : projets de loi et leurs étapes, votes nominatifs de chaque député·e, Conseil exécutif.">
-<meta name="twitter:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta name="twitter:title" content="L’Assemblée législative des T.N.‑O. en clair — DossierNWT">
+<meta name="twitter:description" content="Qui siège à l’Assemblée législative des Territoires du Nord-Ouest : les 19 député·e·s, le Conseil exécutif et le vocabulaire parlementaire, en langage clair.">
+<meta name="twitter:image" content="https://dossiernwt.ca/dossiernwt-partage.png">
 
-<link rel="icon" type="image/svg+xml" href="/commun/nb.svg">
+<link rel="icon" type="image/svg+xml" href="/commun/nt.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="/commun/nb-48.png">
-<link rel="icon" type="image/png" sizes="512x512" href="/commun/nb-512.png">
-<link rel="apple-touch-icon" href="/commun/nb-512.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/commun/nt-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/commun/nt-512.png">
+<link rel="apple-touch-icon" href="/commun/nt-512.png">
 
 <!-- Données structurées (aide Google à comprendre le site) -->
 <script type="application/ld+json">
@@ -86,37 +71,37 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://dossiernbrunswick.ca/#site",
-      "name": "DossierNBrunswick",
-      "url": "https://dossiernbrunswick.ca/",
-      "description": "Suivez l'Assemblée législative du Nouveau-Brunswick en langage clair : projets de loi et leurs étapes, votes nominatifs de chaque député·e, Conseil exécutif.",
+      "@id": "https://dossiernwt.ca/#site",
+      "name": "DossierNWT",
+      "url": "https://dossiernwt.ca/",
+      "description": "Qui siège à l’Assemblée législative des Territoires du Nord-Ouest : les 19 député·e·s, le Conseil exécutif et le vocabulaire parlementaire, en langage clair.",
       "inLanguage": "fr-CA",
       "publisher": {
-        "@id": "https://dossiernbrunswick.ca/#organisation"
+        "@id": "https://dossiernwt.ca/#organisation"
       }
     },
     {
       "@type": "Organization",
-      "@id": "https://dossiernbrunswick.ca/#organisation",
-      "name": "DossierNBrunswick",
-      "url": "https://dossiernbrunswick.ca/",
+      "@id": "https://dossiernwt.ca/#organisation",
+      "name": "DossierNWT",
+      "url": "https://dossiernwt.ca/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://dossiernbrunswick.ca/commun/nb-512.png",
+        "url": "https://dossiernwt.ca/commun/nt-512.png",
         "width": 512,
         "height": 512
       },
       "sameAs": [
-        "https://github.com/GrandFFormat/dossiernbrunswick"
+        "https://github.com/GrandFFormat/dossiernwt"
       ]
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/commun/dq.css">
-<!-- Le design du Nouveau-Brunswick, posé par-dessus dq.css. Il apporte ses polices (Barlow,
-     servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
-<link rel="stylesheet" href="/commun/nb.css">
+<!-- Le design des Territoires du Nord-Ouest (nt.css), posé par-dessus dq.css. Il apporte ses polices
+     (Barlow, servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
+<link rel="stylesheet" href="/commun/nt.css">
 </head>
 <body data-page="apercu" data-donnees="newsItems,petitions,apercuBills,deputesRaw,stats">
 <a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Aller au contenu</a>
@@ -125,8 +110,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierNWT — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierNWT — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -141,7 +126,7 @@
            (Pas de balise écrite en toutes lettres dans ce commentaire : elle
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
-      <div class="brand-title">Dossier<span class="brand-blue">NBrunswick</span></div>
+      <div class="brand-title">Dossier<span class="brand-blue">NWT</span></div>
       <p>Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
@@ -164,8 +149,7 @@
         <span data-i18n="nav.villes">Villes</span>
       </summary>
       <ul>
-        <!-- Les volets de ville (N.-B.) : Fredericton depuis le 19 nov. 2026. Barre oblique finale obligatoire. -->
-        <li><a href="/fredericton/">Fredericton</a></li>
+        <!-- Territoires du Nord-Ouest : aucun volet de ville pour l'instant. -->
         <li class="villes-rtv"><a id="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a></li>
       </ul>
     </details>
@@ -189,11 +173,7 @@
     <a href="/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Projets de loi</span></a>
     <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
          loi, et /votes reste lié du pied de page et de la page des projets. -->
-    <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
-         législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
-    <a href="/nouvelles-lois" data-view="nouvelles-lois"><span class="n">04</span><span data-i18n="nav.nouvelleslois">Loi +</span></a>
-    <a href="/archives" data-view="archives"><span class="n">05</span><span data-i18n="nav.archives">Archives</span></a>
-    <a href="/lexique" data-view="lexique"><span class="n">06</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a href="/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Lexique</span></a>
     <a href="/mon-dossier" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -264,53 +244,41 @@ function goToFederal(evt){
   <!-- APERÇU -->
   <section class="view active" id="view-apercu">
 
+    <!-- « Site incomplet » (comme DossierPEI et DossierYukon) : à retirer quand les projets de loi arrivent. -->
+    <div class="info-box" id="avisIncomplet" role="note" data-i18n="apercu.incomplet"><b>Site incomplet pour l’instant.</b> Le site de l’Assemblée législative limite les lectures automatiques. Il a refusé nos lectures et on les a arrêtées. Vous trouverez donc ici les 19 député·e·s et les ministres, tirés du plan officiel de la Chambre, mais pas encore les projets de loi, leurs résumés ni les votes. On a demandé l’accès à l’Assemblée et on attend sa réponse.</div>
     <!-- Hero poster brutaliste : la devise du site devient l'affiche.
          (La ligne du header .brand-text p est masquée en échange.) -->
     <div class="hero-poster">
       <!-- N.-B. : la législature et la session en cours, posées par poserSessionAffiche(). -->
       <p class="hero-session" id="heroSession" hidden></p>
       <h1 class="hero-h1">
-        <span class="hero-sujet" data-i18n="sujet.apercu">L'Assemblée législative du Nouveau-Brunswick en clair</span>
-        <span data-i18n="hero.l1">Qui siège,</span>
-        <span class="hero-outline" data-i18n="hero.l2">qui légifère,</span>
-        <span class="hero-blue" data-i18n="hero.l3">qui vote quoi.</span>
+        <span class="hero-sujet" data-i18n="sujet.apercu">L’Assemblée législative des T.N.‑O. en clair</span>
       </h1>
       <div class="hero-row">
+        <!-- Martin (17 déc. 2026) : « le who sits tu le met dans lautre rectangel pour faire
+             dla place au triangles ». Les trois lignes étaient sous le titre, dans le panneau
+             coloré ; l'emblème du drapeau a maintenant ce coin pour lui seul. -->
+        <p class="hero-devise">
+          <span data-i18n="hero.l1">Qui siège,</span>
+          <span class="hero-outline" data-i18n="hero.l2">qui légifère,</span>
+          <span class="hero-blue" data-i18n="hero.l3">qui vote quoi.</span>
+        </p>
         <div class="hero-manifesto">
-          <p data-i18n="hero.manifesto">L'Assemblée législative du Nouveau-Brunswick, réorganisée <b>par personne</b> et traduite <b>en langage clair</b> — <b>sans jugement ni verdict</b>. Site citoyen indépendant, vraies données publiques.</p>
+          <p data-i18n="hero.manifesto">L’Assemblée législative des Territoires du Nord-Ouest, réorganisée <b>par personne</b> et traduite <b>en langage clair</b> — <b>sans jugement ni verdict</b>. Site citoyen indépendant, vraies données publiques.</p>
         </div>
-        <a class="hero-cta" href="/projets-de-loi" data-i18n="hero.cta">Explorer →</a>
-        <a class="hero-cta hero-cta-ligne" href="/ministres" data-i18n="hero.cta2">Les député·e·s</a>
+        <a class="hero-cta" href="/ministres" data-i18n="hero.cta2">Les député·e·s</a>
+        <a class="hero-cta hero-cta-ligne" href="/lexique" data-i18n="hero.cta3">Le lexique →</a>
       </div>
     </div>
 
     <!-- Bande de stats (vraies données — mêmes ids qu'avant, peuplés par le JS) -->
     <div class="stat-band bleed">
-      <div class="stat-cell"><b id="statMinistres">19</b><span data-i18n="stat.ministres">Ministres au Conseil</span></div>
-      <div class="stat-cell"><b id="statProjets">108</b><span data-i18n="stat.projets">Projets de loi suivis</span></div>
-      <div class="stat-cell"><b id="statVotes">39</b><span data-i18n="stat.votes">Votes nominatifs</span></div>
-    </div>
-
-    <!-- N.-B. (maquette, Martin, 7 nov. 2026) : l'état de l'Assemblée, sous l'affiche. renderTicker()
-         lit .calendar-box .status : la classe reste. -->
-    <div class="calendar-box nb-etat">
-      <div class="status" data-i18n="cal.status">● Assemblée législative du Nouveau-Brunswick</div>
+      <div class="stat-cell"><b id="statMinistres">7</b><span data-i18n="stat.ministres">Ministres au Conseil</span></div>
+      <div class="stat-cell"><b id="statDeputes">19</b><span data-i18n="stat.deputes">Député·e·s à l’Assemblée</span></div>
     </div>
 
     <!-- Les projets signalés (le palmarès « challengés » de DQ, renderChallenged), avec ce qu'il faut
          savoir au N.-B. : pas de pétition en ligne, et les chemins qui ont une valeur officielle. -->
-    <div class="nb-signales" id="band-challenged" hidden>
-    <div class="section-head" id="sec-challenged">
-      <div>
-        <h2 id="challengedTitle">Les projets les plus consultés</h2>
-        <div class="sub" id="challengedSub"></div>
-      </div>
-      <a class="ch-more" id="chMoreBtn" role="button" tabindex="0" onclick="showMoreChallenged()" data-i18n="ch.more" style="display:none;">Voir plus →</a>
-    </div>
-    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">Les pages de projets de loi les plus visitées des 30 derniers jours. Les visites sont comptées sans témoin et rien n'est gardé sur vous. Ce n'est pas une mesure officielle. Tant qu'il y a peu de visites, les projets les plus récemment actifs complètent la liste, marqués « Récent ».</span></p>
-    <div id="challengedList"></div>
-    <p class="nb-agir"><span data-i18n="signales.agir">Pour agir officiellement :</span> <a href="/ministres" data-i18n="signales.depute">écrire à votre député·e</a></p>
-    </div>
 
 
     <!-- N.-B. (Martin, 7 nov. 2026, d'après la maquette) : les projets récents sur la moitié gauche,
@@ -321,82 +289,28 @@ function goToFederal(evt){
     <div class="nb-recents-projets">
     <div class="section-head" id="sec-projets-recents">
       <div>
-        <h2 data-i18n="h.billsrecent">Projets de loi récemment actifs</h2>
+<h2 data-i18n="nav.projets">Projets de loi</h2>
       </div>
-      <a class="nb-voir-tout" href="/projets-de-loi" data-i18n="apercu.voirtout">Voir tout →</a>
     </div>
-    <div class="nb-recents-sub" data-i18n="apercu.recent.sub">Cliquez un projet pour lire son résumé en langage clair, son étape et les votes.</div>
     <div id="body-projets-recents">
     <div id="apercuBills"></div>
     <div class="prerendu" data-prerendu="apercuBills">
-      <ul aria-label="Projets de loi récemment actifs">
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/19-61-3">Projet de loi n° 19</a></b> — Loi supplémentaire de 2026-2027 (1) portant affectation de crédits</span> <span class="enbref-tag">En bref · </span>Le gouvernement débloquerait 285 000 000 $ de plus pour 2026-2027, surtout pour le Développement social et la Santé, pour des dépenses imprévues. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/18-61-3">Projet de loi n° 18</a></b> — Loi modifiant la Loi sur le financement de l’activité politique</span> <span class="enbref-tag">En bref · </span>Les particuliers vivant au Nouveau-Brunswick pourraient seuls contribuer aux partis et le plafond annuel de dons passerait de 3 000 $ à 3 500 $ en 2027, puis à 4 000 $ en 2030. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/17-61-3">Projet de loi n° 17</a></b> — Loi concernant la Loi sur l’organisation judiciaire et la Loi sur la Cour des successions</span> <span class="enbref-tag">En bref · </span>Les registraires adjoints et greffiers des tribunaux seraient désormais nommés selon la Loi sur la Fonction publique plutôt que par le lieutenant-gouverneur en conseil. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-        <li><span class="sur-titre-officiel"><b><a href="/projets-de-loi/15-61-3">Projet de loi n° 15</a></b> — Loi modifiant la Loi sur l’électricité</span> <span class="enbref-tag">En bref · </span>Les distributeurs d’électricité devraient obtenir une approbation avant de signer un contrat avec un centre de données, sans hausse de coûts pour les clients actuels. <span class="pr-meta">· Sanctionné le 2026-12-11</span></li>
-      </ul>
-      <p class="pr-note">Source officielle : <a href="https://www.legnb.ca/" rel="noopener">legnb.ca</a>.</p>
+      <p class="no-results">Aucun projet de loi ici pour l’instant. Le site de l’Assemblée législative limite les lectures automatiques et on n’a pas encore pu tout relever. Les projets de loi se consultent sur <a href="https://www.ntlegislativeassembly.ca/" rel="noopener">ntlegislativeassembly.ca</a>.</p>
     </div>
     </div>
-    <p class="nb-recents-source" data-i18n="apercu.source">Source officielle : <a href="https://www.legnb.ca/" target="_blank" rel="noopener">legnb.ca</a></p>
     </div>
 
     <aside class="nb-recents-cote">
-    <div class="nb-boite promo-alertes promo-accueil" id="band-alertes-accueil" role="region" aria-labelledby="promoAccueilTitre">
-      <p class="promo-sur" data-i18n="promo.sur">Compte gratuit</p>
-      <h2 id="promoAccueilTitre" data-i18n="promo.h">Suivez les projets de loi qui vous touchent</h2>
-      <p class="promo-texte" data-i18n="promo.p">Sans mot de passe : un lien arrive par courriel. Jusqu'à 3 projets suivis dans Mon dossier.</p>
-      <div class="promo-compte">
-        <div id="promoCompte">
-          <div class="promo-compte-ligne">
-            <input type="email" id="promoEmail" placeholder="Votre courriel" aria-label="Votre courriel" disabled>
-            <button class="account-btn" id="promoLienBtn" onclick="handlePromoLink()" disabled>Recevoir le lien</button>
-          </div>
-          
-        </div>
-        <a class="promo-mes-dossiers" href="/mon-dossier" data-i18n="promo.mesdossiers">Mon dossier →</a>
-      </div>
-    </div>
 
     <div class="nb-boite nb-commandite" role="region" aria-labelledby="commanditeTitre">
       <p class="promo-sur" data-i18n="commandite.sur">Commandite</p>
       <h2 id="commanditeTitre" data-i18n="commandite.h">Commanditez votre ville</h2>
-      <p class="promo-texte" data-i18n="commandite.p">Ouvrez le suivi du conseil municipal de votre ville : ordres du jour, votes et résolutions en langage clair. Une commandite locale finance la couverture d'une ville.</p>
+      <p class="promo-texte" data-i18n="commandite.p">Ouvrez le suivi du conseil municipal de votre ville : ordres du jour, votes et résolutions en langage clair. Une commandite locale finance la couverture d’une ville.</p>
       <a class="hero-cta lienRtv" href="/represente-ta-ville" data-i18n="commandite.cta">Commanditer →</a>
-      <p class="nb-commandite-villes" data-i18n="commandite.villes">Edmundston, Miramichi, Campbellton… encore sans couverture</p>
     </div>
     </aside>
     </div>
 
-    <!-- Bande blanche : Quoi de neuf + Pétitions côte à côte (maquette) -->
-    <div class="band band-white bleed" id="band-actu">
-    <div class="actu-grid">
-    <div>
-    <!-- Le flux RSS (api/feed-data.xml) reprend exactement ces événements ; il est réservé aux
-         abonné·e·s depuis le 21 oct. 2026 (adresse personnelle dans Mon dossier). -->
-    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Quoi de neuf</h2><div class="sub" data-i18n="h.quoideneuf.sub">Les dernières motions à l'Assemblée</div><p class="nb-fil" data-i18n="quoideneuf.fil">Les 2 dernières semaines, du plus récent au plus ancien. Cliquez sur une motion pour voir sa source officielle.</p></div></div>
-
-    <div id="body-quoideneuf">
-    <div id="newsList"></div>
-    <div class="prerendu" data-prerendu="newsItems">
-      <ul aria-label="Quoi de neuf à l’Assemblée législative">
-        <li><span class="pr-meta">11 décembre 2026 —</span> Motion 26 (opposition), à débattre : qu’une adresse soit présentée à S.H. la lieutenante-gouverneure la priant de faire déposer sur le bureau de la Chambre copie de tous les documents et de toute la correspondance, produits depuis novembre 2024, que détiennent le Cabinet de la première ministre, le Bureau du Conseil exécutif et le ministère de la Santé, ou qui ont été échangés entre eux, relativement à a) toute réunion tenue entre les régies régionales de la santé et des ophtalmologistes, b) toute demande de réunion faite par les régies régionales de la santé ou des ophtalmologistes ou les deux auprès du ministère de la Santé, du ministre de la Santé, du Bureau du Conseil exécutif, de la première ministre ou du Cabinet de la première ministre</li>
-        <li><span class="pr-meta">11 décembre 2026 —</span> Motion 27 (opposition), à débattre : qu’une adresse soit présentée à S.H. la lieutenante-gouverneure la priant de faire déposer sur le bureau de la Chambre copie de tous les documents, produits depuis août 2025, que détiennent le Cabinet de la première ministre, le Bureau du Conseil exécutif et le ministère des Ressources naturelles, ou qui ont été échangés entre eux, relativement à la mise en valeur de la mine Sisson, notamment : a. la correspondance entre l’une ou l’autre des entités susmentionnées et le cabinet de l’hon. Dominic LeBlanc, président du Conseil privé du Roi pour le Canada, ministre du Commerce intérieur et ministre responsable du Commerce Canada–États-Unis, des Affaires intergouvernementales et de l’Unité de l’économie canadienne, b. la correspondance entre l’une ou l’autre des entités susmentionnées et le Cabinet du très hon. Mark Carney, premier ministre du Canada, c. la correspondance entre l’une ou l’autre des entités susmentionnées et le Bureau des grands projets</li>
-        <li><span class="pr-meta">11 décembre 2026 —</span> Motion 28 (opposition), à débattre : qu’une adresse soit présentée à S.H. la lieutenante-gouverneure la priant de faire déposer sur le bureau de la Chambre copie de tous les documents, y compris la correspondance, les notes et les courriels, produits depuis le 31 octobre 2024, que détiennent le Cabinet de la première ministre, le Bureau du Conseil exécutif, le ministère des Transports et de l’Infrastructure ainsi que le ministère de l’Environnement et des Gouvernements locaux, ou qui ont été échangés entre eux, relativement au bien de l’ancienne usine UPM situé sur le chemin Curtis, à Miramichi, au Nouveau-Brunswick, notamment les documents a) relatifs à l’usage, au transfert, à la vente, à la location ou à la cession du bien ou b) échangés entre l’une ou l’autre des entités susmentionnées et la Ville de Miramichi, le gouvernement du Canada ou toute autre partie</li>
-        <li><span class="pr-meta">11 décembre 2026 —</span> Motion 29 (opposition), à débattre : conférer à la Commission de police du Nouveau-Brunswick le pouvoir et le mandat de mener des recherches et des enquêtes sur des questions systémiques ainsi que de formuler des recommandations visant à prévenir l’inconduite policière, à améliorer les services de police et à renforcer la confiance du public dans la surveillance des services de police et la reddition de comptes à cet égard</li>
-        <li><span class="pr-meta">11 décembre 2026 —</span> Motion 30 (opposition), à débattre : créer la fonction de médecin légiste en chef, dont le titulaire serait chargé de mener des enquêtes sur des décès et de les enregistrer, de nommer des médecins légistes et des enquêteurs et de superviser des médecins légistes et des enquêteurs, en plus d’assumer les responsabilités que confère actuellement la Loi sur les coroners au coroner en chef</li>
-        <li><span class="pr-meta">11 décembre 2026 —</span> Motion 31 (opposition), à débattre : mettre en oeuvre un programme de prêt sans intérêt pour éliminer les obstacles financiers initiaux posés par les améliorations qui permettent l’utilisation d’énergie solaire et que l’Assemblée législative exhorte le gouvernement à accélérer l’approbation des panneaux solaires pour balcon en vue d’élargir l’accès à l’énergie solaire pour tous les gens du Nouveau-Brunswick. Motions portant dépôt de documents</li>
-        <li><span class="pr-meta">11 décembre 2026 —</span> Motion 32 (opposition), à débattre : qu’une adresse soit présentée à S.H. la lieutenante-gouverneure la priant de faire déposer sur le bureau de la Chambre les plans d’aménagement forestier 2027-2031 présentés au ministère des Ressources naturelles par les détenteurs d’un permis de coupe sur les terres de la Couronne</li>
-        <li><span class="pr-meta">10 décembre 2026 —</span> Motion 3 (opposition), adoptée avec amendement : mettre sur pied la prestation du Nouveau-Brunswick pour les familles actives afin de fournir aux familles du Nouveau-Brunswick dont le revenu est inférieur à 80 000 $ par année une prestation de 200 $ par enfant pour les aider à couvrir les frais d’inscription à des activités sportives, culturelles et récréatives</li>
-      </ul>
-      <p class="pr-note">Source officielle : <a href="https://www.legnb.ca/" rel="noopener">legnb.ca</a>.</p>
-    </div>
-    </div>
-    </div>
-
-    <!-- N.-B. (Martin, 7 nov. 2026) : pas de bloc Pétitions ; il n'y a pas de pétition en ligne au N.-B. -->
-    </div><!-- /actu-grid -->
-    </div><!-- /band-actu -->
 
     <!-- Mission : bande BLEUE pleine largeur en pied de page (maquette) -->
     <div class="band band-blue bleed" id="band-mission">
@@ -406,14 +320,14 @@ function goToFederal(evt){
         <p class="mission-statement"><span data-i18n="mission.st1">Le site officiel est la source la plus fiable. Celui-ci la rend juste </span><span class="hl" data-i18n="mission.st2">plus facile à suivre.</span></p>
         <div class="compare">
           <div class="compare-col">
-            <span class="tag" data-i18n="mission.assnat.tag">legnb.ca fait</span>
+            <span class="tag" data-i18n="mission.assnat.tag">ntlegislativeassembly.ca fait</span>
             <ul>
               <li data-i18n="mission.assnat.1">Organise tout par document officiel</li>
-              <li data-i18n="mission.assnat.2">La source légale et complète de tout</li>
+              <li data-i18n="mission.assnat.2">La source officielle des travaux de l’Assemblée</li>
               <li data-i18n="mission.assnat.3">Neutre — ne compare et ne résume jamais</li>
             </ul>
           </div>
-          <div class="compare-col">
+          <div class="compare-col compare-nous">
             <span class="tag" data-i18n="mission.site.tag">Ce site essaie de faire</span>
             <ul>
               <li data-i18n="mission.site.1">Organise tout par personne : une fiche, tous ses dossiers</li>
@@ -445,21 +359,15 @@ function goToFederal(evt){
 
   <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
        envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
-       quelqu'un de Bathurst n'y trouvait rien. DossierNBrunswick a maintenant la sienne, avec les
-       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
+       DossierNWT a la sienne, avec douze municipalités et l'état de chacune, relevé le 23 déc. 2026.
        Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
        qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
        /api/represente, qui envoie le tout par courriel. -->
   
 
-  <!-- ARCHIVES (N.-B., Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
-       chacune (projets de loi, votes), dessinées par commun/dq.js (renderArchives) depuis
-       data/archives/index.json. La 61e y entrera seule à l'ouverture de la 62e ; d'ici là, la
-       page le dit. Pas de promesses ni d'anciens ministres, contrairement à DQ. -->
   <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
   
 
-  
 
   <!-- LEXIQUE (fusion : personnes, lexique, apropos) -->
   
@@ -506,9 +414,6 @@ function goToFederal(evt){
     <a href="/" data-i18n="nav.apercu">Aperçu</a>
     <a href="/ministres" data-i18n="nav.ministres">Ministres</a>
     <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
-    <a href="/votes" data-i18n="nav.votes">Votes</a>
-    <a href="/archives" data-i18n="nav.archives">Archives</a>
-    <a href="/nouvelles-lois" data-i18n="fil.nouvelleslois">Nouvelles lois</a>
     <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
     <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>
     <a href="/mon-dossier" data-i18n="nav.mondossier">Mon dossier</a>
@@ -517,11 +422,11 @@ function goToFederal(evt){
     </span>
   </nav>
   <div class="footer-inner">
-  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l'Assemblée législative du Nouveau-Brunswick ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-left-line"><span id="footerLeft">Site non officiel — informations publiées par l’Assemblée législative des Territoires du Nord-Ouest ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
   <span class="footer-right-group">
     <a class="footer-gh" href="/regles" data-i18n="footer.regles">Les règles</a>
     <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
-    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernbrunswick" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernwt" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
   </span>
   </div>
 </footer>

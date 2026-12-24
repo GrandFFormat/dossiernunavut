@@ -18,15 +18,15 @@
 //   → du JSON pour Mon dossier (septième outil, 21 oct. 2026, api/_organismes.js) : chercher parmi les
 //     auteurs de mémoires (au plus 20 résultats), ou les mémoires des organismes suivis (au plus 10).
 //
-// Seulement des données de l'Assemblée législative (aucune donnée municipale : conditions des Villes).
-// Les fichiers viennent des données publiques du site lui-même (dossiernbrunswick.ca/data/…), la source
+// Seulement des données de l’Assemblée législative (aucune donnée municipale : conditions des Villes).
+// Les fichiers viennent des données publiques du site lui-même (dossiernwt.ca/data/…), la source
 // est rappelée dans le nom du fichier et dans la première colonne d'adresse.
 
 import { utilisateurDe, ligneAbonnement, estActive } from './_stripe.js';
 import { chargerConsultations, consultationsAVenir, memoiresDe } from './_consultations.js';
 import { indexOrganismes, chercherOrganismes, organisme, ORGANISMES_MAX, CLE_MAX } from './_organismes.js';
 
-const SITE = process.env.PUBLIC_SITE_URL || 'https://dossiernbrunswick.ca';
+const SITE = process.env.PUBLIC_SITE_URL || 'https://dossiernwt.ca';
 const lire = async (chemin) => {
   const r = await fetch(`${SITE}${chemin}`);
   if (!r.ok) throw new Error(`${chemin} → ${r.status}`);
@@ -65,7 +65,7 @@ export async function fabriquer(jeu, mois = null) {
     const votes = duMois((await lire('/data/votes.json')).votes);
     return csv(
       ['vote', 'date', 'etape', 'projet_de_loi', 'sujet', 'pour', 'contre', 'abstentions', 'adresse_assemblee'],
-      votes.map((v) => [`${v.legislature}-${v.session}-${v.num}`, v.date, v.stage, v.billNum, v.subject, (v.pour || []).length, (v.contre || []).length, (v.abstentions || []).length, v.url]),
+      votes.map((v) => [`${v.legislature}-${v.session}-${v.num}`, v.date, v.stage, v.billNum, v.subject ?? '', (v.pour || []).length, (v.contre || []).length, (v.abstentions || []).length, v.url]),
     );
   }
   if (jeu === 'votes-deputes') {
@@ -144,7 +144,7 @@ export default async function handler(req, res) {
     const fichier = await fabriquer(jeu, mois);
     const jour = mois;
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', `attachment; filename="dossiernbrunswick-${jeu}-${jour}.csv"`);
+    res.setHeader('Content-Disposition', `attachment; filename="dossiernwt-${jeu}-${jour}.csv"`);
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).send(fichier);
   } catch (e) {

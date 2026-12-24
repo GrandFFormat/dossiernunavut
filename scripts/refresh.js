@@ -33,31 +33,32 @@ function runOrThrow(label, nodeArgs) {
 }
 
 
-// Nouveau-Brunswick : pas de pétitions en ligne ni de promesses (étapes
-// à venir, comme en Saskatchewan à ses débuts).
+// Alberta : pas de pétitions en ligne ni de promesses (étapes à venir).
 const doPetitions = false;
 
 // 1) Scrapers (source -> data/*.json) — TOLÉRANT. L'ordre compte : les projets de loi rattachent
-// leur parrain à la liste des député·e·s, les ministres aussi, et les votes ont besoin des deux.
-// legnb.ca demande 10 secondes entre deux requêtes (robots.txt) : un passage complet prend du temps.
+// leur parrain à la liste des député·e·s, et les votes ont besoin des deux. Le Conseil exécutif vient
+// des fiches des député·e·s (deputes.js écrit aussi data/ministers.json).
+// Dix secondes entre deux lectures : la source a répondu 429 à 2 ou 3 s (nt-commun.js, coupe-circuit compris).
 const SCRAPERS = [
-  ['Scrape : député·e·s (legnb.ca)', ['scrapers/deputes.js']],
-  ['Courriels des député·e·s (masqués par legnb.ca : aucun)', ['scrapers/depute-emails.js']],
-  ['Scrape : Conseil exécutif (legnb.ca)', ['scrapers/ministers.js']],
-  // Résumés en langage clair (Martin, 3 déc. 2026) : seulement ceux qui manquent, environ 0,03 $ par
-  // projet (FR + EN). Avant bills.js, qui les verse dans les projets le même matin ; un projet déposé
-  // la veille a donc le sien le lendemain. Doux : une panne de l'API ne bloque pas le reste.
-  ['Résumés IA des projets qui n’en ont pas', ['scrapers/nb-resumes.js'], { soft: true }],
-  // « En bref » (19 déc. 2026) : la phrase claire qui remplace le titre officiel sur la carte.
-  // Après les résumés, puisqu’elle en est le récap, et en doux : une panne du modèle ne doit pas
-  // empêcher la publication du reste. Un projet qui a déjà sa phrase n’est pas refait, alors un
-  // passage quotidien ne coûte que les nouveaux projets.
-  ['« En bref » des projets qui n’en ont pas', ['scrapers/nb-enbref.js'], { soft: true }],
-  ['Scrape : projets de loi (legnb.ca)', ['scrapers/bills.js']],
-  ['Scrape : votes nominatifs (Journaux, legnb.ca)', ['scrapers/votes.js']],
-  ['Scrape : calendrier de la Chambre (legnb.ca)', ['scrapers/calendrier.js'], { soft: true }],
-  // Rapports de comité (27 nov. 2026) : nom du comité et lien du rapport sur chaque projet.
-  ['Scrape : rapports de comité (legnb.ca)', ['scrapers/comites.js'], { soft: true }],
+  ['Scrape : député·e·s et Conseil exécutif (ntlegislativeassembly.ca)', ['scrapers/deputes.js']],
+  // Le Hansard d'abord : il donne les votes ET le parrain des projets (la fiche ne le nomme pas).
+  ['Scrape : Hansard (votes nominatifs, parrains)', ['scrapers/hansard.js']],
+  ['Scrape : projets de loi (ntlegislativeassembly.ca)', ['scrapers/bills.js']],
+  // Le texte officiel bilingue : titre français de la couverture, longueur, cache pour les résumés.
+  ['Textes officiels bilingues (titre français)', ['scrapers/textes.js'], { soft: true }],
+  // Résumés en langage clair : seulement ceux qui manquent. Après textes.js, dont il lit le cache
+  // HTML. bills.js les verse dans les projets au passage suivant. Doux : une panne de l'API ne
+  // bloque pas le reste.
+  ['Résumés IA des projets qui n’en ont pas', ['scrapers/nt-resumes.js'], { soft: true }],
+  // « En bref » : la phrase claire qui remplace le titre sur la carte. Juste après les résumés, dont
+  // elle est le récap : un projet sans résumé est sauté, on n'invente pas depuis le seul titre.
+  // Seuls les projets qui n'ont pas encore leur phrase sont envoyés au modèle, alors un passage
+  // sans nouveau projet de loi ne coûte rien. Avant build-frontend-data.js, qui lit le fichier
+  // produit (data/bills-enbref.json) et pose enBref sur chaque projet de la page.
+  // Doux, comme les résumés : une panne de l'API laisse les cartes afficher le titre officiel.
+  ['« En bref » des projets qui n’en ont pas', ['scrapers/nt-enbref.js'], { soft: true }],
+  ['Votes : du Hansard aux personnes', ['scrapers/votes.js']],
 ];
 
 const failed = [];      // sources critiques → déclenchent l'alerte (run rouge)
@@ -89,20 +90,26 @@ function sanityCheck() {
   // Une législature qui recule, ou absente, reste suspecte.
   const bills = arr('data/bills.json', 'bills');
   let plancherBills = 50;
+  let plancherParrains = 0;
   try {
     const veille = JSON.parse(execFileSync('git', ['show', 'HEAD:data/bills.json'], { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 })).bills || [];
     const leg = bills[0]?.legislature, legVeille = veille[0]?.legislature;
     if (!leg || (legVeille && leg < legVeille)) plancherBills = Infinity;
     else if (legVeille && leg > legVeille) plancherBills = 1;
     else plancherBills = Math.max(1, Math.min(50, veille.length));
+    // Les parrains suivent la veille, avec 3 de jeu : un projet tout neuf dont le PDF n'est pas
+    // encore publié n'a pas de parrain, et c'est normal. Une chute plus franche veut dire que
+    // textes.js n'a pas tourné ou ne sait plus lire le PDF. Législature neuve : on repart à 0.
+    const veilleParrains = veille.filter((x) => x.sponsor).length;
+    if (!(legVeille && leg > legVeille)) plancherParrains = Math.max(0, Math.min(veilleParrains, bills.length) - 3);
   } catch { /* pas de veille lisible : on garde 50 */ }
   const checks = [
     ['projets de loi', bills.length, plancherBills],
-    // Nouveau-Brunswick : 49 sièges (quelques-uns peuvent être vacants), pas de régions, peu de
-    // votes nominatifs (la plupart des projets passent de vive voix).
-    ['député·e·s', deputes.length, 40],
-    ['député·e·s avec parti', deputes.filter((d) => d.party).length, 40],
-    ['ministres', arr('data/ministers.json', 'ministers').length, 10],
+    // T.N.‑O. : 19 sièges, 3 vacances tolérées ; pas de partis ; sept personnes au Conseil exécutif.
+    ['député·e·s', deputes.length, 16],
+    ['circonscriptions lues', deputes.filter((d) => d.riding).length, 16],
+    ['ministres', arr('data/ministers.json', 'ministers').length, 5],
+    ['projets avec parrain', bills.filter((b) => b.sponsor).length, plancherParrains],
   ];
   const failures = checks.filter(([, n, min]) => n < min);
   if (failures.length) {
@@ -124,13 +131,8 @@ try {
     ['Build : votes -> gabarit.html', ['scrapers/build-votes-data.js']],
     ['Build : ministres -> gabarit.html', ['scrapers/build-ministers-data.js']],
     ...(doPetitions ? [['Build : pétitions -> gabarit.html (hebdo)', ['scrapers/build-petitions-data.js']]] : []),
-    // Promesses électorales : données saisies à la main (data/promises.json),
-    // pas scrapées. Le build tourne quand même chaque jour pour que toute
-    // édition du JSON se retrouve dans la page sans étape manuelle.
-    ['Build : promesses -> gabarit.html', ['scrapers/build-promises-data.js']],
     // « Quoi de neuf » dérivé des projets de loi et des votes déjà scrapés —
     // APRÈS eux, donc, pour refléter les données du jour.
-    ['Scrape : motions (Feuilleton, legnb.ca)', ['scrapers/motions.js'], { soft: true }],   // N.-B. (3 déc. 2026) : « Quoi de neuf » montre les motions
     ['Build : quoi de neuf -> gabarit.html', ['scrapers/build-news-data.js']],
     // Pages de section pré-rendues (SEO) : APRÈS toutes les injections ci-dessus.
     ['Build : les 7 pages, depuis gabarit.html', ['scripts/build-section-pages.js']],

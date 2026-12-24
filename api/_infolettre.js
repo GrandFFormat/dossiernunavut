@@ -14,41 +14,35 @@ import { estActive } from './_stripe.js';
 import { aUneSection, choisirVersion } from './_section-abonnes.js';
 
 // Les villes qui ont des courriels. Une ville s'ajoute ici le jour où son volet en produit.
-// « assemblee » n'est pas une ville : c'est l'infolettre mensuelle de DossierNBrunswick sur
-// l'Assemblée législative du Nouveau-Brunswick (scripts/infolettre-assemblee.js), une seule sorte
-// (mensuel), en français. Même table et mêmes liens signés que les villes.
+// « assemblee » (21 oct. 2026) n'est pas une ville : c'est l'infolettre mensuelle de DossierNWT sur
+// l’Assemblée législative (scripts/infolettre-assemblee.js), une seule sorte (mensuel), en français.
+// Même table, mêmes liens signés, même cron que les villes.
 export const ASSEMBLEE = 'assemblee';
-// Le nom du site, écrit dans les courriels et sur les pages de la chaîne d'inscription. Il était
-// resté « DossierQuébec » partout (18 déc. 2026) : un nouvel inscrit d'ici recevait une
-// confirmation signée DossierQuébec. La page de désinscription s'appelait DossierQuébec aussi.
-export const NOM_SITE = 'DossierNBrunswick';
 // Le code du site dans les deux tables d'infolettre, partagées par les 8 sites Dossier sur un seul
 // projet Supabase (supabase-schema-infolettre-site.sql). Sans lui, chaque site lit et écrit la file
 // des autres. Deux lettres, vérifiées par un check en base.
-export const CODE_SITE = 'nb';
-// DossierNouveau-Brunswick a un volet de ville (Fredericton), mais RIEN ne produit encore de
-// numéro pour lui : aucun script, aucune étape dans le workflow. Il s'ajoutera ici le jour où
-// son volet en produira, comme le dit la règle ci-dessus.
-// La liste copiée de DossierQuébec contenait « Québec » et « Montréal », et api/infolettre.js
-// la sert telle quelle au formulaire d'inscription : deux villes du Québec s'offraient en
-// courriel sur un site du Nouveau-Brunswick. Vidées le 17 déc. 2026.
-export const VILLES_INFOLETTRE = { [ASSEMBLEE]: "Assemblée législative du Nouveau-Brunswick" };
+export const CODE_SITE = 'nt';
+// DossierNWT n'a AUCUN volet de ville : la liste copiée de DossierQuébec contenait
+// « Québec » et « Montréal », et api/infolettre.js la sert telle quelle au formulaire
+// d'inscription. Deux villes du Québec s'offraient donc en courriel sur un site de
+// Territoires du Nord-Ouest. Vidées le 17 déc. 2026, comme au Manitoba le 4 déc.
+export const VILLES_INFOLETTRE = { [ASSEMBLEE]: "Assemblée législative des Territoires du Nord-Ouest" };
 // Une ligne propre à une ville, affichée sous son nom partout où on s'inscrit. Vide ici : la
 // légende qui s'y trouvait parlait des procès-verbaux de Montréal.
 export const NOTES_INFOLETTRE = {};
 
 // Langues offertes par ville. Montréal : FR et EN (chaque combo type×langue = un envoi).
 // Québec : FR seulement pour l'instant.
-// Le Nouveau-Brunswick est officiellement bilingue, mais le compte rendu du mois est écrit à la
-// main et il n'existe qu'en français : on n'en promet pas d'autre tant qu'il n'est pas traduit.
+// Le compte rendu du mois est écrit à la main et il n'existe qu'en français : on n'en promet
+// pas d'autre, même si le site se lit dans les deux langues.
 export const LANGUES_PAR_VILLE = { [ASSEMBLEE]: ['fr'] };
 // Les sortes offertes, quand ce ne sont pas toutes celles de TYPES_INFOLETTRE.
 const TYPES_PAR_VILLE = { [ASSEMBLEE]: ['mensuel'] };
 const sorteOfferte = (ville, type) => !TYPES_PAR_VILLE[ville] || TYPES_PAR_VILLE[ville].includes(type);
 // Le texte de la sorte « mensuel » de l'Assemblée (celui de TYPES_INFOLETTRE parle de la Ville).
 const TEXTES_ASSEMBLEE = {
-  nom: "L'infolettre de l'Assemblée législative du Nouveau-Brunswick",
-  nomEn: 'The Legislative Assembly of New Brunswick newsletter',
+  nom: "L'infolettre de l’Assemblée législative des Territoires du Nord-Ouest",
+  nomEn: 'The Legislative Assembly of the Northwest Territories newsletter',
   quoi: 'Un courriel au début de chaque mois : les projets de loi, les votes, ce qui a bougé.',
   quoiEn: 'One email at the start of each month: the bills, the votes, what moved.',
 };
@@ -94,7 +88,7 @@ export const TYPES_INFOLETTRE = {
 // décisions dans les données du volet. Une ville sans arrondissements n'offre pas cette sorte.
 export const ARRONDISSEMENTS = {
   // Vidé le 17 déc. 2026 : ce bloc listait les 6 arrondissements de Québec et les 19 de
-  // Montréal, repris de DossierQuébec. Fredericton n'a pas d'arrondissement.
+  // Montréal, repris de DossierQuébec. Aucune ville des Territoires du Nord-Ouest n'est couverte.
 };
 
 // Ce qu'une ville offre : les sortes valides, et ses arrondissements s'il y en a.
@@ -208,7 +202,7 @@ export function composer(numero, { id, bienvenue, abonne = false }) {
   const bandeau = bienvenue
     ? `<tr><td style="padding:18px 0 0"><div style="font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:14px 16px;border-radius:10px;background:#E8F6EE;border:1px solid #9FD9B6;font-size:15px;line-height:1.55;color:#16191D">👋 <strong>Bienvenue !</strong> Voici le plus récent courriel de « ${echapper(quoi)} »${mensuel ? `, celui ${echapper(deMois(numero.mois))}` : ''}. <strong>Le prochain arrive ${mensuel ? echapper(prochainEnvoiDe(numero.ville)) : 'après la prochaine séance'}.</strong></div></td></tr>`
     : '';
-  const pied = `<br><br>Vous recevez ce courriel parce que vous vous y êtes inscrit sur dossiernbrunswick.ca.
+  const pied = `<br><br>Vous recevez ce courriel parce que vous vous y êtes inscrit sur dossiernwt.ca.
     <a href="${lienSigne('desinscrire', [id])}" style="color:#5B6470">Ne plus recevoir « ${echapper(quoi)} »</a> ·
     <a href="${lienSigne('desinscrire', [id], '&tout=1')}" style="color:#5B6470">me désinscrire de tout</a>`;
   const html = aUneSection(numero.html) ? choisirVersion(numero.html, abonne) : numero.html;
@@ -235,7 +229,7 @@ export async function envoyerBienvenue(inscriptions) {
       messages.push({
         a: i.email,
         sujet: `Inscription confirmée — ${quoi}`,
-        html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#16191D;line-height:1.55"><h1 style="font-size:20px;color:#0B8A4B">📬 C'est confirmé</h1><p>Vous recevrez « ${echapper(quoi)} ». <strong>Le premier arrive ${echapper(quand)}.</strong></p><p style="font-size:13px;color:#5B6470">En attendant : <a href="${pageDe(i.ville)}" style="color:#0B8A4B">${i.ville === ASSEMBLEE ? "ce qui se passe à l'Assemblée législative" : 'les décisions de la Ville'}</a>. <a href="${lienSigne('desinscrire', [i.id])}" style="color:#5B6470">Me désinscrire</a></p></div>`,
+        html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#16191D;line-height:1.55"><h1 style="font-size:20px;color:#0B8A4B">📬 C'est confirmé</h1><p>Vous recevrez « ${echapper(quoi)} ». <strong>Le premier arrive ${echapper(quand)}.</strong></p><p style="font-size:13px;color:#5B6470">En attendant : <a href="${pageDe(i.ville)}" style="color:#0B8A4B">${i.ville === ASSEMBLEE ? "ce qui se passe à l’Assemblée législative" : 'les décisions de la Ville'}</a>. <a href="${lienSigne('desinscrire', [i.id])}" style="color:#5B6470">Me désinscrire</a></p></div>`,
         desinscription: lienSigne('desinscrire', [i.id]),
       });
     }

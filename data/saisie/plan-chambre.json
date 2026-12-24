@@ -1,0 +1,27 @@
+{
+ "source": "https://www.ntlegislativeassembly.ca/file/chamber-seating-plan",
+ "luLe": "2026-12-23",
+ "note": "Recopié du plan officiel de la Chambre (PDF) : chaque siège, sa circonscription et les responsabilités ministérielles. Sert tant que scrapers/deputes.js ne peut pas lire les fiches.",
+ "sieges": 19,
+ "membres": [
+  {"slug":"sheryl-yakeleya","nom":"Sheryl Yakeleya","riding":"Dehcho"},
+  {"slug":"julian-morse","nom":"Julian Morse","riding":"Frame Lake"},
+  {"slug":"kate-reid","nom":"Kate Reid","riding":"Great Slave"},
+  {"slug":"rj-simpson","nom":"R.J. Simpson","riding":"Hay River North","postes":["Premier","Minister of Executive and Indigenous Affairs"]},
+  {"slug":"vince-mckay","nom":"Vince McKay","riding":"Hay River South","postes":["Minister of Infrastructure","Minister of Municipal and Community Affairs","Minister Responsible for the Workers’ Safety and Compensation Commission","Minister Responsible for the Public Utilities Board"]},
+  {"slug":"denny-rodgers","nom":"Denny Rodgers","riding":"Inuvik Boot Lake","postes":["Minister of Health and Social Services"]},
+  {"slug":"mataya-gillis","nom":"Mataya Gillis","riding":"Inuvik Twin Lakes","depuis":"2026-12-04"},
+  {"slug":"caitlin-cleveland","nom":"Caitlin Cleveland","riding":"Kam Lake","postes":["Minister of Industry, Tourism and Investment","Minister of Education, Culture and Employment"]},
+  {"slug":"george-nerysoo","nom":"George Nerysoo","riding":"Mackenzie Delta"},
+  {"slug":"jane-weyallon-armstrong","nom":"Jane Weyallon Armstrong","riding":"Monfwi"},
+  {"slug":"shane-thompson","nom":"Shane Thompson","riding":"Nahendeh","role":"speaker"},
+  {"slug":"lucy-kuptana","nom":"Lucy Kuptana","riding":"Nunakput","postes":["Minister Responsible for Housing Northwest Territories","Minister Responsible for the Status of Women"]},
+  {"slug":"kieron-testart","nom":"Kieron Testart","riding":"Range Lake"},
+  {"slug":"daniel-mcneely","nom":"Daniel McNeely","riding":"Sahtu"},
+  {"slug":"jay-macdonald","nom":"Jay Macdonald","riding":"Thebacha","postes":["Minister of Environment and Climate Change","Minister of Justice","Government House Leader"]},
+  {"slug":"richard-edjericon","nom":"Richard Edjericon","riding":"Tu Nedhé-Wiilideh"},
+  {"slug":"robert-hawkins","nom":"Robert Hawkins","riding":"Yellowknife Centre"},
+  {"slug":"shauna-morgan","nom":"Shauna Morgan","riding":"Yellowknife North"},
+  {"slug":"caroline-wawzonek","nom":"Caroline Wawzonek","riding":"Yellowknife South","postes":["Deputy Premier","Minister of Finance","Minister of Strategic Infrastructure, Energy and Supply Chains","Minister Responsible for the Northwest Territories Power Corporation"]}
+ ]
+}

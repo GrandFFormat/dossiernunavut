@@ -47,32 +47,18 @@ const HTML_PATH = 'gabarit.html';   // le MODÈLE, jamais servi : les pages en s
 const START_MARKER = '/* VOTES_DATA_START */';
 const END_MARKER = '/* VOTES_DATA_END */';
 
-// Les partis pris en compte pour juger qu'un vote « divise ». Même liste que
-// celle qui vivait dans commun/dq.js.
-const PARTIS = ['LIB', 'PC', 'VERT'];   // N.-B. : les partis de l'Assemblée législative
+// T.N.‑O. (23 déc. 2026) : pas de partis. Un vote « divise » quand il a au moins une voix pour et une
+// voix contre.
+const voteDivise = (n) => n.pour.length > 0 && n.contre.length > 0;
 
-// Un vote divise quand les partis ne penchent pas tous du même côté. Le camp
-// d'un parti est celui où il a le plus de voix ; à égalité, c'est l'ordre
-// pour → contre → abstentions qui tranche, comme avant.
-function voteDivise(nominal) {
-  const pos = {};
-  for (const camp of ['pour', 'contre', 'abstentions']) {
-    for (const entree of nominal[camp] || []) {
-      const parti = entree[1];
-      if (!PARTIS.includes(parti)) continue;
-      pos[parti] = pos[parti] || { pour: 0, contre: 0, abstentions: 0 };
-      pos[parti][camp]++;
-    }
-  }
-  const camps = new Set(Object.values(pos).map((o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0][0]));
-  return camps.size > 1;
-}
-
-// N.-B. : député·e·s arrivé·e·s en cours de législature, par élection partielle (numéro de fiche
-// legnb → jour de l'élection). Leur présence se compte à partir de là.
-//   209 Kevin Russell, Miramichi-Ouest : partielle du 6 oct. 2025 (rapport du directeur général
-//   des élections, déposé le 11 févr. 2026 : legnb.ca/content/house_business/61/2/tabled_documents/).
-const ELU_LE = { 209: '2025-10-06' };
+// Député·e·s arrivé·e·s en cours de législature, par élection partielle : identifiant → jour de
+// l'élection. Leur présence se compte à partir de là, pas du premier vote de la législature.
+// Lu dans data/deputes.json (« depuis » : date d'assermentation publiée par l'Assemblée).
+const DEPUTES = JSON.parse(readFileSync('data/deputes.json', 'utf-8'));
+const ELU_LE = Object.fromEntries(DEPUTES.deputes.filter((d) => d.depuis).map((d) => [d.assnatId, d.depuis]));
+// Qui ne siège plus n'est pas dans deputesRaw : son nom accompagne l'identifiant dans le détail des votes.
+const ANCIENS = Object.fromEntries((DEPUTES.anciens ?? []).map((d) => [d.assnatId, d.name]));
+const PARTI_LE = Object.fromEntries((DEPUTES.anciens ?? []).map((d) => [d.assnatId, d.jusquAu]));
 
 // Taux de participation par député. L'Assemblée ne publie pas d'assiduité :
 // le meilleur indicateur public est la présence aux votes nominaux, comptée
@@ -93,12 +79,12 @@ function calculerPresences(out) {
     if (apparus.size === 0) continue;
     const siens = parDate.filter((v) => apparus.has(v.id));
     if (siens.length === 0) continue;
-    // N.-B. (7 nov. 2026) : le compte part du premier vote de la législature pour tout le monde.
-    // Partir du premier vote de la personne (calcul de DQ) effaçait ses absences du début : six
-    // député·e·s élu·e·s en 2024 passaient à 79-84 % au lieu de leur vrai taux. Seule exception :
-    // une élection partielle, dont la date vient d'Élections N.-B. (ELU_LE plus haut).
+    // Le compte part du premier vote de la législature pour tout le monde, sauf les arrivées en cours de mandat.
+    if (!ELU_LE[id] && (new Date(siens[0].date) - new Date(parDate[0].date)) > 60 * 864e5)
+      console.warn(`⚠ présence : la personne n° ${id} apparaît pour la première fois le ${siens[0].date} — élection partielle ? (ELU_LE)`);
     const depuis = ELU_LE[id] || parDate[0].date;
-    const eligibles = parDate.filter((v) => v.date >= depuis);
+    // Qui préside un vote ne vote pas : ce vote-là ne compte pas dans son dénominateur.
+    const eligibles = parDate.filter((v) => v.date >= depuis && (!PARTI_LE[id] || v.date <= PARTI_LE[id]) && Number(v.presidence) !== Number(id));
     const participes = eligibles.filter((v) => apparus.has(v.id)).length;
     presences[id] = { participated: participes, total: eligibles.length, rate: Math.round((participes / eligibles.length) * 100), depuis };   // depuis : date du premier vote nominal (partage des fiches, 22 oct. 2026)
   }
@@ -142,25 +128,7 @@ function matchBill(vote, bills) {
   if (!vote.billNum) return null;
   const candidates = bills.filter((b) => b.num === vote.billNum);
   if (candidates.length === 0) return null;
-  // Découverte (juillet 2026) : même avec un seul candidat, il ne faut PAS le
-  // valider aveuglément. bills.json exclut les vieux projets déjà sanctionnés
-  // depuis 2+ sessions (voir bills.js) — donc si le numéro a été réutilisé et
-  // que l'ancien titulaire du numéro a été exclu, il ne reste plus qu'un seul
-  // candidat dans bills.json, mais ce candidat peut très bien être le MAUVAIS
-  // projet de loi pour un vote plus ancien. Cas réel trouvé : le PL 10 de 2023
-  // (« agence de placement », sanctionné puis exclu) rapproché à tort au PL 10
-  // de 2026 (« pratiques abusives ») simplement parce qu'il était seul candidat.
-  // Toujours vérifier le titre, peu importe le nombre de candidats.
-  const subjectNorm = normTitle(vote.subject);
-  let best = null;
-  for (const c of candidates) {
-    const titleNorm = normTitle(c.title);
-    if (subjectNorm.includes(titleNorm) || titleNorm.includes(subjectNorm)) {
-      best = c;
-      break;
-    }
-  }
-  return best;
+  return candidates[0];   // une seule session : un numéro n'y sert qu'une fois (contrôlé par bills.js)
 }
 
 // Projets de loi parrainés dans chaque législature terminée, par nom de parrain normalisé (même
@@ -198,16 +166,23 @@ function main() {
       if (bill) matched++;
       else unmatchedWithBillNum++;
     }
-    const toPairs = (list) => list.map((p) => [p.assnatId, p.party]);
+    const toPairs = (list) => list.map((p) => (ANCIENS[p.assnatId] ? [p.assnatId, ANCIENS[p.assnatId]] : [p.assnatId, null]));
     return {
       id: `${v.session}-${v.num}`,
       date: v.date,
       stage: v.stage,
+      // L'anglais aussi : sans lui, /en/votes affichait « Troisième lecture — Motion mise
+      // aux voix » sur une page anglaise. Quelques centaines d'octets pour 15 votes.
+      stageEn: v.stageEn ?? v.stage,
       subject: v.subject,
+      subjectEn: v.subjectEn ?? v.subject,
       billNum: v.billNum,
       billId: bill ? bill.id : null,
+      presidence: v.presidence ?? null,
       url: v.url,
       totals: v.totals,
+      resultat: v.resultat,
+      ...(v.avertissement ? { avertissement: v.avertissement, avertissementEn: v.avertissementEn } : {}),
       nominal: {
         pour: toPairs(v.pour),
         contre: toPairs(v.contre),

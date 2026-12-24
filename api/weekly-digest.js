@@ -14,7 +14,6 @@
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, DIGEST_FROM,
 //   CRON_SECRET, PUBLIC_SITE_URL
 
-import { parse } from 'csv-parse/sync';
 import crypto from 'node:crypto';
 
 const CHALLENGE_TIERS = [500, 1000, 2500, 5000, 25000];
@@ -26,41 +25,27 @@ function unsubscribeToken(userId) {
   return `${userId}.${sig}`;
 }
 
-const CSV_URL = 'https://www.donneesquebec.ca/recherche/dataset/2bde70f9-15ff-455b-b3ea-c6e229b24074/resource/93c74b8c-51d1-49e6-9ab9-1f8d96dbd735/download/projets-de-loi.csv';
+// Les projets de loi viennent du site lui-même, /data/site/bills.json, comme api/_alertes-assemblee.js.
+// Avant le 18 déc. 2026 ce fichier téléchargeait le CSV des projets de loi DU QUÉBEC sur
+// donneesquebec.ca, hérité de DossierQuébec. Les identifiants des deux provinces ne se croisent
+// jamais (22 441 à 28 041 au Québec, 5 101 001 et plus ici), alors la recherche ne trouvait rien :
+// le courriel écrivait « #5101023 » au lieu du numéro et du titre. L'avis « ce projet est devenu
+// loi » ne partait jamais non plus, faute de connaître l'étape. Aucun projet québécois n'a pu
+// s'afficher dans un courriel des Territoires du Nord-Ouest.
 
-const STEP_BY_CODE = {
-  presentation: 1,
-  depot_commission_consultation: 1,
-  adoption_principe: 2,
-  depot_commission_etude_detaillee: 3,
-  sanction: 5,
-};
-
-function cleanTitle(rawTitle) {
-  const match = rawTitle.match(/^\d+-\d+\s+PL\s+\d+\s+(.*)$/);
-  return (match ? match[1] : rawTitle).trim();
-}
-
-// Étape/num/titre par projet, depuis le CSV Données Québec (clé = Id).
-function computeCurrentBills(rows) {
-  const currentLeg = Math.max(...rows.map((r) => Number(r.No_legislature)));
-  const rowsCurrent = rows.filter((r) => Number(r.No_legislature) === currentLeg);
-  const byId = new Map();
-  for (const row of rowsCurrent) {
-    if (!byId.has(row.Id)) byId.set(row.Id, []);
-    byId.get(row.Id).push(row);
-  }
+// Étape, numéro et titre par projet, depuis /data/site/bills.json (clé = id).
+// Le titre français est une traduction non officielle quand il existe. Sinon on sert l'anglais, le
+// seul titre que l’Assemblée législative publie. L'étape vaut 5 pour un projet sanctionné, la
+// valeur que lit le test « devenu loi » plus bas.
+function computeCurrentBills(bills) {
   const result = new Map(); // billId -> { step, num, title }
-  for (const [id, group] of byId) {
-    let bestStep = 0;
-    for (const row of group) {
-      const s = STEP_BY_CODE[row.Derniere_etape_franchie] ?? 0;
-      if (s > bestStep) bestStep = s;
-    }
-    result.set(Number(id), {
-      step: bestStep,
-      num: Number(group[0].Numero_projet_loi),
-      title: cleanTitle(group[0].Titre_projet_loi),
+  for (const b of bills ?? []) {
+    const id = Number(b.id);
+    if (!Number.isFinite(id)) continue;
+    result.set(id, {
+      step: b.status === 'sanctionne' ? 5 : (Number(b.step) || 0),
+      num: Number(b.num),
+      title: b.title || b.titleEn || ('#' + id),
     });
   }
   return result;
@@ -113,7 +98,7 @@ function billNote(r) {
     return `🔥 On a passé le <b>cap des 500</b> — on est rendu à <b>${fr(r.count)}</b> demandes. À ${fr(PETITION_THRESHOLD)}, on lance une pétition.`;
   }
   if (r.crossed === PETITION_THRESHOLD) {
-    return `🔥 <b>Cap des ${fr(PETITION_THRESHOLD)} franchi</b> — ${fr(r.count)} demandes ! On passe à l'action : démarche pour une <b>pétition</b> à l'Assemblée nationale.`;
+    return `🔥 <b>Cap des ${fr(PETITION_THRESHOLD)} franchi</b> — ${fr(r.count)} demandes ! On passe à l'action : démarche pour une <b>pétition</b> à l’Assemblée législative.`;
   }
   if (r.crossed) {
     return `🔥 <b>Cap des ${fr(r.crossed)} franchi</b> — ${fr(r.count)} demandes. La pression monte !`;
@@ -128,7 +113,7 @@ function digestHtml(reports, siteUrl, unsubUrl) {
   ).join('');
   return `
     <div style="font-family:Arial,sans-serif; max-width:560px; color:#16213E; line-height:1.5;">
-      <h2 style="font-size:18px;">DossierQuébec — des nouvelles de vos demandes</h2>
+      <h2 style="font-size:18px;">DossierNWT — des nouvelles de vos demandes</h2>
       <p>Voici où en sont les projets de loi sur lesquels vous avez demandé une explication :</p>
       <ul style="padding-left:18px;">${rows}</ul>
       <p style="font-size:13px; color:#5C6270;">Vous recevez ce courriel parce que vous avez demandé des explications sur ces projets de loi.
@@ -164,15 +149,18 @@ export default async function handler(req, res) {
   try {
     // 1. Comptes actuels par projet + état des projets (CSV) + état de campagne.
     const counts = new Map(
-      (await supaFetch('/rest/v1/rpc/nb_flag_counts_all', { method: 'POST', body: {} }))
+      (await supaFetch('/rest/v1/rpc/nt_flag_counts_all', { method: 'POST', body: {} }))
         .map((r) => [Number(r.bill_id), Number(r.cnt)])
     );
     if (counts.size === 0) return res.status(200).json({ ok: true, emailsSent: 0, reason: 'no flags' });
 
-    const csv = await (await fetch(CSV_URL)).text();
-    const billInfo = computeCurrentBills(parse(csv, { columns: true, skip_empty_lines: true }));
+    const siteData = (process.env.PUBLIC_SITE_URL || 'https://dossiernwt.ca').replace(/\/+$/, '');
+    // Doux : si le fichier ne répond pas, le digest part quand même, avec « #id » faute de titre.
+    const lois = await fetch(siteData + '/data/site/bills.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const billInfo = computeCurrentBills(Array.isArray(lois) ? lois : lois && lois.bills);
 
-    const campaignRows = await supaFetch('/rest/v1/nb_bill_campaign?select=bill_id,last_count,threshold,escalation_pending,terminal_notified');
+    const campaignRows = await supaFetch('/rest/v1/nt_bill_campaign?select=bill_id,last_count,threshold,escalation_pending,terminal_notified');
     const campaign = new Map(campaignRows.map((r) => [Number(r.bill_id), r]));
 
     // 2. Pour chaque projet flaggé : y a-t-il une « nouvelle » depuis le dernier digest ?
@@ -209,7 +197,7 @@ export default async function handler(req, res) {
       };
     });
     if (upsert.length) {
-      await supaFetch('/rest/v1/nb_bill_campaign?on_conflict=bill_id', {
+      await supaFetch('/rest/v1/nt_bill_campaign?on_conflict=bill_id', {
         method: 'POST',
         headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
         body: upsert,
@@ -220,7 +208,7 @@ export default async function handler(req, res) {
 
     // 4. Qui a demandé quoi (bill_flags) — seulement les projets avec une nouvelle.
     const newsIds = [...reportByBill.keys()];
-    const flags = await supaFetch(`/rest/v1/nb_bill_flags?select=user_id,bill_id&bill_id=in.(${newsIds.join(',')})`);
+    const flags = await supaFetch(`/rest/v1/nt_bill_flags?select=user_id,bill_id&bill_id=in.(${newsIds.join(',')})`);
     const userBills = new Map(); // user_id -> [billId]
     for (const f of flags) {
       if (!userBills.has(f.user_id)) userBills.set(f.user_id, []);
@@ -231,7 +219,7 @@ export default async function handler(req, res) {
     // 5. Désabonnées + courriels.
     const optedOut = new Set((await supaFetch('/rest/v1/email_optout?select=user_id')).map((r) => r.user_id));
     const emailById = await getAllUserEmails();
-    const siteUrl = process.env.PUBLIC_SITE_URL || 'https://dossierquebec.ca';
+    const siteUrl = process.env.PUBLIC_SITE_URL || 'https://dossiernwt.ca';
 
     let sent = 0;
     for (const [uid, billIds] of userBills) {
@@ -241,7 +229,7 @@ export default async function handler(req, res) {
       const reports = billIds.map((id) => reportByBill.get(id)).filter(Boolean);
       if (reports.length === 0) continue;
       const unsubUrl = `${siteUrl}/api/unsubscribe?token=${encodeURIComponent(unsubscribeToken(uid))}`;
-      await sendEmail(email, 'DossierQuébec — des nouvelles de vos demandes', digestHtml(reports, siteUrl, unsubUrl));
+      await sendEmail(email, 'DossierNWT — des nouvelles de vos demandes', digestHtml(reports, siteUrl, unsubUrl));
       sent++;
     }
 

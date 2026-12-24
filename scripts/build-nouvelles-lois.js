@@ -9,7 +9,7 @@
 // chaque build.
 import { readFileSync } from 'node:fs';
 
-const CONFIG = {"fuseau":"America/Moncton","source":{"fr":"l’Assemblée législative du Nouveau-Brunswick (legnb.ca)","en":"the Legislative Assembly of New Brunswick (legnb.ca)"}};
+const CONFIG = {"fuseau":"America/Yellowknife","source":{"fr":"l’Assemblée législative des Territoires du Nord-Ouest (ntlegislativeassembly.ca)","en":"the Legislative Assembly of the Northwest Territories (ntlegislativeassembly.ca)"}};
 
 const MOIS = { fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
@@ -54,7 +54,7 @@ function carte(l, b, jour) {
         <p>${deux(h(l.fr.texte), h(l.en.texte))}</p>
         <ul class="nl-quand">${l.etapes.map((e) => quand(e, jour)).join('')}</ul>
         <p class="nl-liens">${slug ? `<a class="nl-fiche" href="/projets-de-loi/${slug}">${deux(`Projet de loi ${h(l.num)} →`, `Bill ${h(l.num)} →`)}</a>` : ''}${l.source ? lien(l.source, 'Le texte officiel', 'The official text') : ''}${(l.sources || []).map((x) => lien(x.url, x.fr, x.en)).join('')}</p>
-        <p class="nl-sanction">${deux(`Sanctionnée le ${date(l.sanction, 'fr')}${fr ? ` · ${h(fr)}` : ''}`, `Royal Assent on ${date(l.sanction, 'en')}${en ? ` · ${h(en)}` : ''}`)}</p>
+        <p class="nl-sanction">${deux(`Sanctionnée le ${date(l.sanction, 'fr')}${fr ? ` · ${h(fr)}` : ''}`, `Assent on ${date(l.sanction, 'en')}${en ? ` · ${h(en)}` : ''}`)}</p>
       </article>`;
 }
 
@@ -64,11 +64,8 @@ function carte(l, b, jour) {
 // ce qu'on devine de son intention. L'Assemblée ne publie aucun classement par sujet, alors
 // la page dit que celui-ci vient de nous. Un numéro absent des listes sort sans sujet et
 // garde le gris : on n'invente pas un groupe pour le remplir.
-const SUJETS = {
-  argent: { nums: [18, 21], fr: "Argent public et démocratie", en: "Public money and democracy" },
-  justice: { nums: [17], fr: "Justice et sécurité", en: "Justice and safety" },
-  famille: { nums: [12], fr: "Famille et enfance", en: "Family and children" },
-};
+// Vide aux T.N.‑O. tant que personne n'a rangé les projets à la main.
+const SUJETS = {};
 function sujet(num) {
   const n = Number(num);
   for (const [cle, v] of Object.entries(SUJETS)) if (v.nums.includes(n)) return { cle, ...v };
@@ -105,11 +102,11 @@ function aLEtude(bills) {
       <summary class="nl-etude-h">${deux(`${n} projets sur la table — rien n'a encore changé`, `${n} bills on the table — nothing has changed yet`)}</summary>
       <p class="nl-etude-note">${deux(
         "Déposés à l'Assemblée, pas encore adoptés. Les lois qui suivent, elles, sont sanctionnées.",
-        'Introduced in the Assembly, not yet passed. The laws below have received Royal Assent.')}</p>
-      <p class="nl-etude-note nl-etude-note2">${deux(
+        'Introduced in the Assembly, not yet passed. The laws below have received assent.')}</p>
+${liste.some((b) => sujet(b.num)) ? `      <p class="nl-etude-note nl-etude-note2">${deux(
         'Les couleurs regroupent les projets par sujet, selon la loi que chacun crée ou modifie. Ce classement est le nôtre, pas celui de l’Assemblée.',
         'The colours group the bills by subject, based on the act each one creates or amends. This grouping is ours, not the Assembly’s.')}</p>
-      <div class="nl-etude-liste">
+` : ''}      <div class="nl-etude-liste">
 ${liste.map((b) => {
       const fiche = `/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}`;
       const su = sujet(b.num);
@@ -117,19 +114,7 @@ ${liste.map((b) => {
           <summary>
             <span class="nl-etude-num">${deux(`Projet de loi ${h(b.num)}`, `Bill ${h(b.num)}`)}${
               su ? `<span class="nl-etude-sujet">${deux(h(su.fr), h(su.en))}</span>` : ''}</span>
-            ${(() => {
-              // « En bref » (22 déc. 2026) : la phrase claire prend la place du titre dans la
-              // boîte, comme sur la carte du projet. Le titre officiel est au-dessus, en petit (23 déc. 2026).
-              // Un projet sans phrase, faute de résumé, garde son titre seul : on n'invente rien
-              // à partir d'un titre.
-              // Au Nouveau-Brunswick les DEUX titres sont officiels : chaque langue montre le sien.
-              const fr = b.enBref && b.enBref.fr, en = b.enBref && b.enBref.en;
-              if (!fr && !en) return `<span class="nl-etude-nom">${deux(h(b.title), h(b.titleEn || b.title))}</span>`;
-              return `<span class="nl-etude-titre-off">${deux(
-                    `${h(b.title)}`,
-                    `${h(b.titleEn || b.title)}`)}</span>`
-                + `<span class="nl-etude-nom">${deux(h(fr || b.title), h(en || b.titleEn || b.title))}</span>`;
-            })()}
+            <span class="nl-etude-nom">${deux(h(b.title || b.titleEn), h(b.titleEn || b.title))}</span>
           </summary>
           <div class="nl-etude-corps">
             ${puces(b.id)}
@@ -158,6 +143,12 @@ export function nouvellesLois(bills) {
   const depuis = lois.map((l) => l.sanction.slice(0, 4)).sort()[0] ?? jour.slice(0, 4);
   for (const b of sanctionnes) if (anneeDe(b) >= depuis && !connues.has(cleLoi(b.num, anneeDe(b)))) console.warn(`⚠ nouvelles lois : le projet de loi ${b.num} (${b.note}) manque dans data/nouvelles-lois.json`);
 
+  // Liste encore vide : on le dit, sans date de lecture ni compteur. Les projets à l'étude restent montrés.
+  if (!triees.length) return `<p class="nl-etude-note">${deux(
+    'Aucune loi ici pour l’instant. Le site de l’Assemblée législative limite les lectures automatiques et on n’a pas encore pu tout relever.',
+    'No laws here yet. The Legislative Assembly’s website limits automated reading and we have not been able to collect everything yet.')}</p>
+${aLEtude(bills)}`;
+
   const mois = [...new Set(triees.map((l) => l.sanction.slice(0, 7)))];
   const nom = (m, l) => MOIS[l][Number(m.slice(5)) - 1];
   const ancre = (m) => `${MOIS.en[Number(m.slice(5)) - 1].toLowerCase()}-${m.slice(0, 4)}`;
@@ -171,6 +162,6 @@ ${aLEtude(bills)}${mois.map((m) => `    <h2 class="nl-titre" id="${ancre(m)}">${
 ${triees.filter((l) => l.sanction.startsWith(m)).map((l) => carte(l, parNum.get(cleLoi(l.num, l.sanction.slice(0, 4))), jour)).join('\n')}
     </div>`).join('\n')}
     <p class="regles-suite">${deux(
-    `Sources : le texte de chaque projet de loi et, s’il a été amendé, les procès-verbaux des amendements, publiés par ${CONFIG.source.fr}, lu le ${date(verifieLe, 'fr')}. « Date à venir » : la loi laisse au gouvernement le soin de fixer la date, par proclamation ou par règlement. Nous ne l’affirmons qu’après l’avoir lue dans une source officielle. Les résumés sont rédigés par une IA. Le texte officiel fait toujours foi.`,
-    `Sources: the text of each bill and, if amended, the minutes of the amendments, published by ${CONFIG.source.en}, read on ${date(verifieLe, 'en')}. “Date to come”: the Act lets the government set the date, by proclamation or by regulation. We only state it once we have read it in an official source. Summaries are written by an AI. The official text always prevails.`)}</p>`;
+    `Sources : le texte de chaque projet de loi et, s’il a été amendé, la loi telle que sanctionnée avec les amendements adoptés en comité, publiés par ${CONFIG.source.fr}, lu le ${date(verifieLe, 'fr')}. « Date à venir » : la loi laisse au gouvernement le soin de fixer la date, par proclamation ou par règlement. Nous ne l’affirmons qu’après l’avoir lue dans une source officielle. Les résumés sont rédigés par une IA. Le texte officiel fait toujours foi.`,
+    `Sources: the text of each bill and, where it was amended, the Act as assented to with the amendments agreed to in committee, published by ${CONFIG.source.en}, read on ${date(verifieLe, 'en')}. “Date to come”: the Act lets the government set the date, by proclamation or by regulation. We only state it once we have read it in an official source. Summaries are written by an AI. The official text always prevails.`)}</p>`;
 }

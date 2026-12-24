@@ -1,141 +1,134 @@
 {
-  "source": "https://www.legnb.ca/en/members/executive-council",
-  "sourceFr": "https://www.legnb.ca/fr/parlementaires/conseil-executif",
-  "scrapedAt": "2026-12-23T18:23:29.113Z",
-  "count": 19,
-  "ministers": [
-    {
-      "name": "Susan Holt",
-      "role": "Première ministre · Présidente du Conseil exécutif · Ministre responsable des Langues officielles",
-      "roleEn": "Premier · President of the Executive Council · Minister responsible for Official Languages",
-      "party": "LIB",
-      "assnatId": 182
-    },
-    {
-      "name": "Lyne Chantal Boudreau",
-      "role": "Ministre des Aînés · Ministre responsable de l’équité des femmes et des genres",
-      "roleEn": "Minister of Seniors · Minister responsible for Women and Gender Equity",
-      "party": "LIB",
-      "assnatId": 208
-    },
-    {
-      "name": "Chuck Chiasson",
-      "role": "Ministre des Transports et de l'Infrastructure",
-      "roleEn": "Minister of Transportation and Infrastructure",
-      "party": "LIB",
-      "assnatId": 11
-    },
-    {
-      "name": "Keith Chiasson",
-      "role": "Ministre des Affaires autochtones",
-      "roleEn": "Minister of Indigenous Affairs",
-      "party": "LIB",
-      "assnatId": 49
-    },
-    {
-      "name": "Jean-Claude D'Amours",
-      "role": "Ministre de l'Éducation postsecondaire, de la Formation et du Travail · Ministre des Affaires intergouvernementales · Ministre responsable de l'Immigration · Ministre responsable des Affaires militaires · Ministre responsable du Conseil de la recherche et de la productivité",
-      "roleEn": "Minister of Post-Secondary Education, Training and Labour · Minister of Intergovernmental Affairs · Minister responsible for Immigration · Minister responsible for Military Affairs · Minister responsible for the Research and Productivity Council",
-      "party": "LIB",
-      "assnatId": 9
-    },
-    {
-      "name": "John Dornan",
-      "role": "Ministre de la Santé",
-      "roleEn": "Minister of Health",
-      "party": "LIB",
-      "assnatId": 202
-    },
-    {
-      "name": "Pat Finnigan",
-      "role": "Ministre de l'Agriculture, de l’Aquaculture et des Pêches",
-      "roleEn": "Minister of Agriculture, Aquaculture and Fisheries",
-      "party": "LIB",
-      "assnatId": 192
-    },
-    {
-      "name": "Robert Gauvin",
-      "role": "Ministre de la Sécurité publique · Ministre responsable de la Francophonie",
-      "roleEn": "Minister of Public Safety · Minister responsible for La Francophonie",
-      "party": "LIB",
-      "assnatId": 46
-    },
-    {
-      "name": "John Herron",
-      "role": "Ministre des Ressources naturelles",
-      "roleEn": "Minister of Natural Resources",
-      "party": "LIB",
-      "assnatId": 199
-    },
-    {
-      "name": "David Hickey",
-      "role": "Ministre responsable de la Société d’habitation du Nouveau-Brunswick",
-      "roleEn": "Minister responsible for the New Brunswick Housing Corporation",
-      "party": "LIB",
-      "assnatId": 203
-    },
-    {
-      "name": "Claire Johnson",
-      "role": "Ministre de l’Éducation et du Développement de la petite enfance",
-      "roleEn": "Minister of Education and Early Childhood Development",
-      "party": "LIB",
-      "assnatId": 194
-    },
-    {
-      "name": "Aaron Kennedy",
-      "role": "Ministre des Gouvernements locaux · Ministre responsable de Services Nouveau-Brunswick",
-      "roleEn": "Minister of Local Government · Minister responsible for Service New Brunswick",
-      "party": "LIB",
-      "assnatId": 200
-    },
-    {
-      "name": "René Legacy",
-      "role": "Vice-premier ministre · Ministre des Finances et du Conseil du Trésor · Ministre de l’Énergie · Ministre responsable de la Loi sur le droit à l’information et la protection de la vie privée",
-      "roleEn": "Deputy Premier · Minister of Finance and Treasury Board · Minister of Energy · Minister responsible for the Right to Information and Protection of Privacy Act",
-      "party": "LIB",
-      "assnatId": 157
-    },
-    {
-      "name": "Gilles LePage",
-      "role": "Ministre de l'Environnement et du Changement climatique · Ministre responsable de la Société de développement régional",
-      "roleEn": "Minister of Environment and Climate Change · Minister responsible for the Regional Development Corporation",
-      "party": "LIB",
-      "assnatId": 37
-    },
-    {
-      "name": "Robert McKee",
-      "role": "Ministre de la Justice · Procureur général · Ministre responsable des Services de santé mentale et de traitement des dépendances",
-      "roleEn": "Minister of Justice · Attorney General · Minister responsible for Addictions and Mental Health Services",
-      "party": "LIB",
-      "assnatId": 30
-    },
-    {
-      "name": "Cindy Miles",
-      "role": "Ministre du Développement social · Ministre responsable de la Société de l’inclusion économique et sociale",
-      "roleEn": "Minister of Social Development · Minister responsible for the Economic and Social Inclusion Corporation",
-      "party": "LIB",
-      "assnatId": 207
-    },
-    {
-      "name": "Luke Randall",
-      "role": "Ministre responsable d’Opportunités NB · Ministre responsable du Développement économique et des Petites Entreprises · Ministre responsable d’Alcool NB et de Cannabis NB · Ministre responsable de la Loi sur la responsabilisation et la présentation de rapports en matière de réglementation",
-      "roleEn": "Minister responsible for Opportunities NB · Minister responsible for Economic Development and Small Business · Minister responsible for NB Liquor and Cannabis NB · Minister responsible for the Regulatory Accountability and Reporting Act",
-      "party": "LIB",
-      "assnatId": 206
-    },
-    {
-      "name": "Isabelle Thériault",
-      "role": "Ministre du Tourisme, du Patrimoine et de la Culture",
-      "roleEn": "Minister of Tourism, Heritage and Culture",
-      "party": "LIB",
-      "assnatId": 5
-    },
-    {
-      "name": "Alyson Townsend",
-      "role": "Ministre responsable du Travail",
-      "roleEn": "Minister responsible for Labour",
-      "party": "LIB",
-      "assnatId": 201
-    }
-  ]
+ "source": "https://www.ntlegislativeassembly.ca/file/chamber-seating-plan",
+ "sourceFr": null,
+ "scrapedAt": "2026-12-23T12:00:00.000Z",
+ "avis": "Responsabilités lues au plan officiel de la Chambre ; titres français traduits par DossierNWT.",
+ "count": 7,
+ "crochetsCabinet": 7,
+ "nonJoints": 0,
+ "ministers": [
+  {
+   "name": "Caitlin Cleveland",
+   "cle": "caitlin cleveland",
+   "slug": "caitlin-cleveland",
+   "role": "Ministre de l’Industrie, du Tourisme et de l’Investissement · Ministre de l’Éducation, de la Culture et de la Formation",
+   "roleEn": "Minister of Industry, Tourism and Investment · Minister of Education, Culture and Employment",
+   "rolesEn": [
+    "Minister of Industry, Tourism and Investment",
+    "Minister of Education, Culture and Employment"
+   ],
+   "premier": false,
+   "party": null,
+   "riding": "Kam Lake",
+   "courriel": null,
+   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/caitlin-cleveland",
+   "photo": null
+  },
+  {
+   "name": "Lucy Kuptana",
+   "cle": "lucy kuptana",
+   "slug": "lucy-kuptana",
+   "role": "Ministre responsable d’Habitation TNO · Ministre responsable de la Condition féminine",
+   "roleEn": "Minister Responsible for Housing Northwest Territories · Minister Responsible for the Status of Women",
+   "rolesEn": [
+    "Minister Responsible for Housing Northwest Territories",
+    "Minister Responsible for the Status of Women"
+   ],
+   "premier": false,
+   "party": null,
+   "riding": "Nunakput",
+   "courriel": null,
+   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/lucy-kuptana",
+   "photo": null
+  },
+  {
+   "name": "Jay Macdonald",
+   "cle": "jay macdonald",
+   "slug": "jay-macdonald",
+   "role": "Ministre de l’Environnement et du Changement climatique · Ministre de la Justice · Leader du gouvernement à l’Assemblée",
+   "roleEn": "Minister of Environment and Climate Change · Minister of Justice · Government House Leader",
+   "rolesEn": [
+    "Minister of Environment and Climate Change",
+    "Minister of Justice",
+    "Government House Leader"
+   ],
+   "premier": false,
+   "party": null,
+   "riding": "Thebacha",
+   "courriel": null,
+   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/jay-macdonald",
+   "photo": null
+  },
+  {
+   "name": "Vince McKay",
+   "cle": "vince mckay",
+   "slug": "vince-mckay",
+   "role": "Ministre de l’Infrastructure · Ministre des Affaires municipales et communautaires · Ministre responsable de la Commission de la sécurité au travail et de l’indemnisation des travailleurs · Ministre responsable de la Régie des entreprises de service public",
+   "roleEn": "Minister of Infrastructure · Minister of Municipal and Community Affairs · Minister Responsible for the Workers’ Safety and Compensation Commission · Minister Responsible for the Public Utilities Board",
+   "rolesEn": [
+    "Minister of Infrastructure",
+    "Minister of Municipal and Community Affairs",
+    "Minister Responsible for the Workers’ Safety and Compensation Commission",
+    "Minister Responsible for the Public Utilities Board"
+   ],
+   "premier": false,
+   "party": null,
+   "riding": "Hay River South",
+   "courriel": null,
+   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/vince-mckay",
+   "photo": null
+  },
+  {
+   "name": "Denny Rodgers",
+   "cle": "denny rodgers",
+   "slug": "denny-rodgers",
+   "role": "Ministre de la Santé et des Services sociaux",
+   "roleEn": "Minister of Health and Social Services",
+   "rolesEn": [
+    "Minister of Health and Social Services"
+   ],
+   "premier": false,
+   "party": null,
+   "riding": "Inuvik Boot Lake",
+   "courriel": null,
+   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/denny-rodgers",
+   "photo": null
+  },
+  {
+   "name": "R.J. Simpson",
+   "cle": "rj simpson",
+   "slug": "rj-simpson",
+   "role": "Premier ministre · Ministre de l’Exécutif et des Affaires autochtones",
+   "roleEn": "Premier · Minister of Executive and Indigenous Affairs",
+   "rolesEn": [
+    "Premier",
+    "Minister of Executive and Indigenous Affairs"
+   ],
+   "premier": true,
+   "party": null,
+   "riding": "Hay River North",
+   "courriel": null,
+   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/rj-simpson",
+   "photo": null
+  },
+  {
+   "name": "Caroline Wawzonek",
+   "cle": "caroline wawzonek",
+   "slug": "caroline-wawzonek",
+   "role": "Vice-première ministre · Ministre des Finances · Ministre des Infrastructures stratégiques, de l’Énergie et des Chaînes d’approvisionnement · Ministre responsable de la Société d’énergie des Territoires du Nord-Ouest",
+   "roleEn": "Deputy Premier · Minister of Finance · Minister of Strategic Infrastructure, Energy and Supply Chains · Minister Responsible for the Northwest Territories Power Corporation",
+   "rolesEn": [
+    "Deputy Premier",
+    "Minister of Finance",
+    "Minister of Strategic Infrastructure, Energy and Supply Chains",
+    "Minister Responsible for the Northwest Territories Power Corporation"
+   ],
+   "premier": false,
+   "party": null,
+   "riding": "Yellowknife South",
+   "courriel": null,
+   "fiche": "https://www.ntlegislativeassembly.ca/meet-members/mla/caroline-wawzonek",
+   "photo": null
+  }
+ ]
 }

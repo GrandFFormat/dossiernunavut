@@ -4,7 +4,7 @@
 // cessé de le faire le 21 sept. 2026. La date quotidienne du sitemap est posée par
 // scripts/build-section-pages.js, qui ne date que les pages réellement changées.
 // Attention : ce script met la MÊME date sur les 7 pages de l'Assemblée (/, /ministres,
-// /projets-de-loi, /votes, /promesses, /lexique, /sources), qu'elles aient changé ou non.
+// /projets-de-loi, /votes, /lexique, /sources), qu'elles aient changé ou non.
 // Il ne touche pas aux pages des volets municipaux.
 //
 // Usage : node scripts/update-sitemap-lastmod.js 2026-07-24

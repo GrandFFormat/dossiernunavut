@@ -18,7 +18,7 @@ const MIME = {
 };
 
 // Sert le dossier tel quel, PLUS les « URL propres » comme Vercel (cleanUrls) :
-// /votes sert votes.html, /promesses sert promesses.html. Sans ça, tester en
+// /votes sert votes.html. Sans ça, tester en
 // local les pages de section donne un 404 alors que la prod fonctionne.
 async function lire(path) {
   // En production, /feed.xml est réécrit vers la fonction api/feed.js (qui compte

@@ -1,5 +1,5 @@
 // Avertit Bing (et les autres moteurs du protocole IndexNow : Yandex, Seznam, Naver…) que les
-// pages de DossierNBrunswick ont changé, pour qu'il repasse sans attendre sa tournée. Ajouté le
+// pages de DossierNWT ont changé, pour qu'il repasse sans attendre sa tournée. Ajouté le
 // 27 sept. 2026 : Bing montrait encore le titre « Dossier » et un bout de résumé de projet de loi,
 // d'avant le chantier du référencement du 21 septembre.
 //
@@ -8,13 +8,15 @@
 //   node scripts/indexnow.js --essai    affiche ce qui partirait, sans rien envoyer
 //
 // La clé n'est PAS un secret : IndexNow la veut publique, dans un fichier à la racine du site
-// (<clé>.txt, qui contient la clé), pour prouver qu'on parle bien au nom de dossiernbrunswick.ca.
+// (<clé>.txt, qui contient la clé), pour prouver qu'on parle bien au nom de dossiernwt.ca.
 // Lancé par .github/workflows/refresh.yml, après une publication (--du-jour).
 
 import { readFileSync } from 'node:fs';
 
-const HOTE = 'dossiernbrunswick.ca';
-const CLE = '8a48b683e2bc1511d24e28602cc5efc6';   // N.-B. : clé propre au site (8 nov. 2026), fichier 8a48b683e2bc1511d24e28602cc5efc6.txt à la racine
+const HOTE = 'dossiernwt.ca';
+const CLE = '3a5403f92389b523706323cfae580e4d';   // Territoires du Nord-Ouest : clé propre au site (23 déc. 2026), fichier 3a5403f92389b523706323cfae580e4d.txt à la racine.
+// Elle etait restée celle de l'Alberta (7f57f0…), copiée avec le cadre, et son fichier manquait : IndexNow
+// aurait refusé chaque annonce.
 
 const sitemap = readFileSync('sitemap.xml', 'utf8');
 if (!/<loc>/.test(sitemap)) throw new Error('sitemap.xml ne contient aucune adresse');

@@ -2,8 +2,8 @@
 //
 // Avant, l'anglais n'existait que dans le navigateur : ?lang=en servait la page française, que
 // commun/dq.js traduisait après coup. Google ne voyait donc qu'une page, en français, alors qu'au
-// Nouveau-Brunswick deux recherches sur trois se font en anglais. Chaque page publique a maintenant
-// sa jumelle anglaise écrite dans le HTML : /en/projets-de-loi/14-61-3, /en/ministres/susan-holt…
+// Alberta deux recherches sur trois se font en anglais. Chaque page publique a maintenant
+// sa jumelle anglaise écrite dans le HTML : /en/bills/14-20-1, /en/ministers/prenom-nom…
 // avec son titre, sa description, son <html lang="en">, son canonical et ses liens vers /en/.
 // Les deux versions se désignent l'une l'autre (hreflang fr-CA, en-CA, x-default = français).
 //
@@ -20,13 +20,13 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node
 import { dirname } from 'node:path';
 import * as cheerio from 'cheerio';
 import { PAGES_EN } from './pages-en.js';
+import { SEGMENTS_EN, enAnglais, corrigerAdresses } from './adresses-en.js';
 
-const SITE = 'https://dossiernbrunswick.ca';
+const SITE = 'https://dossiernwt.ca';
 const DOSSIER = 'en';
 
 // « index.html » → « / », « ministres/susan-holt.html » → « /ministres/susan-holt ».
 const cheminDe = (fichier) => (fichier === 'index.html' ? '/' : `/${fichier.replace(/\.html$/, '')}`);
-const enAnglais = (chemin) => (chemin === '/' ? '/en/' : `/en${chemin}`);
 
 // Le dictionnaire anglais de commun/dq.js : `const translations = { fr: {…}, en: {…} };`. On lit
 // l'objet en comptant les accolades hors des chaînes, puis on l'évalue (c'est notre propre code).
@@ -56,6 +56,9 @@ const NOMS_EN = {
 
 export function construirePagesAnglaises() {
   const en = dictionnaireAnglais();
+  // La table des adresses de commun/dq.js doit être la même que celle de scripts/adresses-en.js.
+  const table = readFileSync('commun/dq.js', 'utf8').match(/const SEGMENTS_EN = (\{[^}]*\});/);
+  if (!table || JSON.stringify(new Function(`return ${table[1]}`)()) !== JSON.stringify(SEGMENTS_EN)) throw new Error('build-en : SEGMENTS_EN diffère entre commun/dq.js et scripts/adresses-en.js');
   const chemins = new Set([...PAGES_EN.keys()].map(cheminDe));
   // Un lien interne mène à la version anglaise quand elle existe ; sinon il garde ?lang=en (Mon dossier…).
   const lienAnglais = (href) => {
@@ -87,6 +90,8 @@ export function construirePagesAnglaises() {
     const $ = cheerio.load(source, { decodeEntities: false });
     $('html').attr('lang', 'en');
     // Les textes fixes, puis les blocs propres à la page (qui portent déjà leur texte anglais).
+    // Deux libellés que commun/dq.js pose à l'affichage : en anglais dès le HTML.
+    $('#sortToggle').text('↓ Recent activity'); $('#billsResultTitle').text('All bills');
     $('[data-i18n]').each((_, e) => { const t = en[$(e).attr('data-i18n')]; if (t !== undefined) $(e).html(t); });
     $('[data-i18n-placeholder]').each((_, e) => { const t = en[$(e).attr('data-i18n-placeholder')]; if (t !== undefined) $(e).attr('placeholder', t); });
     for (const [selecteur, html] of Object.entries(page.blocs ?? {})) {
@@ -98,12 +103,20 @@ export function construirePagesAnglaises() {
     $('.fr-txt').remove();
     $('.en-txt').each((_, e) => { $(e).replaceWith($(e).html()); });
     $('#langToggle').text('Français');
+    $('.brand-text > p').text('Who sits, who legislates, who votes what');
+    $('.brand-text').attr('aria-label', 'Back to overview');
+    $('#mapleFlip').attr('title', 'Go to the federal site: DossierCanada').attr('aria-label', 'Go to the federal site: DossierCanada');
+    $('#backToTop').attr('title', 'Back to top').attr('aria-label', 'Back to top');
+    $('nav.footer-nav').attr('aria-label', 'Site map');
+    $('.ticker-text').html('● DossierNWT — independent citizen site · real public data&nbsp;&nbsp;&nbsp;');
+    $('#accountStatusNote').text('Sign in to sync the ministers, MLAs and bills you follow across devices.');
+    $('#magicLinkBtn').text('Send me a sign-in link');
     if (en['footer.left']) $('#footerLeft').text(en['footer.left']);
     if (en['footer.right']) $('#footerRight').text(en['footer.right']);
     $('#footerDafr').attr('href', 'https://www.dafrsolution.com/en');
     $('body').addClass('lang-en');
     $('nav.fil-ariane').attr('aria-label', 'Breadcrumb');
-    // Audit de Clara (5 déc. 2026) : les boutons sans texte se lisaient en français au lecteur d'écran.
+    // Alberta (audit de Clara, 5 déc. 2026) : les boutons sans texte se lisaient en français au lecteur d'écran.
     $('.brand-text[aria-label]').attr('aria-label', 'Back to the overview');
     $('#mapleFlip').attr('aria-label', 'Go to the federal site — DossierCanada');
     $('summary.nav-villes').attr({ 'aria-label': 'City sections', title: 'City sections' });
@@ -144,9 +157,9 @@ export function construirePagesAnglaises() {
     // Les liens internes mènent aux pages anglaises.
     $('a[href]').each((_, e) => { const h = $(e).attr('href'); const n2 = lienAnglais(h); if (n2 !== h) $(e).attr('href', n2); });
 
-    const sortie = `${DOSSIER}/${fichier}`;
+    const sortie = fichier === 'index.html' ? `${DOSSIER}/index.html` : `${enAnglais(chemin).slice(1)}.html`;
     mkdirSync(dirname(sortie), { recursive: true });
-    let html = $.html();
+    let html = corrigerAdresses($.html());
     // Garde-fous : un seul <h1>, la bonne langue, le bon canonical.
     if ((html.match(/<h1[\s>]/g) || []).length !== 1) throw new Error(`build-en : ${sortie} n'a pas exactement un <h1>`);
     if (!html.includes(`<link rel="canonical" href="${urlEn}">`)) throw new Error(`build-en : canonical manquant sur ${sortie}`);

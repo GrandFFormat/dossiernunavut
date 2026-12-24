@@ -2727,22 +2727,14 @@ body.abonne .bill-abo, body.abonne .bill-abo-devenir{display:none;}
 .rtv-prix{border:3px solid var(--ink); background:var(--card); box-shadow:4px 4px 0 var(--ink); padding:16px 18px; margin-bottom:28px;}
 .rtv-prix p{margin:0 0 10px; font-size:15px; line-height:1.45;}
 .rtv-prix-h{font-family:'Archivo',sans-serif; font-weight:900; font-size:20px; margin:0 0 12px;}
-.rtv-grille{border-collapse:collapse; margin:0 0 12px; font-size:15px;}
-.rtv-grille td{padding:5px 18px 5px 0; border-bottom:1px solid var(--line, #ddd);}
-.rtv-grille td:last-child{font-weight:800; text-align:right; padding-right:0;}
 .rtv-fondateur{background:#FFF3C4; color:#131313; border-left:4px solid #FFD24D; padding:8px 10px;}
 
-/* Le lien LinkedIn, à la fin du mot de Martin (17 déc. 2026). La couleur n'est pas fixée :
-   le lien prend celle du site, qui n'est pas la même d'un Dossier à l'autre. */
-.createur-lien{margin:18px 0 0;}
-.createur-lien a{color:inherit; font-weight:600; font-size:14px; letter-spacing:.04em; text-decoration:underline; text-underline-offset:3px; text-decoration-color:currentColor; opacity:.9;}
-.createur-lien a:hover{text-decoration-thickness:2px;}
-
-/* « En bref » (19 déc. 2026, repris de DossierNewfoundland) : la phrase claire prend la place
-   du titre sur la carte, le titre officiel passe AU-DESSUS, en petit (23 déc. 2026). Les deux jetons ci-dessous
-   ne sont PAS limités à .bill : la phrase paraît aussi dans la bande des plus consultés
-   (.ch-card), dans les rangées de l’accueil (.nb-ligne) et dans le HTML servi avant le script.
-   Un sélecteur scopé les y laisserait sans style. */
+/* « En bref » (18 déc. 2026), repris de DossierTexas : la phrase claire remplace le titre sur la
+   carte du projet, le titre officiel anglais passe au-dessus, en petit et sur deux lignes au plus.
+   Deux jetons du Texas n'existent pas ici. --nb-rouge pour l'étiquette devient --gold, le bleu
+   d'accent du site, défini aux deux thèmes : pas --accent, qui n'existe que dans #villes.ab-page
+   et laissait l'étiquette noire sur la page des projets. --muted pour le titre officiel devient
+   --slate, le gris que .bill .meta emploie déjà sur la même carte. */
 .bill h3.bill-enbref{font-size:20px; line-height:1.35; font-weight:700;}
 /* Les deux jetons ci-dessous ne sont PLUS limités à .bill : la phrase paraît aussi dans la bande
    des plus consultés (.ch-card), dans les rangées de l'accueil (.nb-ligne) et dans le HTML servi
@@ -2760,6 +2752,3 @@ body.abonne .bill-abo, body.abonne .bill-abo-devenir{display:none;}
 /* Rangée de l'accueil : l'étiquette est en ligne dans le <summary>, pas en bloc. */
 .nb-ligne .enbref-tag{font-size:11px;}
 .nb-ligne .sur-titre-officiel{margin:0 0 3px; font-size:12px;}
-/* Le corps de la rangée est une grille à deux colonnes. Le titre officiel y entre en troisième
-   enfant : sans cette règle il se serre dans la première colonne et pousse les métadonnées sous
-   le résumé. Il tient toute la largeur, comme la ligne de titre qu’il remplace. */

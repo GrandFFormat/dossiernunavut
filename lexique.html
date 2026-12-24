@@ -1,22 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
-     La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6CZX26581K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-6CZX26581K', { content_group: 'Assemblée' });
-</script>
-<script src="/commun/consentement.js" defer></script>
+<!-- Mesure : Vercel Web Analytics, sans témoin. Pas de Google Analytics. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
@@ -44,12 +29,12 @@
   }catch(e){}
 })();
 </script>
-<title>Lexique de l'Assemblée législative — DossierNBrunswick</title>
-<meta name="description" content="Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l'Assemblée législative du Nouveau-Brunswick expliqué simplement, sources à l'appui.">
-<link rel="canonical" href="https://dossiernbrunswick.ca/lexique">
-<link rel="alternate" hreflang="fr-CA" href="https://dossiernbrunswick.ca/lexique">
-<link rel="alternate" hreflang="en-CA" href="https://dossiernbrunswick.ca/en/lexique">
-<link rel="alternate" hreflang="x-default" href="https://dossiernbrunswick.ca/lexique">
+<title>Lexique de l’Assemblée législative — DossierNWT</title>
+<meta name="description" content="Première lecture, sanction, vote nominatif, gouvernement de consensus : le vocabulaire de l’Assemblée législative des T.N.‑O. expliqué simplement.">
+<link rel="canonical" href="https://dossiernwt.ca/lexique">
+<link rel="alternate" hreflang="fr-CA" href="https://dossiernwt.ca/lexique">
+<link rel="alternate" hreflang="en-CA" href="https://dossiernwt.ca/en/glossary">
+<link rel="alternate" hreflang="x-default" href="https://dossiernwt.ca/lexique">
 <!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
      21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
 <meta name="robots" content="index, follow">
@@ -57,27 +42,27 @@
 
 <!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DossierNBrunswick">
+<meta property="og:site_name" content="DossierNWT">
 <meta property="og:locale" content="fr_CA">
-<meta property="og:title" content="Lexique de l'Assemblée législative — DossierNBrunswick">
-<meta property="og:description" content="Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l'Assemblée législative du Nouveau-Brunswick expliqué simplement, sources à l'appui.">
-<meta property="og:url" content="https://dossiernbrunswick.ca/lexique">
-<meta property="og:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta property="og:title" content="Lexique de l’Assemblée législative — DossierNWT">
+<meta property="og:description" content="Première lecture, sanction, vote nominatif, gouvernement de consensus : le vocabulaire de l’Assemblée législative des T.N.‑O. expliqué simplement.">
+<meta property="og:url" content="https://dossiernwt.ca/lexique">
+<meta property="og:image" content="https://dossiernwt.ca/dossiernwt-partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DossierNBrunswick — veille citoyenne de l'Assemblée législative du Nouveau-Brunswick">
+<meta property="og:image:alt" content="DossierNWT — veille citoyenne de l’Assemblée législative des Territoires du Nord-Ouest">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lexique de l'Assemblée législative — DossierNBrunswick">
-<meta name="twitter:description" content="Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l'Assemblée législative du Nouveau-Brunswick expliqué simplement, sources à l'appui.">
-<meta name="twitter:image" content="https://dossiernbrunswick.ca/dossiernbrunswick-partage.png">
+<meta name="twitter:title" content="Lexique de l’Assemblée législative — DossierNWT">
+<meta name="twitter:description" content="Première lecture, sanction, vote nominatif, gouvernement de consensus : le vocabulaire de l’Assemblée législative des T.N.‑O. expliqué simplement.">
+<meta name="twitter:image" content="https://dossiernwt.ca/dossiernwt-partage.png">
 
-<link rel="icon" type="image/svg+xml" href="/commun/nb.svg">
+<link rel="icon" type="image/svg+xml" href="/commun/nt.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="/commun/nb-48.png">
-<link rel="icon" type="image/png" sizes="512x512" href="/commun/nb-512.png">
-<link rel="apple-touch-icon" href="/commun/nb-512.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/commun/nt-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/commun/nt-512.png">
+<link rel="apple-touch-icon" href="/commun/nt-512.png">
 
 <!-- Données structurées (aide Google à comprendre le site) -->
 <script type="application/ld+json">
@@ -89,21 +74,21 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Accueil",
-      "item": "https://dossiernbrunswick.ca/"
+      "item": "https://dossiernwt.ca/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Lexique",
-      "item": "https://dossiernbrunswick.ca/lexique"
+      "item": "https://dossiernwt.ca/lexique"
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/commun/dq.css">
-<!-- Le design du Nouveau-Brunswick, posé par-dessus dq.css. Il apporte ses polices (Barlow,
-     servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
-<link rel="stylesheet" href="/commun/nb.css">
+<!-- Le design des Territoires du Nord-Ouest (nt.css), posé par-dessus dq.css. Il apporte ses polices
+     (Barlow, servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
+<link rel="stylesheet" href="/commun/nt.css">
 </head>
 <body data-page="lexique" data-donnees="stats">
 <a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Aller au contenu</a>
@@ -112,8 +97,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierNBrunswick — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierNWT — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierNWT — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -128,7 +113,7 @@
            (Pas de balise écrite en toutes lettres dans ce commentaire : elle
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
-      <div class="brand-title">Dossier<span class="brand-blue">NBrunswick</span></div>
+      <div class="brand-title">Dossier<span class="brand-blue">NWT</span></div>
       <p>Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
@@ -151,8 +136,7 @@
         <span data-i18n="nav.villes">Villes</span>
       </summary>
       <ul>
-        <!-- Les volets de ville (N.-B.) : Fredericton depuis le 19 nov. 2026. Barre oblique finale obligatoire. -->
-        <li><a href="/fredericton/">Fredericton</a></li>
+        <!-- Territoires du Nord-Ouest : aucun volet de ville pour l'instant. -->
         <li class="villes-rtv"><a id="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a></li>
       </ul>
     </details>
@@ -176,11 +160,7 @@
     <a href="/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Projets de loi</span></a>
     <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
          loi, et /votes reste lié du pied de page et de la page des projets. -->
-    <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
-         législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
-    <a href="/nouvelles-lois" data-view="nouvelles-lois"><span class="n">04</span><span data-i18n="nav.nouvelleslois">Loi +</span></a>
-    <a href="/archives" data-view="archives"><span class="n">05</span><span data-i18n="nav.archives">Archives</span></a>
-    <a class="active" aria-current="page" href="/lexique" data-view="lexique"><span class="n">06</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a class="active" aria-current="page" href="/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Lexique</span></a>
     <a href="/mon-dossier" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -254,11 +234,11 @@ function goToFederal(evt){
     <!-- Hero de vue (refonte brutaliste) -->
     <div class="view-hero">
       <h1 class="hero-h1 hero-h1-md">
-        <span class="hero-sujet" data-i18n="sujet.lexique">Lexique de l'Assemblée législative</span>
+        <span class="hero-sujet" data-i18n="sujet.lexique">Lexique de l’Assemblée législative</span>
         <span data-i18n="lexhero.l1">Le jargon,</span>
         <span class="hero-outline" data-i18n="lexhero.l2">décodé.</span>
       </h1>
-      <p class="view-hero-sub" data-i18n="lexhero.sub">« Première lecture », « comité plénier », « sanction royale »… L'Assemblée a son vocabulaire. <b>Ici, chaque terme est expliqué comme à un·e ami·e.</b></p>
+      <p class="view-hero-sub" data-i18n="lexhero.sub">« Première lecture », « comité plénier », « sanction »… L’Assemblée a son vocabulaire. <b>Ici, chaque terme est expliqué comme à un·e ami·e.</b></p>
     </div>
 
     <!-- Connexion — remontee tout en haut de Lexique -->
@@ -281,84 +261,92 @@ function goToFederal(evt){
     <div class="quick-nav" id="quickNavLexique">
       <span class="quick-nav-label" data-i18n="quicknav.label">Aller à :</span>
       <a data-jump="sec-personnes" data-i18n="quicknav.personnes">Qui gravite autour</a>
-      <a data-jump="sec-lobby" data-i18n="quicknav.lobby">Registre des lobbyistes</a>
+      <a data-jump="sec-lobby" data-i18n="quicknav.lobby">Lobbyisme</a>
       <a data-jump="sec-lexique" data-i18n="quicknav.lexiqueitem">Lexique</a>
       <a data-jump="sec-apropos" data-i18n="quicknav.apropos">D'où viennent ces données</a>
     </div>
 
-    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Qui gravite autour de l'Assemblée</h2><div class="sub" data-i18n="pers.sub">Les rôles publics qu'on n'avait pas encore couverts — vrais noms, vraies fonctions actuelles</div></div></div>
+    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Qui gravite autour de l'Assemblée</h2><div class="sub" data-i18n="pers.sub">Les rôles publics à ne pas confondre avec ceux des ministres</div></div></div>
 
     <div id="body-personnes">
 
     <div class="role-group-title" data-i18n="pers.g1">À l'intérieur de l'Assemblée</div>
-    <!-- #role-presidence : la légende de la présence aux votes (page Ministres) y renvoie, parce que
-         « la présidence » s'y confondait avec la première ministre (Martin, 22 sept. 2026). -->
+    <!-- #role-presidence : la légende de la présence aux votes (page Ministres) y renvoie (Martin, 22 sept. 2026).
+         T.N.‑O. (23 déc. 2026) : huit postes lus un par un sur une source officielle (Hugette). Intégrité : la Gazette,
+         partie I, nomination A-305-2026. Le poste d'adjoint au commissaire (Abbie Crook) n'est pas ici :
+         sa date d'entrée en poste n'a pas été trouvée. -->
     <div class="role-card" id="role-presidence">
       <div>
-        <div class="role" data-i18n="pers.1.role">Présidente de l'Assemblée législative</div>
-        <h3>Francine Landry</h3>
-        <p data-i18n="pers.1.desc">Élue par la Chambre, elle préside les débats et y fait respecter l'ordre. Députée de Madawaska Les Lacs-Edmundston (Parti libéral), mais son rôle de présidence exige la neutralité.</p>
+        <div class="role" data-i18n="pers.1.role">Présidence de l’Assemblée législative (Speaker)</div>
+        <h3>Shane Thompson</h3>
+        <p data-i18n="pers.1.desc">Préside les débats et y fait respecter l’ordre. Représente la circonscription de Nahendeh. Ce sont les député·e·s qui choisissent, parmi les membres de l’Assemblée, la personne qui préside.</p>
+        <p class="role-source"><a href="https://www.ntlegislativeassembly.ca/meet-members/mla/shane-thompson" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
       </div>
     </div>
-
-    <div class="role-group-title" data-i18n="pers.g2">Représentante de la Couronne</div>
+    <div class="role-group-title" data-i18n="pers.g2">Le ou la commissaire</div>
     <div class="role-card">
       <div>
-        <div class="role" data-i18n="pers.2.role">Lieutenante-gouverneure du Nouveau-Brunswick</div>
-        <h3>Louise Imbeault</h3>
-        <p data-i18n="pers.2.desc">33e titulaire du poste, installée le 22 janvier 2025. Elle représente le Roi au Nouveau-Brunswick, et c'est elle qui donne la sanction royale citée dans chaque fiche de projet de loi de ce site.</p>
+        <div class="role" data-i18n="pers.2.role">Commissaire des Territoires du Nord-Ouest</div>
+        <h3>Gerald W. Kisoun</h3>
+        <p data-i18n="pers.2.desc">Assermentation le 14 mai 2024 à Inuvik. Représente le gouvernement fédéral, ouvre les sessions de l’Assemblée et donne la sanction aux projets de loi. Une province a plutôt une lieutenante-gouverneure ou un lieutenant-gouverneur, qui représente le Roi.</p>
+        <p class="role-source"><a href="https://www.commissioner.gov.nt.ca/en/role-commissioner" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a> · <a href="https://gnwt.ca/newsroom/premier-simpson-congratulates-northwest-territories-commissioner-gerry-kisoun" target="_blank" rel="noopener" data-i18n="pers.2.source2">Assermentation →</a></p>
       </div>
-      <span class="role-badge" data-i18n="pers.2.badge">Cérémoniel + sanction des lois</span>
+      <span class="role-badge" data-i18n="pers.2.badge">Sanction des lois</span>
     </div>
-
-    <div class="role-group-title" data-i18n="pers.g3">Chiens de garde indépendants — nommés par l'Assemblée, pas par le gouvernement</div>
+    <div class="role-group-title" data-i18n="pers.g3">Les bureaux indépendants</div>
     <div class="role-card">
       <div>
-        <div class="role" data-i18n="pers.3.role">Vérificateur général du Nouveau-Brunswick</div>
-        <h3>Paul Martin</h3>
-        <p data-i18n="pers.3.desc">Rend compte à l'Assemblée et à la population de la gestion des fonds et des ressources publics. En poste depuis janvier 2022.</p>
+        <div class="role" data-i18n="pers.3.role">Vérificatrice générale du Canada</div>
+        <h3>Karen Hogan</h3>
+        <p data-i18n="pers.3.desc">Audite le gouvernement des Territoires du Nord-Ouest et fait rapport à l’Assemblée. C’est le bureau du vérificateur général du Canada qui fait ce travail ici. En poste depuis 2020.</p>
+        <p class="role-source"><a href="https://www.canada.ca/en/auditor-general/about-us.html" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
       </div>
-      <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
-    </div>
-    <div class="role-card">
-      <div>
-        <div class="role" data-i18n="pers.4.role">Ombud du Nouveau-Brunswick</div>
-        <h3>Marie-France Pelletier</h3>
-        <p data-i18n="pers.4.desc">Examine les plaintes contre le secteur public provincial et veille aussi à l'accès à l'information et à la protection de la vie privée. En poste depuis le 1er janvier 2022.</p>
-      </div>
-      <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
+      <span class="role-badge" data-i18n="pers.badge.designee">Bureau indépendant</span>
     </div>
     <div class="role-card">
       <div>
-        <div class="role" data-i18n="pers.5.role">Directrice générale des élections</div>
-        <h3>Kimberly Poffenroth</h3>
-        <p data-i18n="pers.5.desc">Dirige les élections provinciales de façon impartiale, ainsi que les élections municipales, et contrôle le financement politique. En poste depuis mars 2017.</p>
+        <div class="role" data-i18n="pers.4.role">Protectrice du citoyen (Ombud)</div>
+        <h3>Krista Carnogursky</h3>
+        <p data-i18n="pers.4.desc">Enquête sur les plaintes d’injustice visant l’administration territoriale. En poste depuis le 1<sup>er</sup> juillet 2024, pour cinq ans.</p>
+        <p class="role-source"><a href="https://nwtombud.ca/about/meet-the-ombud/" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
       </div>
-      <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
+      <span class="role-badge" data-i18n="pers.badge.designee">Bureau indépendant</span>
     </div>
     <div class="role-card">
       <div>
-        <div class="role" data-i18n="pers.6.role">Commissaire à l'intégrité</div>
-        <h3>Charles Murray</h3>
-        <p data-i18n="pers.6.desc">Veille aux règles sur les conflits d'intérêts des député·e·s et des hauts fonctionnaires, et tient le Registre des lobbyistes. En poste depuis le 1er janvier 2020.</p>
+        <div class="role" data-i18n="pers.5.role">Direction générale des élections (Élections TNO)</div>
+        <h3>Stephen Dunbar</h3>
+        <p data-i18n="pers.5.desc">Dirige les élections générales, les élections partielles et les référendums. En poste depuis le 25 novembre 2021. Les mandats durent quatre ans.</p>
+        <p class="role-source"><a href="https://www.electionsnwt.ca/en/chief-electoral-officer" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
       </div>
-      <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
+      <span class="role-badge" data-i18n="pers.badge.designee">Bureau indépendant</span>
     </div>
     <div class="role-card">
       <div>
-        <div class="role" data-i18n="pers.7.role">Défenseur des enfants, des jeunes et des aînés</div>
-        <h3>Kelly Lamrock</h3>
-        <p data-i18n="pers.7.desc">Protège et défend les droits des enfants, des jeunes, des adultes vulnérables et des aînés. En poste depuis le 7 février 2022.</p>
+        <div class="role" data-i18n="pers.6.role">Commissaire à l’intégrité</div>
+        <h3>David Phillip Jones</h3>
+        <p data-i18n="pers.6.desc">Applique les règles sur les conflits d’intérêts et la conduite des député·e·s. Nomination en vigueur le 3 juin 2026, pour quatre ans.</p>
+        <p class="role-source"><a href="https://gnwt.ca/sites/default/files/documents/07_1.pdf" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
       </div>
-      <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
+      <span class="role-badge" data-i18n="pers.badge.designee">Bureau indépendant</span>
     </div>
     <div class="role-card">
       <div>
-        <div class="role" data-i18n="pers.8.role">Commissaire aux langues officielles</div>
-        <h3>Shirley C. MacLean</h3>
-        <p data-i18n="pers.8.desc">Enquête sur les plaintes liées à la Loi sur les langues officielles et fait la promotion des deux langues officielles. En poste depuis le 2 janvier 2020.</p>
+        <div class="role" data-i18n="pers.7.role">Commissaire à l’information et à la protection de la vie privée</div>
+        <h3>Andrew E. Fox</h3>
+        <p data-i18n="pers.7.desc">Révise les refus d’accès à l’information et les plaintes sur la vie privée. En poste depuis le 23 novembre 2020. Un deuxième mandat de cinq ans a commencé le 23 novembre 2025 (Gazette des Territoires du Nord-Ouest, A-519-2025).</p>
+        <p class="role-source"><a href="https://oipc-nt.ca/about/privacy-commissioner/" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
       </div>
-      <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
+      <span class="role-badge" data-i18n="pers.badge.designee">Bureau indépendant</span>
+    </div>
+    <div class="role-card">
+      <div>
+        <div class="role" data-i18n="pers.8.role">Commissaire aux langues par intérim</div>
+        <h3>Krista Carnogursky</h3>
+        <p data-i18n="pers.8.desc">Enquête sur les manquements à la Loi sur les langues officielles, qui en reconnaît onze : l’anglais, le chipewyan, le cri, l’esclave du Nord, l’esclave du Sud, le français, le gwich’in, l’inuinnaqtun, l’inuktitut, l’inuvialuktun et le tłı̨chǫ. Assure l’intérim depuis le 10 janvier 2025.</p>
+        <p class="role-source"><a href="https://olc-nt.ca/about/commissioner/" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+      </div>
+      <span class="role-badge" data-i18n="pers.badge.designee">Bureau indépendant</span>
     </div>
 
     <div class="info-box" data-i18n="pers.info">Ces personnes exercent des fonctions publiques officielles et sont nommées selon un processus prévu par la loi — c'est en cela que l'information ci-dessus est publique. Ça ne veut pas dire que tout ce qui les concerne devient public : je m'en tiens ici à leur fonction officielle, comme pour tout le reste du site.</div>
@@ -368,19 +356,17 @@ function goToFederal(evt){
       <div class="suggest-inner">
         <div>
           <h2 data-i18n="suggest.h">Un mot vous échappe ?</h2>
-          <p data-i18n="suggest.p">Si vous avez buté sur un terme en lisant un projet de loi ou un vote, d'autres aussi. Suggérez-le sur la page Facebook — il sera ajouté avec une définition en langage clair.</p>
+          <p data-i18n="suggest.p">Si vous avez buté sur un terme en lisant un projet de loi ou un vote, d'autres aussi. Suggérez-le sur la page Facebook et il sera ajouté avec une définition en langage clair.</p>
         </div>
         <a class="suggest-cta" href="https://www.facebook.com/dossierquebec" target="_blank" rel="noopener" data-i18n="suggest.cta">✉ Suggérer un terme</a>
       </div>
     </div>
 
-    <div class="section-head" id="sec-lobby"><div><h2 data-i18n="h.lobby">Le registre des lobbyistes</h2><div class="sub" data-i18n="lobby.sub">Qui est payé pour influencer les décisions publiques — et comment le consulter</div></div></div>
+    <div class="section-head" id="sec-lobby"><div><h2 data-i18n="h.lobby">Le lobbyisme</h2><div class="sub" data-i18n="lobby.sub">Qui parle aux ministres — ce qui est public et ce qui ne l’est pas</div></div></div>
     <div class="info-box" style="scroll-margin-top:12px;">
-      <p data-i18n="lobby.body" style="margin:0 0 8px;">Toute personne payée pour communiquer avec des <b>titulaires de charge publique</b> (ministres, député·e·s, hauts fonctionnaires…) afin d'influencer une décision doit s'inscrire au <b>Registre des lobbyistes</b>, tenu par le <b>Bureau du commissaire à l'intégrité</b>, un bureau indépendant. Les lobbyistes doivent y déclarer leurs activités.</p>
-      <p data-i18n="lobby.note" style="margin:0 0 10px; color:var(--slate); font-size:12.5px;">Pourquoi ce site ne reproduit pas ce registre : il n'est consultable qu'à travers l'outil de recherche officiel. Plutôt que d'en faire une copie qui ne serait ni fiable ni à jour, on renvoie directement aux outils publics officiels.</p>
-      <div style="font-size:12.5px; display:flex; flex-wrap:wrap; align-items:center; gap:2px 0;">
-        <a href="https://www.pxw1.snb.ca/snb9000/product.aspx?productid=A001PLOBBYSearch&amp;l=f" target="_blank" rel="noopener" style="color:var(--gold); white-space:nowrap;" data-i18n="lobby.link1">Rechercher dans le registre ↗</a><span style="color:var(--line); margin:0 8px;">·</span><a href="https://www.pxw1.snb.ca/snb9000/product.aspx?productid=A001PSNBCATLOBBY&amp;l=f" target="_blank" rel="noopener" style="color:var(--gold); white-space:nowrap;" data-i18n="lobby.link2">Accueil du registre ↗</a><span style="color:var(--line); margin:0 8px;">·</span><a href="https://oic-bci.ca/lobbyist-registry/?lang=fr" target="_blank" rel="noopener" style="color:var(--gold); white-space:nowrap;" data-i18n="lobby.link3">Commissaire à l'intégrité ↗</a>
-      </div>
+      <p data-i18n="lobby.body" style="margin:0 0 8px;"><b>Nous n’avons trouvé aucun registre des lobbyistes aux Territoires du Nord-Ouest.</b> Nous n’avons pas non plus trouvé de loi sur le lobbyisme dans la liste officielle des lois, qui date du 1<sup>er</sup> décembre 2023. Si un registre existe, écrivez-nous : nous l’ajouterons.</p>
+      <p data-i18n="lobby.note" style="margin:0 0 10px; color:var(--slate); font-size:12.5px;">Ce que nous avons trouvé : la Loi sur l’Assemblée législative et le Conseil exécutif interdit à un·e député·e de faire, contre paiement, des représentations pour quelqu’un d’autre au sujet d’un contrat ou d’un avantage du gouvernement ou d’une affaire liée à ses fonctions (article 78). Le gouvernement publie aussi les rencontres des ministres avec des personnes et des groupes de l’extérieur.</p>
+      <div style="font-size:12.5px;"><a href="https://engage.eia.gov.nt.ca/en/meeting-registry/" target="_blank" rel="noopener" style="color:var(--gold);" data-i18n="lobby.link1">Le registre des rencontres des ministres ↗</a></div>
     </div>
 
     <div class="section-head" id="sec-lexique"><div><h2 data-i18n="h.lexique">Lexique du jargon parlementaire</h2><div class="sub" data-i18n="h.lexique.sub">Pour comprendre le reste du site sans avoir fait un cours de science politique</div></div></div>
@@ -391,17 +377,27 @@ function goToFederal(evt){
       <div class="lexique-item" id="etapes">
         <dt data-i18n="lex.1.t">Projet de loi</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.1.d">Le texte qu'un député ou le gouvernement soumet à l'Assemblée pour qu'il devienne une loi. Il devient une vraie loi seulement une fois adopté puis sanctionné.</dd>
+        <dd data-i18n="lex.1.d">Le texte qu'un·e député·e ou le gouvernement soumet à l'Assemblée pour qu'il devienne une loi. Il devient une vraie loi seulement une fois adopté puis sanctionné.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.17.t">Première lecture</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.17.d">Le dépôt officiel du projet de loi à l’Assemblée. À partir de là, son texte est connu et il peut avancer vers la deuxième lecture.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.2.t">Deuxième lecture</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.2.d">La première grande étape : l'Assemblée débat de l'idée générale du projet de loi et vote pour dire si elle l'accepte, avant d'en étudier le détail article par article.</dd>
+        <dd data-i18n="lex.2.d">L'Assemblée débat de l'idée générale du projet de loi et vote pour dire si elle l'accepte, avant d'en étudier le détail article par article.</dd>
       </div>
       <div class="lexique-item" id="etape-etude">
         <dt data-i18n="lex.3.t">Étude en comité</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.3.d">L'étape où le projet de loi est passé au peigne fin, article par article, le plus souvent en comité plénier (toute l'Assemblée siégeant comme comité), parfois par un comité permanent. Des amendements peuvent y être proposés.</dd>
+        <dd data-i18n="lex.3.d">L’étape où le projet de loi est passé au peigne fin. Après la deuxième lecture, il va le plus souvent à un comité permanent, un petit groupe de député·e·s qui l’étudie et peut proposer des changements. Il revient ensuite devant toute l’Assemblée, réunie en comité plénier.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.18.t">Comité plénier</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.18.d">Toute l’Assemblée réunie en comité, pour étudier un projet de loi ou un autre sujet dans le détail. En anglais : « Committee of the Whole ».</dd>
       </div>
       <div class="lexique-item" id="etape-adoption">
         <dt data-i18n="lex.4.t">Troisième lecture</dt>
@@ -409,9 +405,9 @@ function goToFederal(evt){
         <dd data-i18n="lex.4.d">Le vote final de l'Assemblée sur l'ensemble du projet de loi, une fois l'étude en comité terminée.</dd>
       </div>
       <div class="lexique-item">
-        <dt data-i18n="lex.5.t">Sanction royale</dt>
+        <dt data-i18n="lex.5.t">Sanction</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.5.d">La toute dernière étape : le ou la lieutenant-gouverneur·e donne son assentiment officiel, et le projet de loi devient formellement une loi du Nouveau-Brunswick.</dd>
+        <dd data-i18n="lex.5.d">La toute dernière étape : la ou le commissaire des Territoires du Nord-Ouest donne sa sanction et le projet de loi devient une loi. Dans une province, ce rôle revient à la lieutenante-gouverneure ou au lieutenant-gouverneur.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.6.t">Comité</dt>
@@ -421,47 +417,47 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.14.t">Mémoire (en comité)</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.14.d">Un texte qu’un organisme, une entreprise ou un·e citoyen·ne soumet à un comité de l’Assemblée pour dire ce qu’il pense d’un projet de loi ou d’un sujet à l’étude : ce qu’il appuie, ce qu’il faudrait changer, ce qui l’inquiète. Certains sont invités à venir le présenter devant les député·e·s.</dd>
+        <dd data-i18n="lex.14.d">Un texte qu’un organisme, une entreprise ou un·e citoyen·ne soumet à un comité de l’Assemblée pour dire ce qu’il pense d’un projet de loi ou d’un sujet à l’étude : ce qu’il appuie, ce qu’il faudrait changer, ce qui l’inquiète. Les auteur·e·s sont parfois invité·e·s à venir le présenter devant les député·e·s.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.15.t">Mémoire ou lobbyisme?</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.15.d">Les deux cherchent à influencer une décision, pas de la même façon. Le <b>mémoire</b> est une prise de position publique, dans le cadre officiel d’un comité : on sait qui parle et sur quel sujet. Le <b>lobbyisme</b> se fait en privé : rencontres, appels ou courriels auprès d’un ministre, d’un cabinet ou de fonctionnaires. La loi oblige seulement à l’inscrire au registre des lobbyistes de la province, qui dit qui fait pression, pour qui et sur quel sujet, jamais ce qui s’est dit.</dd>
+        <dd data-i18n="lex.15.d">Les deux cherchent à influencer une décision, pas de la même façon. Le <b>mémoire</b> est une prise de position publique, dans le cadre officiel d’un comité : on sait qui parle et sur quel sujet. Le <b>lobbyisme</b> se fait en privé : rencontres, appels ou courriels auprès d’un·e ministre, d’un cabinet ou de fonctionnaires. Nous n’avons trouvé aucun registre des lobbyistes aux Territoires du Nord-Ouest.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.7.t">Vote par appel nominal</dt>
         <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
-        <dd data-i18n="lex.7.d">Un vote où le nom de chaque député·e et son choix (pour ou contre) sont consignés dans les Journaux de l'Assemblée — par opposition à un vote de vive voix, où seul le résultat est noté. Au Nouveau-Brunswick, la plupart des projets de loi passent de vive voix.</dd>
+        <dd data-i18n="lex.7.d">Un vote où le nom de chaque député·e et son choix sont consignés. Aux Territoires du Nord-Ouest, le greffe appelle les membres par leur circonscription, puis la présidence annonce le compte : pour, contre et abstentions. Le Hansard imprime le tout sous le titre « Recorded Vote ». C’est là que ce site lit les votes. La plupart des décisions se prennent sans cet appel.</dd>
       </div>
       <div class="lexique-item">
-        <dt data-i18n="lex.8.t">Journal de l'Assemblée</dt>
+        <dt data-i18n="lex.8.t">Votes and Proceedings (le registre des travaux)</dt>
         <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
-        <dd data-i18n="lex.8.d">Le compte rendu officiel, mais résumé, de chaque séance : décisions, votes, dépôts de documents. C'est là, et seulement là, que sont consignés les noms lors d'un vote par appel nominal.</dd>
+        <dd data-i18n="lex.8.d">Le registre des travaux de la Chambre, jour de séance par jour de séance : ce qui a été <i>fait</i>, plutôt que ce qui a été <i>dit</i>. Ce site lit plutôt le Hansard, qui donne les noms à chaque vote nominatif.</dd>
       </div>
       <div class="lexique-item">
-        <dt data-i18n="lex.9.t">Journal des débats</dt>
+        <dt data-i18n="lex.9.t">Hansard</dt>
         <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
-        <dd data-i18n="lex.9.d">La transcription complète, mot pour mot, de tout ce qui a été dit en Chambre — contrairement au Journal de l'Assemblée, qui ne fait que résumer les décisions.</dd>
+        <dd data-i18n="lex.9.d">La transcription de ce qui a été dit en Chambre, séance par séance. L’Assemblée la publie en Word et en PDF, en anglais.</dd>
       </div>
       <div class="lexique-item">
-        <dt data-i18n="lex.10.t">Leader parlementaire</dt>
+        <dt data-i18n="lex.10.t">Leader du gouvernement à l’Assemblée</dt>
         <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
-        <dd data-i18n="lex.10.d">Le député responsable d'organiser les travaux de son groupe à l'Assemblée — un peu le chef d'orchestre du calendrier et des débats pour son parti.</dd>
+        <dd data-i18n="lex.10.d">La ou le ministre qui organise les travaux du gouvernement à l’Assemblée : quels projets de loi sont appelés et quand.</dd>
       </div>
       <div class="lexique-item">
-        <dt data-i18n="lex.11.t">Whip</dt>
+        <dt data-i18n="lex.11.t">Gouvernement de consensus</dt>
         <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
-        <dd data-i18n="lex.11.d">Le député chargé de s'assurer que les membres de son groupe parlementaire sont présents aux votes et suivent la ligne du parti.</dd>
+        <dd data-i18n="lex.11.d">La façon de gouverner des Territoires du Nord-Ouest. Il n’y a pas de partis : chaque personne est élue à titre individuel dans sa circonscription. Les 19 député·e·s élisent la présidence au scrutin secret et choisissent aussi la ou le premier ministre et les ministres. Celles et ceux qui ne sont ni ministres ni à la présidence s’appellent « Regular Members », les député·e·s ordinaires. Il n’y a donc ni opposition officielle ni ligne de parti.</dd>
       </div>
       <div class="lexique-item">
-        <dt data-i18n="lex.12.t">Ministre délégué / Ministre responsable de</dt>
+        <dt data-i18n="lex.12.t">Ministre responsable de</dt>
         <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
-        <dd data-i18n="lex.12.d">Un ministre qui n'est pas le grand titulaire d'un ministère, mais qui a la charge officielle d'un dossier précis à l'intérieur ou en marge de celui-ci.</dd>
+        <dd data-i18n="lex.12.d">La ou le ministre qui a la charge d’un organisme ou d’un dossier précis, souvent en plus d’un ministère. Exemple : la Société d’énergie des Territoires du Nord-Ouest.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.13.t">Présence (%)</dt>
         <span class="lex-badge cat-outils" data-i18n="lexcat.outils">Outils citoyens</span>
-        <dd data-i18n="lex.13.d">Le chiffre affiché sous chaque député·e : sur les votes par appel nominal consignés dans les Journaux de la législature, la part de ceux où cette personne apparaît comme pour ou contre — donc était présente pour voter, peu importe le sens de son vote. Le compte débute au premier vote de la législature, ou au jour de l'élection partielle pour une personne élue en cours de route. L'Assemblée ne publie pas d'assiduité officielle ; c'est un indicateur de présence, pas une mesure officielle. Les votes par appel nominal sont rares au Nouveau-Brunswick : le chiffre repose sur peu de votes.</dd>
+<dd data-i18n="lex.pres.vide">La part des votes nominatifs auxquels une personne a répondu : pour, contre ou abstention, peu importe le sens. C’est un indicateur calculé par le site, pas une mesure officielle. Il n’est pas affiché pour l’instant : les votes ne sont pas encore relevés.</dd>
       </div>
     </dl>
     </div>
@@ -469,21 +465,18 @@ function goToFederal(evt){
     <!-- Bande jaune « suggérer un terme » (maquette) — le canal de contact
          existant est la page Facebook : pas de courriel inventé. -->
 
-    <div class="section-head" id="sec-apropos"><div><h2 data-i18n="h.apropos">D'où viennent ces données, et comment aller plus loin</h2></div></div>
+    <div class="section-head" id="sec-apropos"><div><h2 data-i18n="h.apropos">D'où viennent ces données et comment aller plus loin</h2></div></div>
 
     <div id="body-apropos">
 
     <div class="bill">
       <h3 data-i18n="apropos.sources.h">Sources publiques utilisées ici</h3>
-      <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.p">
-        <b style="color:var(--ink)">Projets de loi</b> — legnb.ca, « État des projets de loi » de chaque session de la législature, en français et en anglais : étapes, dates de chaque lecture.<br>
-        <b style="color:var(--ink)">Détails des projets de loi</b> (type, parrain, texte officiel) — legnb.ca, fiche de chaque projet dans les deux langues.<br>
-        <b style="color:var(--ink)">Résumés des projets de loi</b> — générés par intelligence artificielle (API Claude) à partir du texte officiel tel que déposé, une passe par langue ; chaque résumé est identifié comme tel sur le site.<br>
-        <b style="color:var(--ink)">Votes nominatifs</b> — les Journaux quotidiens de l'Assemblée (PDF, legnb.ca), le seul endroit où les noms sont consignés.<br>
-        <b style="color:var(--ink)">Conseil exécutif</b> — legnb.ca, page du Conseil exécutif, en français et en anglais.<br>
-        <b style="color:var(--ink)">Député·e·s</b> — legnb.ca, liste officielle des parlementaires en fonction. Leurs courriels ne sont pas repris : legnb.ca les masque.<br>
-        <b style="color:var(--ink)">Présence (%)</b> — calculée à partir des votes nominatifs ci-dessus (voir la définition dans le lexique) ; aucune source externe.
+      <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.vide">
+        <b style="color:var(--ink)">Député·e·s, circonscriptions et ministres</b> — le <a href="https://www.ntlegislativeassembly.ca/file/chamber-seating-plan" target="_blank" rel="noopener">plan officiel de la Chambre</a>, lu le 23 décembre 2026. Les titres français des ministres sont traduits par DossierNWT.<br>
+        <b style="color:var(--ink)">Commissaire et bureaux indépendants</b> — le site officiel de chacun, ou la Gazette des Territoires du Nord-Ouest. Le lien est sur chaque fiche.<br>
+        <b style="color:var(--ink)">Projets de loi, votes et courriels</b> — aucune donnée pour l’instant. Le site de l’Assemblée limite les lectures automatiques et protège les courriels contre les robots.
       </p>
+
     </div>
 
     </div>
@@ -507,21 +500,15 @@ function goToFederal(evt){
 
   <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
        envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
-       quelqu'un de Bathurst n'y trouvait rien. DossierNBrunswick a maintenant la sienne, avec les
-       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
+       DossierNWT a la sienne, avec douze municipalités et l'état de chacune, relevé le 23 déc. 2026.
        Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
        qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
        /api/represente, qui envoie le tout par courriel. -->
   
 
-  <!-- ARCHIVES (N.-B., Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
-       chacune (projets de loi, votes), dessinées par commun/dq.js (renderArchives) depuis
-       data/archives/index.json. La 61e y entrera seule à l'ouverture de la 62e ; d'ici là, la
-       page le dit. Pas de promesses ni d'anciens ministres, contrairement à DQ. -->
   <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
   
 
-  
 
   <!-- LEXIQUE (fusion : personnes, lexique, apropos) -->
   
@@ -568,9 +555,6 @@ function goToFederal(evt){
     <a href="/" data-i18n="nav.apercu">Aperçu</a>
     <a href="/ministres" data-i18n="nav.ministres">Ministres</a>
     <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
-    <a href="/votes" data-i18n="nav.votes">Votes</a>
-    <a href="/archives" data-i18n="nav.archives">Archives</a>
-    <a href="/nouvelles-lois" data-i18n="fil.nouvelleslois">Nouvelles lois</a>
     <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
     <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>
     <a href="/mon-dossier" data-i18n="nav.mondossier">Mon dossier</a>
@@ -579,11 +563,11 @@ function goToFederal(evt){
     </span>
   </nav>
   <div class="footer-inner">
-  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l'Assemblée législative du Nouveau-Brunswick ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-left-line"><span id="footerLeft">Site non officiel — informations publiées par l’Assemblée législative des Territoires du Nord-Ouest ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
   <span class="footer-right-group">
     <a class="footer-gh" href="/regles" data-i18n="footer.regles">Les règles</a>
     <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
-    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernbrunswick" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernwt" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
   </span>
   </div>
 </footer>

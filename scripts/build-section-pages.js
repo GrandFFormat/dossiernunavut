@@ -20,7 +20,12 @@ import { nouvellesLois } from './build-nouvelles-lois.js';
 import { slugMinistre } from './build-minister-pages.js';
 import { PAGES_EN } from './pages-en.js';
 
-const BASE = 'https://dossiernbrunswick.ca';
+// La date affichée est celle de la LECTURE des données, jamais celle de la fabrication des pages.
+const LU_LE = String(JSON.parse(readFileSync('data/ministers.json', 'utf8')).scrapedAt || new Date().toISOString()).slice(0, 10);
+// Qui préside l'Assemblée (rôle « speaker » de data/deputes.json).
+const PRESIDENCE = JSON.parse(readFileSync('data/deputes.json', 'utf8')).deputes?.find((d) => d.role === 'speaker')?.name;
+
+const BASE = 'https://dossiernwt.ca';
 const SRC = 'gabarit.html';
 const CSS_PATH = 'commun/dq.css';
 const JS_PATH = 'commun/dq.js';
@@ -42,7 +47,6 @@ const JEUX = [
   { marqueur: 'DEPUTE_EMAILS', consts: ['deputeEmails'] },
   { marqueur: 'NEWS_DATA', consts: ['newsItems'] },
   { marqueur: 'PETITIONS_DATA', consts: ['petitions'] },
-  { marqueur: 'PROMISES_DATA', consts: ['promises'] },
 ];
 
 // Extrait la valeur d'un `const X = …;` de premier niveau, en s'arrêtant au point-virgule qui
@@ -111,6 +115,7 @@ function extraireDonnees() {
   const derives = {
     stats: {
       ministres: valeurs.ministers.length,
+      deputes: valeurs.deputesRaw.length,
       projets: valeurs.bills.length,
       votes: valeurs.votes.length,
       // N.-B. : la prochaine séance de la Chambre (scrapers/calendrier.js), pour le bandeau d'état.
@@ -159,12 +164,11 @@ function extraireDonnees() {
     // ⚠️ Volontairement ABSENT de `donnees` : commun/dq.js ne va le chercher que si l'agrégat
     // renvoie un projet dont la page n'a pas le titre. Une page où rien n'est challengé ne
     // paie rien.
+    // enBref (18 déc. 2026) : sans lui, seuls les 4 projets de l'accueil montraient leur phrase
+    // dans la bande des plus consultés. Les autres venaient d'ici et n'avaient que le titre.
     challengeBills: valeurs.bills.map((b) => ({
       id: b.id, num: b.num, title: b.title, titleEn: b.titleEn,
-      status: b.status, step: b.step, lastActivity: b.lastActivity,
-      // « En bref » : cette liste allégée nourrit la bande des plus consultés. Sans ce champ,
-      // la bande montrerait le titre officiel pendant que les cartes montrent la phrase.
-      enBref: b.enBref ?? null,
+      status: b.status, step: b.step, lastActivity: b.lastActivity, enBref: b.enBref ?? null,
     })),
   };
   for (const [nom, valeur] of Object.entries(derives)) {
@@ -186,7 +190,7 @@ function extraireDonnees() {
 // affiche les trois compteurs partout. Elle les comptait dans les jeux complets, que la plupart
 // des pages ne chargent plus — elle affichait « 0 vote nominatif » depuis le découpage.
 //
-// RÉFÉRENCEMENT (21 sept. 2026). `title` suit la formule « Sujet — DossierNBrunswick », 65 caractères
+// RÉFÉRENCEMENT (21 sept. 2026). `title` suit la formule « Sujet — DossierNWT », 65 caractères
 // au plus ; `desc` fait entre 120 et 165 caractères. Le <h1> de chaque page s'ouvre sur le même
 // sujet (span .hero-sujet dans gabarit.html). `fil` est le nom de la page dans le fil d'Ariane
 // (visible et JSON-LD) ; `cle` sa traduction. `frequence` et `priorite` vont au sitemap. Les
@@ -196,31 +200,31 @@ const PAGES = [
   {
     fichier: 'index.html', vue: 'apercu', onglet: 'apercu', url: '/',
     donnees: ['newsItems', 'petitions', 'apercuBills', 'deputesRaw', 'stats'],
-    title: "L'Assemblée du Nouveau-Brunswick en clair — DossierNBrunswick",
-    desc: "Suivez l'Assemblée législative du Nouveau-Brunswick en langage clair : projets de loi et leurs étapes, votes nominatifs de chaque député·e, Conseil exécutif.",
+    title: "L’Assemblée législative des T.N.‑O. en clair — DossierNWT",
+    desc: "Qui siège à l’Assemblée législative des Territoires du Nord-Ouest : les 19 député·e·s, le Conseil exécutif et le vocabulaire parlementaire, en langage clair.",
     frequence: 'daily', priorite: '1.0',
   },
   {
     fichier: 'ministres.html', vue: 'ministres', onglet: 'ministres', url: '/ministres',
     donnees: ['ministers', 'deputesRaw', 'deputeEmails', 'presences', 'historiqueLeg', 'billsParrains'],
-    title: 'Le Conseil exécutif du Nouveau-Brunswick — DossierNBrunswick',
-    desc: "Qui siège au Conseil exécutif du Nouveau-Brunswick : chaque ministre et ses portefeuilles, puis les 49 député·e·s de l'Assemblée législative, parti par parti.",
+    title: 'Le Conseil exécutif des T.N.‑O. — DossierNWT',
+    desc: "Qui siège au Conseil exécutif des Territoires du Nord-Ouest : chaque ministre et ses responsabilités, puis les autres député·e·s de l’Assemblée. Aucun parti.",
     fil: 'Ministres et député·e·s', cle: 'fil.ministres', frequence: 'weekly', priorite: '0.8',
   },
   {
-    fichier: 'projets-de-loi.html', vue: 'projets', onglet: 'projets', url: '/projets-de-loi',
+    fichier: 'projets-de-loi.html', siVide: 'bills', vue: 'projets', onglet: 'projets', url: '/projets-de-loi',
     donnees: ['bills', 'deputesRaw'],
-    title: 'Projets de loi du Nouveau-Brunswick — DossierNBrunswick',
-    desc: "Les projets de loi de l'Assemblée législative du Nouveau-Brunswick, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.",
+    title: 'Projets de loi des Territoires du Nord-Ouest — DossierNWT',
+    desc: "Les projets de loi de l’Assemblée législative des Territoires du Nord-Ouest, avec leur étape réelle et la date de chaque lecture et le lien vers le texte officiel.",
     fil: 'Projets de loi', cle: 'fil.projets', frequence: 'daily', priorite: '0.9',
   },
   {
     // Plus d'onglet depuis le 30 oct. 2026 : les votes vivent dans les cartes des projets de loi.
     // La page reste en ligne et indexée, liée du pied de page et de /projets-de-loi.
-    fichier: 'votes.html', vue: 'votes', onglet: null, url: '/votes',
+    fichier: 'votes.html', siVide: 'votes', vue: 'votes', onglet: null, url: '/votes',
     donnees: ['votes', 'deputesRaw', 'billsTitres'],
-    title: "Votes nominatifs au Nouveau-Brunswick — DossierNBrunswick",
-    desc: "Les votes nominatifs de l'Assemblée législative du Nouveau-Brunswick, lus dans ses Journaux : qui a voté pour ou contre, député·e par député·e, sans interprétation.",
+    title: "Votes nominatifs à l’Assemblée des T.N.‑O. — DossierNWT",
+    desc: "Les votes nominatifs de l’Assemblée législative des Territoires du Nord-Ouest : qui a voté pour, contre ou s’est abstenu, nom par nom, sans verdict.",
     fil: 'Votes', cle: 'fil.votes', frequence: 'daily', priorite: '0.9',
   },
   {
@@ -229,33 +233,24 @@ const PAGES = [
     // une liste de villes québécoises.
     fichier: 'represente-ta-ville.html', vue: 'represente', onglet: null, url: '/represente-ta-ville',
     donnees: [],
-    title: 'Représentez votre ville — DossierNBrunswick',
-    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierNBrunswick : comment ça marche, ce que ça coûte, et le prix de chaque ville.",
+    title: 'Représentez votre ville — DossierNWT',
+    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierNWT : comment ça marche, ce que ça coûte et le prix de chaque ville.",
     fil: 'Représentez votre ville', cle: 'fil.rtv', frequence: 'monthly', priorite: '0.6',
   },
   {
-    // Les lois sanctionnées depuis janvier 2026, mois par mois (14 déc. 2026, repris de DossierQuébec) :
+    // Les lois sanctionnées en 2026, mois par mois (14 déc. 2026, repris de DossierQuébec) :
     // scripts/build-nouvelles-lois.js et data/nouvelles-lois.json. Onglet « Loi + ».
-    fichier: 'nouvelles-lois.html', vue: 'nouvelles-lois', onglet: 'nouvelles-lois', url: '/nouvelles-lois',
+    fichier: 'nouvelles-lois.html', siVide: 'lois', vue: 'nouvelles-lois', onglet: 'nouvelles-lois', url: '/nouvelles-lois',
     donnees: [],
-    title: "Nouvelles lois du Nouveau-Brunswick par mois — DossierNBrunswick",
-    desc: "Chaque loi du Nouveau-Brunswick sanctionnée depuis janvier 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
+    title: "Nouvelles lois des T.N.‑O., mois par mois — DossierNWT",
+    desc: "Chaque loi des Territoires du Nord-Ouest sanctionnée en 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
     fil: "Nouvelles lois", cle: 'fil.nouvelleslois', frequence: 'weekly', priorite: '0.8',
-  },
-  {
-    // Les législatures terminées (N.-B., 9 nov. 2026, comme chez DQ) : leurs projets de loi et leurs
-    // votes. La liste se dessine depuis data/archives/index.json ; vide jusqu'à la 62e législature.
-    fichier: 'archives.html', vue: 'archives', onglet: 'archives', url: '/archives',
-    donnees: [],
-    title: "Archives de l'Assemblée législative — DossierNBrunswick",
-    desc: "Les législatures terminées de l'Assemblée législative du Nouveau-Brunswick : leurs projets de loi et leurs votes nominaux, tels qu'ils étaient à la dernière séance.",
-    fil: 'Archives', cle: 'fil.archives', frequence: 'monthly', priorite: '0.5',
   },
   {
     fichier: 'lexique.html', vue: 'lexique', onglet: 'lexique', url: '/lexique',
     donnees: [],
-    title: "Lexique de l'Assemblée législative — DossierNBrunswick",
-    desc: "Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l'Assemblée législative du Nouveau-Brunswick expliqué simplement, sources à l'appui.",
+    title: "Lexique de l’Assemblée législative — DossierNWT",
+    desc: "Première lecture, sanction, vote nominatif, gouvernement de consensus : le vocabulaire de l’Assemblée législative des T.N.‑O. expliqué simplement.",
     fil: 'Lexique', cle: 'fil.lexique', frequence: 'monthly', priorite: '0.6',
   },
   {
@@ -266,8 +261,8 @@ const PAGES = [
     // séparés ».
     fichier: 'mon-dossier.html', vue: 'mondossier', onglet: 'mondossier', url: '/mon-dossier', prive: true,
     donnees: ['bills'],
-    title: 'Mon dossier — DossierNBrunswick',
-    desc: "Votre espace à l'Assemblée législative : les projets de loi que vous suivez, les ministres et député·e·s suivis, vos mots-clés et votre alerte du matin.",
+    title: 'Mon dossier — DossierNWT',
+    desc: "Votre espace à l’Assemblée législative : les ministres et député·e·s que vous suivez, réunis au même endroit. Un compte gratuit suffit, sans mot de passe.",
     fil: 'Mon dossier', cle: 'fil.mondossier', frequence: 'weekly', priorite: '0.1',
   },
   {
@@ -275,32 +270,32 @@ const PAGES = [
     // hors du sitemap.
     fichier: '404.html', vue: 'introuvable', onglet: null, url: '/404', prive: true,
     donnees: [],
-    title: 'Page introuvable (404) — DossierNBrunswick',
-    desc: "Cette page n'existe pas sur DossierNBrunswick, ou son adresse a changé. Les projets de loi, les votes et le Conseil exécutif sont à un clic d'ici.",
+    title: 'Page introuvable (404) — DossierNWT',
+    desc: "Cette page n'existe pas sur DossierNWT, ou son adresse a changé. Le Conseil exécutif, les député·e·s et le lexique sont à un clic d'ici.",
     fil: 'Page introuvable', cle: 'fil.introuvable', frequence: 'yearly', priorite: '0.1',
   },
   {
     // Les règles de sources du site (5 oct. 2026), lien dans le pied de page.
     fichier: 'regles.html', vue: 'regles', onglet: null, url: '/regles',
     donnees: [],
-    title: 'Les règles de sources du site — DossierNBrunswick',
-    desc: "Les neuf règles de DossierNBrunswick sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, citations mot pour mot, aucun verdict.",
+    title: 'Les règles de sources du site — DossierNWT',
+    desc: "Les six règles de DossierNWT sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, refus des sites respecté, texte officiel d’abord.",
     fil: 'Les règles', cle: 'fil.regles', frequence: 'monthly', priorite: '0.5',
   },
   {
     // N.-B. (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête.
     fichier: 'benevoles.html', vue: 'benevoles', onglet: null, url: '/benevoles',
     donnees: [],
-    title: 'Bénévoles : résumés de projets de loi — DossierNBrunswick',
-    desc: "Aidez à remplacer les résumés IA des projets de loi du Nouveau-Brunswick par des résumés écrits et relus par des personnes, sur r/DossierCanada.",
+    title: 'Bénévoles : résumés de projets de loi — DossierNWT',
+    desc: "Aidez à écrire les premiers résumés en langage clair des projets de loi des Territoires du Nord-Ouest, sur r/DossierCanada. Aucun n’est encore sur le site.",
     fil: 'Bénévoles', cle: 'fil.benevoles', frequence: 'monthly', priorite: '0.4',
   },
   // N.-B. (Martin, 7 nov. 2026) : pas de page /abonnement pour l'instant.
   {
     fichier: 'sources.html', vue: 'bd', onglet: null, url: '/sources',
     donnees: ['journal'],
-    title: 'Mises à jour du site — DossierNBrunswick',
-    desc: "Ce qui change sur DossierNBrunswick, site citoyen indépendant qui rend lisible l'Assemblée législative du Nouveau-Brunswick, et qui est derrière le projet.",
+    title: 'Mises à jour du site — DossierNWT',
+    desc: "Ce qui change sur DossierNWT, site citoyen indépendant qui rend lisible l’Assemblée législative des Territoires du Nord-Ouest et qui est derrière le projet.",
     fil: 'Mises à jour du site', cle: 'fil.bd', frequence: 'weekly', priorite: '0.4',
   },
 ];
@@ -318,10 +313,10 @@ const ht = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<'
 const ORGANISATION = {
   '@type': 'Organization',
   '@id': `${BASE}/#organisation`,
-  name: 'DossierNBrunswick',
+  name: 'DossierNWT',
   url: `${BASE}/`,
-  logo: { '@type': 'ImageObject', url: `${BASE}/commun/nb-512.png`, width: 512, height: 512 },
-  sameAs: ['https://github.com/GrandFFormat/dossiernbrunswick'],
+  logo: { '@type': 'ImageObject', url: `${BASE}/commun/nt-512.png`, width: 512, height: 512 },
+  sameAs: ['https://github.com/GrandFFormat/dossiernwt'],
 };
 function jsonLd(page) {
   const donnees = page.url === '/'
@@ -329,7 +324,7 @@ function jsonLd(page) {
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'WebSite', '@id': `${BASE}/#site`, name: 'DossierNBrunswick', url: `${BASE}/`,
+          '@type': 'WebSite', '@id': `${BASE}/#site`, name: 'DossierNWT', url: `${BASE}/`,
           description: page.desc, inLanguage: 'fr-CA', publisher: { '@id': `${BASE}/#organisation` },
         },
         ORGANISATION,
@@ -356,9 +351,15 @@ function jsonLd(page) {
 // retire dès que les vraies cartes sont affichées (voir [data-prerendu]).
 //
 // Même source que les cartes (les JSON de data/site/) : rien ici n'est rédigé à la main.
-// N.-B. : une seule source, l'Assemblée législative (le nom ASSNAT est gardé pour suivre DQ).
-const ASSNAT = '<a href="https://www.legnb.ca/" rel="noopener">legnb.ca</a>';
-const QUEBEC_CA = '<a href="https://www.legnb.ca/fr/parlementaires/conseil-executif" rel="noopener">legnb.ca</a>';
+// Ce que dit une liste vide : pourquoi elle l'est, et où aller. commun/dq.js (listeVide) dit la même chose.
+const VIDE = {
+  bills: ['Aucun projet de loi ici pour l’instant. Le site de l’Assemblée législative limite les lectures automatiques et on n’a pas encore pu tout relever. Les projets de loi se consultent sur', 'No bills here yet. The Legislative Assembly’s website limits automated reading and we have not been able to collect everything yet. Bills can be read on'],
+  votes: ['Aucun vote ici pour l’instant. Le site de l’Assemblée législative limite les lectures automatiques et on n’a pas encore pu tout relever. Le compte rendu officiel des débats, le Hansard, se consulte sur', 'No votes here yet. The Legislative Assembly’s website limits automated reading and we have not been able to collect everything yet. Hansard, the official record of debates, can be read on'],
+};
+const vide = (jeu, en) => `<div class="prerendu" data-prerendu="${jeu}">\n      <p class="no-results">${VIDE[jeu][en ? 1 : 0]} ${ASSNAT}.</p>\n    </div>`;
+// Une seule source, l'Assemblée législative (le nom ASSNAT est gardé pour suivre DQ).
+const ASSNAT = '<a href="https://www.ntlegislativeassembly.ca/" rel="noopener">ntlegislativeassembly.ca</a>';
+const SOURCE_CABINET = '<a href="https://www.ntlegislativeassembly.ca/file/chamber-seating-plan" rel="noopener">ntlegislativeassembly.ca</a>';   // la liste du Cabinet : c'est de la que viennent les ministres
 // Le mot sur JavaScript n'a sa place que là où il y a des filtres ou une recherche.
 const SANS_JS = '<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript>';
 // `jeu` : le fichier de data/site/ dont dépend la liste. commun/dq.js ne retire une liste que si
@@ -376,13 +377,14 @@ const slugDe = (b) => (b.legislature && b.introSession ? `${b.num}-${b.legislatu
 const projet = (b, en = false) => {
   const s = slugDe(b);
   const nom = en ? `Bill ${ht(b.num)}` : `Projet de loi n° ${ht(b.num)}`;
-  // « En bref » (19 déc. 2026) : la phrase claire prend la place du titre, ici comme sur la carte.
-  // C’est le HTML SERVI, celui que les robots de recherche lisent. Un projet sans phrase, faute
-  // de résumé, garde son titre.
+  // « En bref » (18 déc. 2026) : la phrase claire prend la place du titre, ici comme sur la carte
+  // du projet. Ce bloc est le HTML servi avant que le script arrive : sans ce changement, la page
+  // affichait le titre officiel une fraction de seconde, puis la phrase.
+  // Un projet sans phrase (n° 33, 37, 44) garde son titre.
   const court = b.enBref && (en ? b.enBref.en : b.enBref.fr);
   const titre = court || (en ? (b.titleEn || b.title) : b.title);
   const note = en ? (b.noteEn || b.note) : b.note;
-  const tag = court ? `${ht(en ? (b.titleEn || b.title) : b.title)}</span> <span class="enbref-tag">${en ? 'In short' : 'En bref'} · </span>` : '';
+  const tag = court ? `${ht(b.titleEn || b.title)}${en ? '' : ' <span class="sur-titre-langue">(titre officiel, en anglais)</span>'}</span> <span class="enbref-tag">${en ? 'In short' : 'En bref'} · </span>` : '';
   return `${court ? '<span class="sur-titre-officiel">' : ''}<b>${s ? `<a href="${en ? '/en' : ''}/projets-de-loi/${s}">${nom}</a>` : nom}</b> — ${tag}${ht(titre)}${note ? ` <span class="pr-meta">· ${ht(note)}</span>` : ''}`;
 };
 // Même normalisation que norm() dans commun/dq.js : c'est elle qui sépare les ministres du reste
@@ -410,31 +412,37 @@ function prerendus(valeurs, en = false) {
   const sujetVote = (v) => {
     const b = v.billId ? parId.get(v.billId) : null;
     const s = b ? slugDe(b) : null;
-    if (en) return b ? `<a href="/en/projets-de-loi/${s}">Bill ${ht(b.num)}</a> — ${ht(b.titleEn || b.title)}` : ht(v.subject);
-    const sujet = `${v.stage ? `${ht(v.stage)} — ` : ''}${v.billNum && !/^projet de loi n[°o]\s*\d/i.test(String(v.subject || '')) ? `projet de loi n° ${ht(v.billNum)} — ` : ''}${ht(v.subject)}`;
+    // v.subject vaut null quand le Hansard ne nomme que l'étape : sans ce garde-fou, la page
+    // prérendue écrivait « null », et c'est elle que lisent Google et les IA.
+    const sujetFr = v.subject || `${v.stage || ''} — ${v.date}`.trim();
+    const sujetEn = v.subjectEn || `${v.stageEn || v.stage || ''} — ${v.date}`.trim();
+    if (en) return b ? `<a href="/en/projets-de-loi/${s}">Bill ${ht(b.num)}</a> — ${ht(b.titleEn || b.title)}` : ht(sujetEn);
+    const sujet = v.subject
+      ? `${v.stage ? `${ht(v.stage)} — ` : ''}${v.billNum && !/^projet de loi n[°o]\s*\d/i.test(String(v.subject)) ? `projet de loi n° ${ht(v.billNum)} — ` : ''}${ht(v.subject)}`
+      : ht(sujetFr);
     return s ? `<a href="/projets-de-loi/${s}">${sujet}</a>` : sujet;
   };
   return {
     nouvellesLois: nouvellesLois(valeurs.bills),
-    apercuBills: bloc('apercuBills', en ? 'Recently active bills' : 'Projets de loi récemment actifs', bills.slice(0, 4).map((b) => projet(b, en)),
+    apercuBills: !bills.length ? vide('bills', en).replace('data-prerendu="bills"', 'data-prerendu="apercuBills"') : bloc('apercuBills', en ? 'Recently active bills' : 'Projets de loi récemment actifs', bills.slice(0, 4).map((b) => projet(b, en)),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),
-    newsList: bloc('newsItems', en ? 'What’s new at the Legislative Assembly' : 'Quoi de neuf à l’Assemblée législative',
+    newsList: bloc('newsItems', en ? 'What’s new at the Legislative Assembly' : 'Quoi de neuf à l\'Assemblée législative',
       [...valeurs.newsItems].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 8)
         .map((n) => `<span class="pr-meta">${ht((en ? n.labelEn : n.label) || d(n.date))} —</span> ${ht(en ? (n.textEn || n.text) : n.text)}`),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),
     ministresGrid: bloc('ministers', en ? 'Executive Council' : 'Conseil exécutif',
-      valeurs.ministers.map((m) => `<b><a href="${prefixe}/ministres/${slugMinistre(m.name)}">${ht(m.name)}</a></b> — ${ht(en ? (m.roleEn || m.role) : m.role)} <span class="pr-meta">(${ht(m.party)})</span>`),
+      valeurs.ministers.map((m) => `<b><a href="${prefixe}/ministres/${slugMinistre(m.name)}">${ht(m.name)}</a></b> — ${ht(en ? (m.roleEn || m.role) : m.role)}`),
       en
-        ? `New Brunswick’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Official source: ${QUEBEC_CA}.`
-        : `Le Conseil exécutif du Nouveau-Brunswick compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].toLowerCase())} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source officielle : ${QUEBEC_CA}.`, !en),
+        ? `The Executive Council of the Northwest Territories has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(LU_LE)}). Official source: ${SOURCE_CABINET}.`
+        : `Le Conseil exécutif des Territoires du Nord-Ouest compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].replace(/^./, (c) => c.toLowerCase()))} (au ${dateFr(LU_LE)}). Source officielle : ${SOURCE_CABINET}.`, !en),
     deputesList: bloc('deputesRaw', en ? 'The rest of the Assembly' : 'Le reste de l’Assemblée',
-      deputes.map((x) => `${ht(x[0])} — ${ht(x[1])} <span class="pr-meta">(${ht(x[3])})</span>`),
+      deputes.map((x) => `${ht(x[0])} — ${ht(x[1])}${x[0] === PRESIDENCE ? (en ? ', Speaker of the Assembly' : ', présidence de l’Assemblée') : ''}`),
       en ? `The other ${deputes.length} MLAs. Official source: ${ASSNAT}.` : `Les ${deputes.length} autres député·e·s. Source officielle : ${ASSNAT}.`, !en),
-    billsList: bloc('bills', en ? 'Bills' : 'Projets de loi', bills.map((b) => projet(b, en)),
+    billsList: !bills.length ? vide('bills', en) : bloc('bills', en ? 'Bills' : 'Projets de loi', bills.map((b) => projet(b, en)),
       en ? `The ${bills.length} bills, most recently active first. Full text of each: ${ASSNAT}.` : `Les ${bills.length} projets de loi, du plus récemment actif au plus ancien. Texte intégral de chacun : ${ASSNAT}.`, !en),
-    votesList: bloc('votes', en ? 'Recent recorded divisions' : 'Votes nominatifs récents', votesRecents.map((v) =>
-      `<span class="pr-meta">${ht(d(v.date))} —</span> ${sujetVote(v)} <span class="pr-meta">· ${en ? 'yeas' : 'pour'} ${ht(v.totals?.pour)}, ${en ? 'nays' : 'contre'} ${ht(v.totals?.contre)}, ${en ? 'abstentions' : 'abstentions'} ${ht(v.totals?.abstentions)}</span>`),
-      en ? `The ${votesRecents.length} most recent divisions, out of ${valeurs.votes.length}. Official source: the Journals of the Assembly, ${ASSNAT}.` : `Les ${votesRecents.length} votes les plus récents, sur ${valeurs.votes.length}. Source officielle : les Journaux de l’Assemblée, ${ASSNAT}.`, !en),
+    votesList: !valeurs.votes.length ? vide('votes', en) : bloc('votes', en ? 'Recent recorded votes' : 'Votes nominatifs récents', votesRecents.map((v) =>
+      `<span class="pr-meta">${ht(d(v.date))} —</span> ${sujetVote(v)} <span class="pr-meta">· ${en ? 'in favour' : 'pour'} ${ht(v.totals?.pour)}, ${en ? 'opposed' : 'contre'} ${ht(v.totals?.contre)}, ${en ? 'abstentions' : 'abstentions'} ${ht(v.totals?.abstentions)}</span>`),
+      en ? `The ${votesRecents.length} most recent recorded votes, out of ${valeurs.votes.length}. Official source: the Assembly's Hansard, ${ASSNAT}.` : `Les ${votesRecents.length} votes les plus récents, sur ${valeurs.votes.length}. Source officielle : le Hansard de l’Assemblée, ${ASSNAT}.`, !en),
     // Les 20 plus récentes seulement, comme la page vivante : sans plafond, le journal ferait
     // grossir /sources sans fin.
     journal: bloc('journal', en ? 'Site updates' : 'Mises à jour du site', journalTrie.slice(0, JOURNAL_PREMIERES).map((e) =>
@@ -445,25 +453,6 @@ function prerendus(valeurs, en = false) {
   };
 }
 
-// Les rangées de filtres de /promesses : vides dans le HTML, elles prenaient 140 px d'un coup à
-// l'arrivée des données et poussaient toute la liste vers le bas (CLS mesuré à 0,1). On les écrit
-// ici avec les MÊMES libellés et compteurs que renderPromFilters() (commun/dq.js), sans les
-// couleurs, qui viennent du script : même hauteur dès le premier affichage, puis le script les
-// remplace à l'identique, en couleur.
-function filtresPromesses(promesses) {
-  const n = (f) => promesses.filter(f).length;
-  const btn = (texte, compte, action, classe = '') => `<button class="qf-btn${classe}" onclick="${action}">${ht(texte)} <span class="qf-n">${compte}</span></button>`;
-  const partis = [...new Set(promesses.map((p) => p.party))];
-  const sujets = [...new Set(promesses.map((p) => p.theme))].sort();
-  const js = (x) => String(x).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-  return {
-    partis: [btn('Tous', promesses.length, "setPromParty('tous')", ' active'),
-      ...partis.map((x) => btn(x, n((p) => p.party === x), `setPromParty('${js(x)}')`)),
-      `<button class="qf-btn qf-renvoi" onclick="allerAuxComparateurs()">Médias <span class="qf-n">4</span> ↓</button>`].join(''),
-    sujets: [btn('Tous', promesses.length, "setPromTheme('tous')", ' active'),
-      ...sujets.map((x) => btn(x, n((p) => p.theme === x), `setPromTheme('${js(x)}')`))].join(''),
-  };
-}
 
 // Découpe le modèle : le tronc commun d'un côté, chaque vue de l'autre.
 function decouper() {
@@ -549,14 +538,6 @@ function fabriquer(page, tronc, vues, REPERE, pre) {
   for (const [id, n] of Object.entries(pre.compteurs)) {
     h = h.replace(`<b id="${id}">—</b>`, `<b id="${id}">${n}</b>`);
   }
-  // Les filtres de /promesses, à leur hauteur finale dès le premier affichage (voir filtresPromesses).
-  if (page.vue === 'promesses') {
-    for (const [id, contenu] of [['promPartyFilters', pre.filtres.partis], ['promThemeFilters', pre.filtres.sujets]]) {
-      const vide = `<div class="quick-filters" id="${id}"></div>`;
-      must(h.includes(vide), `${id} introuvable dans la vue des promesses`);
-      h = h.replace(vide, `<div class="quick-filters" id="${id}">${contenu}</div>`);
-    }
-  }
 
   // UN <h1>, celui de la page. Dans le modèle, une seule vue porte le <h1> et les autres un
   // <h2> — sinon le document en aurait sept. Maintenant que chaque vue a SA page, c'est la
@@ -578,7 +559,7 @@ function fabriquer(page, tronc, vues, REPERE, pre) {
     h = h.slice(0, abs) + `<h1${premier[1]}>` + h.slice(abs + premier[0].length, fin) + '</h1>' + h.slice(fin + 5);
   }
 
-  // L'onglet courant. Certaines pages n'en ont pas (promesses, sources) : personne n'est actif.
+  // L'onglet courant. Certaines pages n'en ont pas (sources) : personne n'est actif.
   // Le lien peut porter sa propre classe (« ★ Mon dossier » : nav-mondossier) : on la garde.
   if (page.onglet) {
     const de = new RegExp(`<a href="([^"]*)" data-view="${page.onglet}"(?: class="([^"]*)")?>`);
@@ -648,9 +629,36 @@ for (const nom of Object.keys(pre)) {
   const n = src.split(`<!--PRERENDU:${nom}-->`).length - 1;
   must(n === 1, `liste « ${nom} » : ${n} repère(s) <!--PRERENDU:${nom}--> dans ${SRC} (attendu 1)`);
 }
-pre.compteurs = { statMinistres: valeurs.ministers.length, statProjets: valeurs.bills.length, statVotes: valeurs.votes.length };
-pre.filtres = filtresPromesses(valeurs.promises);
-const { tronc, vues, REPERE } = decouper();
+pre.compteurs = { statMinistres: valeurs.ministers.length, statDeputes: valeurs.deputesRaw.length, statProjets: valeurs.bills.length, statVotes: valeurs.votes.length };
+const { tronc: troncBrut, vues: vuesBrutes, REPERE } = decouper();
+// CE QUI DÉPEND DES DONNÉES. Dans le modèle, <!--SI:bills-->…<!--/SI:bills--> n'est servi que s'il y a
+// des projets de loi, et <!--SANS:bills-->…<!--/SANS:bills--> que s'il n'y en a pas. Le jour où les
+// données arrivent, onglets, compteurs et filtres reviennent d'eux-mêmes, sans toucher au modèle.
+const PRESENTS = {
+  bills: valeurs.bills.length > 0,
+  votes: valeurs.votes.length > 0,
+  lois: JSON.parse(readFileSync('data/nouvelles-lois.json', 'utf8')).lois.length > 0,
+  news: valeurs.newsItems.length > 0,
+};
+const conditions = (h) => {
+  let s = h;
+  for (const [nom, la] of Object.entries(PRESENTS)) {
+    const garde = la ? 'SI' : 'SANS', retire = la ? 'SANS' : 'SI';
+    s = s.replace(new RegExp(`[ \\t]*<!--${retire}:${nom}-->[\\s\\S]*?<!--/${retire}:${nom}-->\\n?`, 'g'), '')
+      .replace(new RegExp(`<!--/?${garde}:${nom}-->`, 'g'), '');
+  }
+  must(!/<!--\/?(SI|SANS):/.test(s), `condition mal fermée ou inconnue : ${(s.match(/<!--\/?(SI|SANS):[^>]*>/) || [])[0]}`);
+  return s;
+};
+// Les onglets se renumérotent : 01, 02, 03… sans trou là où un onglet attend ses données.
+let rang = 0;
+const tronc = conditions(troncBrut).replace(/<span class="n">\d\d<\/span>/g, () => `<span class="n">${String(++rang).padStart(2, '0')}</span>`);
+const vues = Object.fromEntries(Object.entries(vuesBrutes).map(([k, v]) => [k, conditions(v)]));
+// Une page dont le jeu est vide sort de Google (noindex, hors sitemap) et n'a pas d'onglet actif à marquer.
+for (const page of PAGES) if (page.siVide && !PRESENTS[page.siVide]) {
+  page.prive = true; page.vide = true;
+  if (page.onglet && !tronc.includes(`data-view="${page.onglet}"`)) page.onglet = null;
+}
 const troncSansDonnees = retirerDonneesEnLigne(tronc);
 
 const ko = (o) => (o / 1024).toFixed(0).padStart(4) + ' ko';
@@ -687,7 +695,7 @@ for (const { page, html } of produites) {
     const f = page.fichier;
     const titre = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
     must(titre === page.title, `${f} : <title> inattendu`);
-    must(titre.length <= 65 && titre.endsWith(' — DossierNBrunswick'), `${f} : le titre doit suivre « Sujet — DossierNBrunswick » en 65 caractères au plus (${titre.length})`);
+    must(titre.length <= 65 && titre.endsWith(' — DossierNWT'), `${f} : le titre doit suivre « Sujet — DossierNWT » en 65 caractères au plus (${titre.length})`);
     must(page.desc.length >= 120 && page.desc.length <= 165, `${f} : description de ${page.desc.length} caractères (attendu 120 à 165)`);
     const h1 = html.match(/<h1[\s>][\s\S]*?<\/h1>/g) || [];
     must(h1.length === 1, `${f} : ${h1.length} <h1> (attendu 1)`);
@@ -744,7 +752,7 @@ for (const { page, html } of produites) {
 // abîmées ne doit pas empêcher la publication des votes et des projets de loi du jour.
 // Lévis, Longueuil et Laval sont en pause depuis le 7 oct. 2026 (commun/navigation.js, VILLES_EN_PAUSE) :
 // leurs pages restent en ligne, avec un avis, mais sortent du sitemap. Les rendre ici pour les y remettre.
-const VILLES = ['quebec', 'montreal'];
+const VILLES = [];   // aucun volet de ville aux T.N.‑O.
 const PAGES_VILLE = [
   { page: 'index', frequence: 'daily', priorite: '0.8', jeu: 'decisions' },
   // Chaque ville a son adresse : « Décisions de la Ville de Québec » donne decisions-de-la-ville-de-quebec.
@@ -838,21 +846,20 @@ console.log(`✓ sitemap.xml : ${sitemap.n} adresses (${sitemap.n - sitemap.vill
 // scripts/build-en.js à la fin du build. Titre et description anglais ici ; les listes écrites dans
 // le HTML, dans leur version anglaise (preEn).
 const EN = {
-  "/": ["New Brunswick’s Legislative Assembly in plain language — DossierNBrunswick", "Follow New Brunswick’s Legislative Assembly in plain language: bills and their stages, how each MLA voted on recorded divisions, and the Executive Council."],
-  "/ministres": ["New Brunswick’s Executive Council and MLAs — DossierNBrunswick", "Who sits on New Brunswick’s Executive Council: each minister and their portfolios, then the 49 MLAs of the Legislative Assembly, party by party."],
-  "/projets-de-loi": ["New Brunswick bills — DossierNBrunswick", "Bills before New Brunswick’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on legnb.ca."],
-  "/votes": ["Recorded divisions in New Brunswick — DossierNBrunswick", "Recorded divisions of New Brunswick’s Legislative Assembly, read from its Journals: who voted for or against, MLA by MLA, without interpretation."],
-  "/represente-ta-ville": ["Represent your city — DossierNBrunswick", "Put your city council’s decisions in plain language on DossierNBrunswick: how it works, what it costs, and the price for every New Brunswick city."],
-  "/nouvelles-lois": ["New laws in New Brunswick, month by month — DossierNBrunswick", "Every New Brunswick law given Royal Assent since January 2026, month by month: what it changes, what is already in force and what is still to come."],
-  "/archives": ["Legislative Assembly archives — DossierNBrunswick", "Past legislatures of New Brunswick’s Legislative Assembly: their bills and recorded divisions, as they stood at the last sitting."],
-  "/lexique": ["Legislative Assembly glossary — DossierNBrunswick", "First reading, royal assent, recorded division: the vocabulary of New Brunswick’s Legislative Assembly explained simply, with sources."],
-  "/benevoles": ["Volunteers: bill summaries — DossierNBrunswick", "Help replace AI summaries of New Brunswick bills with summaries written and reviewed by people, on r/DossierCanada."],
-  "/regles": ["DossierNBrunswick’s sourcing rules — DossierNBrunswick", "DossierNBrunswick’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
-  "/sources": ["Site updates — DossierNBrunswick", "What changes on DossierNBrunswick, an independent citizen site that makes New Brunswick’s Legislative Assembly readable, and who is behind it."],
+  "/": ["The Legislative Assembly of the Northwest Territories in plain language — DossierNWT", "Who sits in the Legislative Assembly of the Northwest Territories: the 19 MLAs, the Executive Council and the vocabulary of parliament, in plain language."],
+  "/ministres": ["Northwest Territories ministers and MLAs — DossierNWT", "Who sits on the Executive Council of the Northwest Territories: each minister and their responsibilities, then the other MLAs. There are no parties."],
+  "/projets-de-loi": ["Northwest Territories bills — DossierNWT", "Bills before the Legislative Assembly of the Northwest Territories, with their actual stage, the date of each reading and a link to the official text on ntlegislativeassembly.ca."],
+  "/votes": ["Recorded votes in the Northwest Territories — DossierNWT", "Recorded votes of the Legislative Assembly of the Northwest Territories: who voted for, against or abstained, name by name, without verdict."],
+  "/represente-ta-ville": ["Represent your city — DossierNWT", "Put your city council’s decisions in plain language on DossierNWT: how it works, what it costs and the price for every Northwest Territories city."],
+  "/nouvelles-lois": ["New laws in the Northwest Territories, month by month — DossierNWT", "Every Northwest Territories law given assent in 2026, month by month: what it changes, what is already in force and what is still to come."],
+  "/lexique": ["Legislative Assembly glossary — DossierNWT", "First reading, assent, recorded vote, consensus government: the vocabulary of the Legislative Assembly of the Northwest Territories explained simply."],
+  "/benevoles": ["Volunteers: bill summaries — DossierNWT", "Help write the first plain-language summaries of Northwest Territories bills, on r/DossierCanada. None is on the site yet."],
+  "/regles": ["DossierNWT’s sourcing rules — DossierNWT", "DossierNWT’s six sourcing rules: never invented data, primary sources only, no news media, websites’ refusals respected, the official text prevails."],
+  "/sources": ["Site updates — DossierNWT", "What changes on DossierNWT, an independent citizen site that makes the Legislative Assembly of the Northwest Territories readable and who is behind it."],
 };
 const JEU_DE = { apercuBills: "apercuBills", newsList: "newsItems", ministresGrid: "ministers", deputesList: "deputesRaw", billsList: "bills", votesList: "votes", journal: "journal" };
 for (const { page, html } of produites) {
-  if (page.prive || !EN[page.url]) continue;
+  if ((page.prive && !page.vide) || !EN[page.url]) continue;   // une page vide garde sa jumelle anglaise, elle aussi en noindex
   const blocs = {};
   for (const [nom, jeu] of Object.entries(JEU_DE)) if (html.includes(`data-prerendu="${jeu}"`)) blocs[`[data-prerendu="${jeu}"]`] = preEn[nom];
   PAGES_EN.set(page.fichier, { title: EN[page.url][0], desc: EN[page.url][1], blocs });
@@ -873,9 +880,6 @@ construirePagesMinistres();
 
 // N.-B. : pas de page des anciens ministres (aucune législature terminée sur ce site).
 
-// Les chefs de l'opposition qui siègent (/deputes/charles-milliard) : scripts/build-chefs-opposition.js.
-const { construirePagesChefs } = await import('./build-chefs-opposition.js');
-construirePagesChefs();
 
 // N.-B. (8 nov. 2026) : les pages anglaises, sous /en/, et les liens hreflang entre les deux versions.
 const { construirePagesAnglaises } = await import('./build-en.js');

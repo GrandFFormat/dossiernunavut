@@ -22,7 +22,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync
 import { PAGES_EN } from './pages-en.js';
 import { slugMinistre, norm } from './build-minister-pages.js';
 
-const SITE = 'https://dossiernbrunswick.ca';
+const SITE = 'https://dossiernwt.ca';
 const DOSSIER = 'projets-de-loi';
 const echapper = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const texte = (html) => String(html ?? '').replace(/<details[\s\S]*?<\/details>/g, '').replace(/([^.!?])\s*<\/li>/g, '$1. ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -40,7 +40,7 @@ const copier = (de, vers) => {
 // La législature en direct, recopiée dans data/archives/<législature>/ : ce que le site affiche
 // (data/site/bills.json), les résumés, et les données brutes dont ces pages ont besoin.
 function archiverLegislature(bills) {
-  const leg = Math.max(...bills.map((b) => Number(b.legislature) || 0));
+  const leg = Math.max(0, ...bills.map((b) => Number(b.legislature) || 0));
   if (!leg) return null;
   const dossier = `${ARCHIVES}/${leg}`;
   mkdirSync(dossier, { recursive: true });
@@ -54,12 +54,20 @@ function archiverLegislature(bills) {
   return { leg, anciennes: toutes.filter((l) => l !== leg) };
 }
 
+// AUCUN LOBBYING ÉCRIT DANS LES PAGES : aucune source officielle ne rattache une déclaration de lobbyiste à
+// un projet de loi des T.N.‑O. La fonction rend une chaîne vide ; c'est ici que ça se remplirait.
+function lobbyEcrit(id, en) {   // eslint-disable-line no-unused-vars
+  return '';
+}
+
 export function construirePagesProjets() {
   const modele = readFileSync(`${DOSSIER}.html`, 'utf8');
   const enDirect = JSON.parse(readFileSync('data/bills.json', 'utf8')).bills;
-  // « En bref » dans le HTML SERVI (19 déc. 2026). commun/dq.js dessine déjà la phrase claire sur
-  // ces pages, mais seulement après le chargement : le HTML que Google lit portait le titre
-  // officiel seul. Ici la phrase y entre d’emblée, et le titre officiel passe au-dessus.
+  // « En bref » dans le HTML SERVI (19 déc. 2026). commun/dq.js dessinait déjà la phrase claire
+  // sur ces pages, mais seulement après le chargement : le HTML que Google lit portait le titre
+  // officiel seul. La fiche pré-rendue montre donc maintenant la même chose que l'écran, dans le
+  // même ordre, ce qui supprime aussi le saut du premier affichage.
+  // Indexé par b.id (2001020 = 20e Assemblée, 1re session, projet 20), comme scrapers/nt-enbref.js.
   const enbref = lire('data/bills-enbref.json', {});
   const archive = archiverLegislature(enDirect);
   // Les projets en direct d'abord, puis ceux des législatures archivées, chacun avec ses résumés.
@@ -76,12 +84,11 @@ export function construirePagesProjets() {
   // chef de parti). « Kennedy, Aaron » ou « McKee, K.C., Robert » : nom de famille, puis prénom.
   const fiches = new Map([
     ...lire('data/site/ministers.json', []).map((m) => [norm(m.name), `/ministres/${slugMinistre(m.name)}`]),
-    ...lire('data/site/chefsOpposition.json', []).map((c) => [norm(c.name), `/deputes/${slugMinistre(c.name)}`]),
   ]);
-  const partiesDuNom = (sponsor) => String(sponsor ?? '').split(' — ')[0].split(',').map((x) => x.trim()).filter(Boolean);
+  const partiesDuNom = (sponsor) => String(sponsor ?? '').split(' — ')[0].replace(/\bHon\.\s*/, '').split(',').map((x) => x.trim()).filter(Boolean);
   const ficheDuParrain = (sponsor) => {
     const p = partiesDuNom(sponsor);
-    return p.length >= 2 ? fiches.get(norm(p.at(-1) + p[0])) ?? null : null;
+    return p.length >= 2 ? fiches.get(norm(p.at(-1) + p[0])) ?? null : fiches.get(norm(p[0] ?? '')) ?? null;
   };
   const nomDuParrain = (sponsor) => {
     const p = partiesDuNom(sponsor);
@@ -119,28 +126,30 @@ export function construirePagesProjets() {
     const resume = texte(vraiResume(resumeHtml));
     const resumeEn = texte(vraiResume(resumeHtmlEn));
     const titreEn = b.titleEn || b.title;
+    // Le titre français est celui de la couverture du texte officiel bilingue ; illisible, on montre l'anglais.
+    const titreFr = b.title || b.titleEn;
     const doublon = (parNumero.get(`${b.legislature}-${b.num}`) ?? 0) > 1;
     // N.-B. (8 nov. 2026) : « Projet de loi 12 », pas « PL 12 » : c'est ce qu'on tape dans Google.
     // Un numéro repris d'une session à l'autre porte sa session, sinon deux pages auraient le même titre.
     const nomFr = `Projet de loi ${b.num}`;
     const nomEn = `Bill ${b.num}`;
-    const titre = `${nomFr} (N.-B.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(b.title, 60)} — DossierNBrunswick`;
-    const titreEnPage = `${nomEn} (N.B.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierNBrunswick`;
+    const titre = `${nomFr} (T.N.‑O.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(titreFr, 60)} — DossierNWT`;
+    const titreEnPage = `${nomEn} (N.W.T.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierNWT`;
     const parrain = nomDuParrain(b.sponsor);
     const etapeFr = (b.note || '').replace(/ le (\d{4}-\d{2}-\d{2})/g, (_, d) => ` le ${dateFr(d)}`);
     const etapeEn = (b.noteEn || '').replace(/ on (\d{4}-\d{2}-\d{2})/g, (_, d) => ` on ${dateEn(d)}`);
-    const baseFr = resume || [`${b.title}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Assemblée législative du Nouveau-Brunswick.'].filter(Boolean).join(' ');
-    const baseEn = resumeEn || [`${titreEn}.`, etapeEn ? `${etapeEn}.` : '', parrain ? `Sponsor: ${parrain}.` : '', 'Legislative Assembly of New Brunswick.'].filter(Boolean).join(' ');
+    const baseFr = resume || [`${titreFr}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Assemblée législative des Territoires du Nord-Ouest.'].filter(Boolean).join(' ');
+    const baseEn = resumeEn || [`${titreEn}.`, etapeEn ? `${etapeEn}.` : '', parrain ? `Sponsor: ${parrain}.` : '', 'Legislative Assembly of the Northwest Territories.'].filter(Boolean).join(' ');
     const desc = couper(`${nomFr} : ${baseFr}`, 160);
     const descEn = couper(`${nomEn}: ${baseEn}`, 160);
     const lienParrain = ficheDuParrain(b.sponsor);
 
     const legislation = (en) => ({
       '@type': 'Legislation',
-      name: en ? titreEn : b.title,
+      name: en ? titreEn : titreFr,
       alternateName: en ? nomEn : nomFr,
       legislationIdentifier: `${b.legislature}-${b.introSession}-${b.num}`,
-      legislationJurisdiction: en ? 'New Brunswick' : 'Nouveau-Brunswick',
+      legislationJurisdiction: en ? 'Northwest Territories' : 'Territoires du Nord-Ouest',
       legislationType: en ? (b.typeEn || 'Bill') : (b.type || 'Projet de loi'),
       inLanguage: en ? 'en-CA' : 'fr-CA',
       ...(b.presentedOn ? { legislationDate: b.presentedOn } : {}),
@@ -175,7 +184,7 @@ export function construirePagesProjets() {
     // N.-B. (8 nov. 2026) : le titre de la page est le projet. L'affiche garde son allure : le
     // bandeau jaune du sujet devient le <h1> (nom du projet), le slogan reste à côté, hors du titre.
     const affiche = (en) => `<div class="hero-h1 hero-h1-md">
-        <h1 class="hero-sujet">${echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${b.title}`)}</h1>
+        <h1 class="hero-sujet">${echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${titreFr}`)}</h1>
         <span data-i18n="projhero.l1">${en ? 'Bills,' : 'Projets de loi,'}</span>
         <span class="hero-outline" data-i18n="projhero.l2">${en ? 'translated plainly.' : 'traduits en clair.'}</span>
       </div>`;
@@ -188,17 +197,20 @@ export function construirePagesProjets() {
       const p = lienParrain ? `<a href="${en ? '/en' : ''}${lienParrain}">${echapper(parrain)}</a>` : echapper(parrain);
       const etape = echapper(en ? etapeEn : etapeFr);
       const ligneParrain = parrain ? `${etape ? ' · ' : ''}${en ? 'Sponsor: ' : 'Parrain : '}${p}` : '';
+      // Le titre de la fiche : le titre officiel en petit d'abord, la phrase claire dessous, comme
+      // billCard() et openBillFromQuery() dans commun/dq.js. Aux T.N.‑O. le titre
+      // français est officiel lui aussi : la mention « en anglais » ne sort que s'il n'a pas pu être lu.
       const court = enbref[b.id] && (en ? enbref[b.id].en : enbref[b.id].fr);
-      // Les deux titres sont officiels au Nouveau-Brunswick : chaque langue montre le sien.
+      const nomComplet = echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${titreFr}`);
       const tete = court
-        ? `<p class="sur-titre-officiel"><b>${en ? 'Bill' : 'Projet de loi n°'} ${echapper(b.num)}</b> — ${echapper(en ? (b.titleEn || b.title) : b.title)}</p>\n`
+        ? `<p class="sur-titre-officiel"><b>${en ? 'Bill' : 'Projet de loi n°'} ${echapper(b.num)}</b> — ${echapper(en ? titreEn : titreFr)}${en || b.titleFrOfficiel ? '' : ' <span class="sur-titre-langue">(titre officiel, en anglais)</span>'}</p>\n`
           + `<h2><span class="enbref-tag">${en ? 'In short' : 'En bref'} · </span>${echapper(court)}</h2>`
-        : `<h2>${echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${b.title}`)}</h2>`;
+        : `<h2>${nomComplet}</h2>`;
       return `<div id="billsList"><article class="bill-prerendu">
 ${tete}
 <p>${etape}${ligneParrain}</p>
 ${en ? resumePageEn : resumePage}
-<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the Legislative Assembly website (legnb.ca)' : 'Le projet de loi sur le site de l’Assemblée législative (legnb.ca)'}</a></p>
+${lobbyEcrit(b.id, en)}<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the Legislative Assembly website (ntlegislativeassembly.ca)' : 'Le projet de loi sur le site de l\'Assemblée législative (ntlegislativeassembly.ca)'}</a></p>
 </article></div>`;
     };
     remplacer(/<div id="billsList"><\/div>/, fiche(false));
@@ -208,7 +220,7 @@ ${en ? resumePageEn : resumePage}
     const autres = (en) => `<div class="prerendu" data-prerendu="bills">
       <h2>${en ? `Other bills of the ${ordEn(b.introSession)} session` : `Les autres projets de la ${ordFr(b.introSession)} session`}</h2>
       <ul aria-label="${en ? 'Bills' : 'Projets de loi'}">
-${memeSession.map((x) => `        <li><a href="${en ? '/en' : ''}/${DOSSIER}/${slugProjet(x)}">${echapper(en ? `Bill ${x.num}` : `Projet de loi ${x.num}`)}</a> — ${echapper(en ? (x.titleEn || x.title) : x.title)}</li>`).join('\n')}
+${memeSession.map((x) => `        <li><a href="${en ? '/en' : ''}/${DOSSIER}/${slugProjet(x)}">${echapper(en ? `Bill ${x.num}` : `Projet de loi ${x.num}`)}</a> — ${echapper(en ? (x.titleEn || x.title) : (x.title || x.titleEn))}</li>`).join('\n')}
       </ul>
       <p class="pr-note"><a href="${en ? '/en' : ''}/${DOSSIER}">${en ? 'All bills →' : 'Tous les projets de loi →'}</a></p>
     </div>`;

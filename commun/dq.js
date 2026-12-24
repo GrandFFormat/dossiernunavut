@@ -4388,7 +4388,7 @@ function renderBills(keyword){
   // seuls les projets dont il ou elle est le parrain restent, pas ceux qui le nomment dans leur résumé.
   const parrainDemande = norm(new URLSearchParams(location.search).get('parrain') || '');
   const parParrain = parrainDemande && kw === parrainDemande;
-  const numCherche = (kw.match(/^(?:pl|projet de loi|bill)?\s*(?:n[°ºo]?\s*)?(\d+)$/) || [])[1] ?? null;
+  const numCherche = (kw.match(/^(?:pl|projet de loi|bill)?\s*(?:n[°ºo]?\.?\s*)?(\d+)$/) || [])[1] ?? null;
   const list = bills.filter(b => {
     const quickOk = (billsQuickFilter === 'tous'
       || (billsQuickFilter === 'encours' && (legislatureFinie() ? b.status !== 'sanctionne' : b.status === 'encours'))

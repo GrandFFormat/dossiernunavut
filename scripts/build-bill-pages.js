@@ -107,7 +107,8 @@ export function construirePagesProjets() {
   const resumesEn = [lire('data/bills-resumes-en.json', {}), ...(archive?.anciennes ?? []).map((leg) => lire(`${ARCHIVES}/${leg}/bills-resumes-en.json`, {}))];
   const resumeEnDe = (id) => resumesEn.map((r) => r[id]).find(Boolean) ?? '';
   // « Pas encore de résumé » n'est pas un résumé : la description se tire alors des données.
-  const vraiResume = (html) => (/^\s*<p><em>/.test(html ?? '') ? '' : (html ?? ''));
+  // Les points « En détail » restent hors de la description : elle garde le résumé officiel.
+  const vraiResume = (html) => (/^\s*<p><em>/.test(html ?? '') ? '' : (html ?? '').replace(/<section class="bill-detail">[\s\S]*?<\/section>/, ''));
 
   const vues = new Set();
   const adresses = [];

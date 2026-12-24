@@ -135,6 +135,8 @@ function extraireDonnees() {
       const puces = (fichier) => {
         try {
           const r = JSON.parse(readFileSync(fichier, 'utf8'));
+          // Le début du résumé officiel, sans les points « En détail » (24 déc. 2026).
+          for (const id in r) r[id] = String(r[id] || '').replace(/<section class="bill-detail">[\s\S]*?<\/section>/, '');
           return (id) => [...String(r[id] || '').matchAll(/<li>([\s\S]*?)<\/li>/g)].slice(0, 2)
             .map((m) => m[1].replace(/<[^>]+>/g, '').trim().replace(/[.;]?$/, '.')).join(' ')
             // Nunavut : le résumé officiel est un paragraphe, sans puces. On en montre le début.

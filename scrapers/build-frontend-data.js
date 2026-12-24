@@ -98,6 +98,10 @@ function main() {
   // champ ajouté à bills.json n'atteindrait jamais la page. Un seul point de contact, et pas de
   // décalage d'un passage du robot.
   const enBref = existsSync('data/bills-enbref.json') ? JSON.parse(readFileSync('data/bills-enbref.json', 'utf-8')) : {};
+  // « En détail » (24 déc. 2026, Martin) : quelques points tirés du texte complet de chaque projet, sous le
+  // résumé officiel, qui tient en une phrase. Écrits à la main dans la session, aucun robot ne les refait :
+  // un nouveau projet n'en a pas tant qu'on ne l'ajoute pas à ce fichier.
+  const details = existsSync('data/bills-details.json') ? JSON.parse(readFileSync('data/bills-details.json', 'utf-8')) : {};
 
   const bills = data.bills.map((b) => ({
     id: b.id,
@@ -127,6 +131,8 @@ function main() {
     legislature: b.legislature ?? null,
     introSession: b.introSession ?? null,
     enBref: enBref[b.id] ?? null,
+    // « En détail » : vrai si le projet a ses points dans data/bills-details.json (voir detailDe).
+    detail: Boolean(details[b.id]),
     // Omnibus (25 sept. 2026, scrapers/bill-summaries.js) : combien de lois et règlements le
     // projet touche, d'après sa liste officielle, et s'il est un omnibus. La liste elle-même
     // suit le résumé (chargé à l'ouverture de la carte).
@@ -247,9 +253,16 @@ function main() {
       return `<p class="bill-comite"><b>${en ? 'In committee' : 'En comité'}</b> : ${en ? 'the' : 'le'} ${nom} ${verbe}${quand}. <a href="${echapper(url.startsWith('http') ? url : 'https://www.assembly.nu.ca' + encodeURI(url))}" target="_blank" rel="noopener">${en ? 'The committee’s report (PDF, assembly.nu.ca)' : 'Le rapport du comité (PDF, assembly.nu.ca)'}</a></p>`;
     }).join('');
   };
+  // La source du résumé officiel se dit juste dessous, avant nos points : ils ne viennent pas de l'Assemblée.
+  const detailDe = (b, en) => {
+    const points = details[b.id]?.[en ? 'en' : 'fr'];
+    if (!points?.length) return '';
+    const source = en ? b.summarySourceEn && `Source: ${b.summarySourceEn}, reproduced as is.` : b.summarySource && `Source : ${b.summarySource}, repris tel quel.`;
+    return `<section class="bill-detail">${source ? `<p class="src-note">${source}</p>` : ''}<h4 class="open-label">${en ? 'In detail' : 'En détail'}</h4><ul class="bill-summary-list">${points.map((p) => `<li>${echapper(p)}</li>`).join('')}</ul><p class="src-note">${en ? '⚙ Points written by AI from the full text of the bill as introduced. They may not reflect later amendments. The official text prevails.' : '⚙ Points écrits par IA à partir du texte complet du projet tel que présenté. Ils peuvent ne pas refléter des amendements. Le texte officiel fait foi.'}</p></section>`;
+  };
   for (const b of bills) {
-    if (b.summary) resumes.fr[b.id] = b.summary + caseComite(b, false) + listeLois(b, false) + caseVotes(b, false) + caseMemoires(b, false);
-    if (b.summaryEn) resumes.en[b.id] = b.summaryEn + caseComite(b, true) + listeLois(b, true) + caseVotes(b, true) + caseMemoires(b, true);
+    if (b.summary) resumes.fr[b.id] = b.summary + detailDe(b, false) + caseComite(b, false) + listeLois(b, false) + caseVotes(b, false) + caseMemoires(b, false);
+    if (b.summaryEn) resumes.en[b.id] = b.summaryEn + detailDe(b, true) + caseComite(b, true) + listeLois(b, true) + caseVotes(b, true) + caseMemoires(b, true);
   }
   for (const [langue, map] of Object.entries(resumes)) {
     const chemin = `data/bills-resumes-${langue}.json`;

@@ -15,6 +15,7 @@ Français par défaut, anglais sous `/en/`. Pas de traduction automatique en lan
 | Projets de loi et étapes datées | `/bills-and-legislation` et `/fr/bills-and-legislation` | lisible |
 | Résumé officiel bilingue | première ou deuxième page du PDF de chaque projet | lisible, repris mot pour mot |
 | « En bref » | écrit par IA à partir du résumé officiel | `data/bills-enbref.json` |
+| « En détail » | points écrits par IA à partir du texte complet, dans une session, jamais par le robot | `data/bills-details.json` |
 | Parrain ou marraine | Hansard de la première lecture (`/hansard`, « Blues » non révisés) | lisible |
 | Motions (« Quoi de neuf ») | intertitres du même Hansard | lisible |
 | Votes nominatifs | Hansard | **aucun trouvé** : main levée. `hansard.js` échoue exprès s'il en paraît un |

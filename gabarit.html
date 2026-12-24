@@ -954,7 +954,7 @@ function goToFederal(evt){
 
     <div class="bill">
       <h3 data-i18n="apropos.sources.h">Sources publiques utilisées ici</h3>
-<!--SI:bills-->      <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.p"><b style="color:var(--ink)">Projets de loi</b> — <a href="https://www.assembly.nu.ca/fr/bills-and-legislation" target="_blank" rel="noopener">la liste officielle de l’Assemblée</a>, en français et en anglais : numéro, titre et date de chaque étape. L’Assemblée imprime les titres en majuscules, on a remis la casse.<br><b style="color:var(--ink)">Résumés des projets de loi</b> — le résumé officiel imprimé au début de chaque projet de loi, dans les deux langues, repris mot pour mot. Aucun n’est écrit par une IA.<br><b style="color:var(--ink)">« En bref »</b> — la phrase en langage clair au-dessus de chaque projet est écrite par une IA à partir du résumé officiel.<br><b style="color:var(--ink)">Parrain ou marraine</b> — la personne qui propose la première lecture, selon <a href="https://www.assembly.nu.ca/hansard" target="_blank" rel="noopener">le Hansard</a> non révisé de cette séance.<br><b style="color:var(--ink)">Député·e·s et Conseil exécutif</b> — <a href="https://www.assembly.nu.ca/fr/members/mla" target="_blank" rel="noopener">la liste des membres</a> et la fiche officielle de chaque personne.<br><b style="color:var(--ink)">Commissaire et bureaux indépendants</b> — une source officielle pour chaque personne, avec le lien sur sa fiche.<br><b style="color:var(--ink)">Lois adoptées</b> — rien pour l’instant. Le site des lois du Nunavut refuse les outils d’IA, alors on ne le lit pas. Il est ouvert à tout le monde : <a href="https://www.nunavutlegislation.ca/" target="_blank" rel="noopener">nunavutlegislation.ca</a>.<br><b style="color:var(--ink)">Drapeaux</b> — Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Flag_of_Nunavut.svg" target="_blank" rel="noopener">Drapeau du Nunavut</a>, domaine public. <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_Franco-Nunavois.svg" target="_blank" rel="noopener">Drapeau franco-nunavois</a> par Marc pasquin, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Sur l’accueil, les champs de côté sont prolongés.<br></p>
+<!--SI:bills-->      <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.p"><b style="color:var(--ink)">Projets de loi</b> — <a href="https://www.assembly.nu.ca/fr/bills-and-legislation" target="_blank" rel="noopener">la liste officielle de l’Assemblée</a>, en français et en anglais : numéro, titre et date de chaque étape. L’Assemblée imprime les titres en majuscules, on a remis la casse.<br><b style="color:var(--ink)">Résumés des projets de loi</b> — le résumé officiel imprimé au début de chaque projet de loi, dans les deux langues, repris mot pour mot. Aucun n’est écrit par une IA.<br><b style="color:var(--ink)">« En détail »</b> — quelques points écrits par une IA à partir du texte complet du projet de loi, sous le résumé officiel.<br><b style="color:var(--ink)">« En bref »</b> — la phrase en langage clair au-dessus de chaque projet est écrite par une IA à partir du résumé officiel.<br><b style="color:var(--ink)">Parrain ou marraine</b> — la personne qui propose la première lecture, selon <a href="https://www.assembly.nu.ca/hansard" target="_blank" rel="noopener">le Hansard</a> non révisé de cette séance.<br><b style="color:var(--ink)">Député·e·s et Conseil exécutif</b> — <a href="https://www.assembly.nu.ca/fr/members/mla" target="_blank" rel="noopener">la liste des membres</a> et la fiche officielle de chaque personne.<br><b style="color:var(--ink)">Commissaire et bureaux indépendants</b> — une source officielle pour chaque personne, avec le lien sur sa fiche.<br><b style="color:var(--ink)">Lois adoptées</b> — rien pour l’instant. Le site des lois du Nunavut refuse les outils d’IA, alors on ne le lit pas. Il est ouvert à tout le monde : <a href="https://www.nunavutlegislation.ca/" target="_blank" rel="noopener">nunavutlegislation.ca</a>.<br><b style="color:var(--ink)">Drapeaux</b> — Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Flag_of_Nunavut.svg" target="_blank" rel="noopener">Drapeau du Nunavut</a>, domaine public. <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_Franco-Nunavois.svg" target="_blank" rel="noopener">Drapeau franco-nunavois</a> par Marc pasquin, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Sur l’accueil, les champs de côté sont prolongés.<br></p>
 <!--/SI:bills--><!--SANS:bills-->      <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.vide"><b style="color:var(--ink)">Aucune donnée sur les projets de loi pour l’instant.</b></p>
 <!--/SANS:bills-->
     </div>
@@ -1256,7 +1256,7 @@ const ministers = [
    ce bloc à la main : relancer `node scrapers/build-frontend-data.js` à la place.
    Les résumés ne sont PAS ici : ils vivent dans data/bills-resumes-{fr,en}.json et se chargent
    au premier dépliement de carte ou à la première recherche.
-   Généré le 2026-12-24T09:05:16.841Z */
+   Généré le 2026-12-24T16:23:04.253Z */
 const bills = [
   {
     "id": 702015,
@@ -1282,6 +1282,7 @@ const bills = [
       "en": "A loan limit for students who receive financial assistance would go up.",
       "fr": "Une limite sur les prêts aux étudiant·e·s qui reçoivent l’aide financière augmenterait."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   },
@@ -1309,6 +1310,7 @@ const bills = [
       "en": "The board that looks into complaints about doctors would get new members’ rules, term limits and hearing panels.",
       "fr": "Le comité qui enquête sur les plaintes contre des médecins aurait une nouvelle composition, des mandats limités et des sous-comités d’audience."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   },
@@ -1336,6 +1338,7 @@ const bills = [
       "en": "The government would be allowed to write off assets, as the Financial Administration Act requires.",
       "fr": "Le gouvernement pourrait radier des éléments d’actif, comme la Loi sur la gestion des finances publiques le demande."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   },
@@ -1363,6 +1366,7 @@ const bills = [
       "en": "The Government of Nunavut would get a second round of extra capital money for the year ending March 31, 2027.",
       "fr": "Le gouvernement du Nunavut recevrait une deuxième série de crédits de plus pour ses immobilisations de l’exercice qui se termine le 31 mars 2027."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   },
@@ -1390,6 +1394,7 @@ const bills = [
       "en": "The Government of Nunavut would get extra money for its operations for the year ending March 31, 2026.",
       "fr": "Le gouvernement du Nunavut recevrait des crédits de plus pour son fonctionnement de l’exercice qui se termine le 31 mars 2026."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   },
@@ -1417,6 +1422,7 @@ const bills = [
       "en": "The Government of Nunavut would be allowed to spend on capital projects for the year ending March 31, 2028.",
       "fr": "Le gouvernement du Nunavut pourrait engager des dépenses d’immobilisation pour l’exercice qui se termine le 31 mars 2028."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   },
@@ -1444,6 +1450,7 @@ const bills = [
       "en": "The limit of the fund that pays for the government’s public stores would rise to $5 million.",
       "fr": "La limite du fonds qui sert aux approvisionnements publics du gouvernement passerait à 5 millions de dollars."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   },
@@ -1471,6 +1478,7 @@ const bills = [
       "en": "Nunavut would have its own waters law, taken from the current federal law.",
       "fr": "Le Nunavut aurait sa propre loi sur les eaux, tirée de la loi fédérale actuelle."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   },
@@ -1498,6 +1506,7 @@ const bills = [
       "en": "Nunavut would have its own law on the Surface Rights Tribunal, taken from the current federal law.",
       "fr": "Le Nunavut aurait sa propre loi sur le Tribunal des droits de surface, tirée de la loi fédérale actuelle."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   },
@@ -1525,6 +1534,7 @@ const bills = [
       "en": "Nunavut would have its own public lands law, modelled on the federal Territorial Lands Act.",
       "fr": "Le Nunavut aurait sa propre loi sur les terres publiques, calquée sur la loi fédérale sur les terres territoriales."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   },
@@ -1552,6 +1562,7 @@ const bills = [
       "en": "Nunavut could take over in its own law the federal rules on archaeological and palaeontological sites.",
       "fr": "Le Nunavut pourrait reprendre dans son propre droit les règles fédérales sur les lieux archéologiques et paléontologiques."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   },
@@ -1579,6 +1590,7 @@ const bills = [
       "en": "The Nunavut Child Benefit would increase and would then follow the cost of living each year.",
       "fr": "La prestation pour enfants du Nunavut augmenterait et suivrait ensuite le coût de la vie chaque année."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   },
@@ -1606,6 +1618,7 @@ const bills = [
       "en": "Several laws would be corrected and could refer to codes and standards published electronically.",
       "fr": "Plusieurs lois seraient corrigées et pourraient renvoyer à des codes et à des normes publiés en version électronique."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   },
@@ -1633,6 +1646,7 @@ const bills = [
       "en": "The Government of Nunavut would get extra money for its capital projects for the year ending March 31, 2027.",
       "fr": "Le gouvernement du Nunavut recevrait des crédits de plus pour ses immobilisations de l’exercice qui se termine le 31 mars 2027."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   },
@@ -1660,6 +1674,7 @@ const bills = [
       "en": "The Government of Nunavut would be allowed to spend on its day-to-day operations until March 31, 2027.",
       "fr": "Le gouvernement du Nunavut pourrait payer ses dépenses de fonctionnement et d’entretien jusqu’au 31 mars 2027."
     },
+    "detail": true,
     "nbLois": null,
     "omnibus": false
   }
@@ -1718,7 +1733,7 @@ const deputeEmails = {
 
 /* NEWS_DATA_START — généré par scrapers/build-news-data.js à partir de data/motions.json
    et data/evenements.json. Ne pas éditer à la main : relancer le build.
-   Généré le 2026-12-24T09:05:17.054Z */
+   Généré le 2026-12-24T16:23:04.324Z */
 const newsItems = [];
 /* NEWS_DATA_END */
 

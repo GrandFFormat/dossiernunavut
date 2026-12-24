@@ -8,7 +8,7 @@
 - Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.
 - Les député·e·s, leurs circonscriptions et les fonctions des ministres viennent du site officiel de l'Assemblée (assembly.nu.ca), dans les deux langues. Rien n'est tiré des médias. Exception : la population des municipalités vient de Wikipédia, le temps de la confirmer.
 - L'Assemblée permet de reproduire le contenu de son site. Elle ne répond pas de l'exactitude de cette copie, n'appuie pas DossierNunavut et ne lui est pas affiliée.
-- Les résumés de projets de loi sont les résumés officiels imprimés au début de chaque projet, repris mot pour mot. La phrase « En bref » est écrite par une intelligence artificielle à partir de ce résumé.
+- Les résumés de projets de loi sont les résumés officiels imprimés au début de chaque projet, repris mot pour mot. La phrase « En bref » est écrite par une intelligence artificielle à partir de ce résumé. Les points « En détail » sont écrits par une intelligence artificielle à partir du texte complet du projet.
 - Les projets de loi de la 1re session de la 7e Assemblée ne sont plus sur le site officiel : ils ne sont pas ici.
 - Il n'y a pas de partis : l'Assemblée fonctionne par consensus. Ne rattachez aucun·e député·e à un parti à partir de ce site.
 - Aucun vote n'est affiché nom par nom : dans les débats lus depuis mai 2026, les votes se prennent à main levée et le Hansard ne nomme personne.

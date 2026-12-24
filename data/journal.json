@@ -3,6 +3,18 @@
   "date": "2026-12-24",
   "volet": "site",
   "fr": {
+   "titre": "Les projets de loi expliqués en détail",
+   "texte": "Les 15 projets de loi ont maintenant quelques points « En détail » sous leur résumé officiel. Ils sont écrits par une IA à partir du texte complet de chaque projet."
+  },
+  "en": {
+   "titre": "Bills explained in detail",
+   "texte": "All 15 bills now have a few “In detail” points under their official summary. They are written by an AI from the full text of each bill."
+  }
+ },
+ {
+  "date": "2026-12-24",
+  "volet": "site",
+  "fr": {
    "titre": "DossierNunavut démarre",
    "texte": "Le site présente les 22 député·e·s, le Conseil exécutif et les 15 projets de loi de la 2e session de la 7e Assemblée législative du Nunavut, avec leurs étapes datées et leur résumé officiel. Il n’y a pas de partis. Les projets de la 1re session ne sont plus sur le site de l’Assemblée et aucun vote nom par nom n’a été trouvé dans les débats lus."
   },

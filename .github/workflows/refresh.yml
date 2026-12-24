@@ -23,9 +23,9 @@
 name: Rafraîchissement des données (une fois par semaine)
 
 on:
-  # Horaire ÉTEINT jusqu'à la mise en ligne. Une fois par semaine, le lundi.
-  # schedule:
-  #   - cron: '0 12 * * 1'
+  # Une fois par semaine, le lundi à 12 h UTC. Allumé le 24 déc. 2026, jour de la mise en ligne.
+  schedule:
+    - cron: '0 12 * * 1'
   workflow_dispatch: {} # permet aussi de lancer à la main (bouton « Run workflow »)
 
 # Nécessaire pour que le job puisse committer et pousser les données mises à jour.

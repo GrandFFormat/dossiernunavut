@@ -1,6 +1,6 @@
 -- DossierNunavut : les tables du site dans le projet Supabase partagé de DossierQuébec.
 -- À exécuter UNE FOIS : SQL Editor → coller → Run. Re-exécutable sans erreur.
--- Tables PRÉFIXÉES nt_ (même modèle que bc_, on_, sk_, nb_, ab_, mb_, pe_). Identifiants des projets de
+-- Tables PRÉFIXÉES nu_ (même modèle que bc_, on_, sk_, nb_, ab_, mb_, pe_). Identifiants des projets de
 -- loi : législature × 100 000 + session × 1 000 + numéro (702001 = n° 1, 2e session de la 7e).
 -- Aucune recopie : rien du Nunavut n'a jamais été écrit ailleurs.
 --
@@ -96,8 +96,8 @@ create policy "nu admins delete campaign" on public.nu_bill_campaign for delete
   using (exists (select 1 from public.admins a where a.user_id = auth.uid()));
 grant select, insert, update, delete on public.nu_bill_campaign to authenticated;
 
-drop trigger if exists refus_lecture_seule_nt_bill_flags on public.nu_bill_flags;
-create trigger refus_lecture_seule_nt_bill_flags before insert or update or delete on public.nu_bill_flags
+drop trigger if exists refus_lecture_seule_nu_bill_flags on public.nu_bill_flags;
+create trigger refus_lecture_seule_nu_bill_flags before insert or update or delete on public.nu_bill_flags
   for each row execute function public.refus_lecture_seule();
 
 -- =============================================================================================
@@ -371,21 +371,21 @@ $$;
 grant execute on function public.nu_preoccupations_tableau() to anon, authenticated;
 
 -- Le refus d'écriture quand le compte est en lecture seule (code cadeau épuisé, consultation).
-drop trigger if exists refus_lecture_seule_nt_follows on public.nu_follows;
-create trigger refus_lecture_seule_nt_follows before insert or update or delete on public.nu_follows
+drop trigger if exists refus_lecture_seule_nu_follows on public.nu_follows;
+create trigger refus_lecture_seule_nu_follows before insert or update or delete on public.nu_follows
   for each row execute function public.refus_lecture_seule();
-drop trigger if exists refus_lecture_seule_nt_dossiers_suivis on public.nu_dossiers_suivis;
-create trigger refus_lecture_seule_nt_dossiers_suivis before insert or update or delete on public.nu_dossiers_suivis
+drop trigger if exists refus_lecture_seule_nu_dossiers_suivis on public.nu_dossiers_suivis;
+create trigger refus_lecture_seule_nu_dossiers_suivis before insert or update or delete on public.nu_dossiers_suivis
   for each row execute function public.refus_lecture_seule();
-drop trigger if exists refus_lecture_seule_nt_alertes_mots_cles on public.nu_alertes_mots_cles;
-create trigger refus_lecture_seule_nt_alertes_mots_cles before insert or update or delete on public.nu_alertes_mots_cles
+drop trigger if exists refus_lecture_seule_nu_alertes_mots_cles on public.nu_alertes_mots_cles;
+create trigger refus_lecture_seule_nu_alertes_mots_cles before insert or update or delete on public.nu_alertes_mots_cles
   for each row execute function public.refus_lecture_seule();
-drop trigger if exists refus_lecture_seule_nt_organismes_suivis on public.nu_organismes_suivis;
-create trigger refus_lecture_seule_nt_organismes_suivis before insert or update or delete on public.nu_organismes_suivis
+drop trigger if exists refus_lecture_seule_nu_organismes_suivis on public.nu_organismes_suivis;
+create trigger refus_lecture_seule_nu_organismes_suivis before insert or update or delete on public.nu_organismes_suivis
   for each row execute function public.refus_lecture_seule();
-drop trigger if exists refus_lecture_seule_nt_alertes_preferences on public.nu_alertes_preferences;
-create trigger refus_lecture_seule_nt_alertes_preferences before insert or update or delete on public.nu_alertes_preferences
+drop trigger if exists refus_lecture_seule_nu_alertes_preferences on public.nu_alertes_preferences;
+create trigger refus_lecture_seule_nu_alertes_preferences before insert or update or delete on public.nu_alertes_preferences
   for each row execute function public.refus_lecture_seule();
-drop trigger if exists refus_lecture_seule_nt_preoccupations on public.nu_preoccupations;
-create trigger refus_lecture_seule_nt_preoccupations before insert or update or delete on public.nu_preoccupations
+drop trigger if exists refus_lecture_seule_nu_preoccupations on public.nu_preoccupations;
+create trigger refus_lecture_seule_nu_preoccupations before insert or update or delete on public.nu_preoccupations
   for each row execute function public.refus_lecture_seule();

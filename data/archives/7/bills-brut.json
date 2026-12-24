@@ -2,7 +2,7 @@
  "source": "https://www.assembly.nu.ca/bills-and-legislation",
  "legislature": 7,
  "session": 2,
- "scrapedAt": "2026-12-24T08:47:46.391Z",
+ "scrapedAt": "2026-12-24T09:05:16.497Z",
  "avis": "Projets de loi lus sur assembly.nu.ca. Le résumé est celui de la couverture officielle bilingue. Le parrain vient du Hansard de la première lecture. L’état est déduit de la dernière étape datée quand statusDeduit vaut true.",
  "count": 15,
  "numerosAbsents": [],

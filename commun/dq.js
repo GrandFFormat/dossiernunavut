@@ -2464,7 +2464,7 @@ async function renderAbonnement(){
   document.querySelectorAll('.ab-forfaits').forEach((u) => { u.classList.toggle('ab-sans-compte', Boolean(etat && !etat.connecte)); u.querySelectorAll('.ab-forfait').forEach((li) => { li.dataset.avis = isEn ? 'Sign in first' : 'Identifiez-vous d’abord'; }); });
   _abEtat = etat;
   // Un forfait choisi avant la connexion reste marqué au retour du lien.
-  let garde = null; try{ garde = localStorage.getItem('dossiernl:forfait'); }catch(e){}
+  let garde = null; try{ garde = localStorage.getItem('dossiernu:forfait'); }catch(e){}
   if(garde) abMarquerForfait(garde);
 }
 
@@ -2485,7 +2485,7 @@ function abChoisirForfait(f){
     abAction('paiement', document.querySelector(`.ab-forfait[data-forfait="${f}"]`), f);
     return;
   }
-  try{ localStorage.setItem('dossiernl:forfait', f); }catch(e){}
+  try{ localStorage.setItem('dossiernu:forfait', f); }catch(e){}
   zone?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   document.getElementById('abEmail')?.focus();
   if(note && !_abEtat?.ouvert) note.textContent = isEn ? 'Payment is not open yet.' : 'Le paiement n’est pas encore ouvert.';
@@ -2520,7 +2520,7 @@ async function abAction(action, bouton, forfait){
     body: JSON.stringify({ langue: isEn ? 'en' : 'fr', forfait: forfait || 'mensuel' }),
   }).catch(() => null);
   const d = r ? await r.json().catch(() => ({})) : {};
-  if(d.url){ try{ localStorage.removeItem('dossiernl:forfait'); }catch(e){} location.assign(d.url); return; }
+  if(d.url){ try{ localStorage.removeItem('dossiernu:forfait'); }catch(e){} location.assign(d.url); return; }
   if(bouton) bouton.disabled = false;
   if(note) note.textContent = r?.status === 409
     ? (isEn ? 'Your subscription is already active.' : 'Votre abonnement est déjà actif.')
@@ -2622,7 +2622,7 @@ window.abGererOffert = abGererOffert;
 function abCodeDuLien(){
   // Gardé le temps de s'identifier : le lien de connexion ramène sans le ?code=.
   let c = new URLSearchParams(location.search).get('code');
-  try{ if(c) localStorage.setItem('dossiernl:code', c); else c = localStorage.getItem('dossiernl:code'); }catch(e){}
+  try{ if(c) localStorage.setItem('dossiernu:code', c); else c = localStorage.getItem('dossiernu:code'); }catch(e){}
   if(!c) return;
   const champ = document.querySelector('#code .ab-code-champ');
   if(champ && !champ.value){ champ.value = c.replace(/[^A-Za-z0-9-]/g, '').slice(0, 40); champ.closest('#code')?.scrollIntoView({ block: 'center' }); }
@@ -2668,7 +2668,7 @@ async function abUtiliserCode(bouton){
   }).catch(() => null);
   const d = r ? await r.json().catch(() => ({})) : {};
   bouton.disabled = false;
-  if(d.ok){ try{ localStorage.removeItem('dossiernl:code'); }catch(e){}
+  if(d.ok){ try{ localStorage.removeItem('dossiernu:code'); }catch(e){}
     const fait = d.offert
       ? (isEn
         ? '✓ Done: your subscription is active. It renews as long as the person giving it keeps paying.'
@@ -4379,6 +4379,7 @@ function renderBills(keyword){
   // faire payer 55 ko à tous ceux qui ne cherchent jamais rien. Entre les deux, la recherche
   // porte déjà sur le titre, la note, le parrain et le numéro.
   if(kw && !_resumesFr) chargerResumes('fr').then(m => { if(m) renderBills(keyword); });
+  if(kw && isEn && !_resumesEn) chargerResumes('en').then(m => { if(m) renderBills(keyword); });
   // « 3 », « pl 3 », « PL Nº 3 », « projet de loi n° 3 » désignent tous le PROJET
   // NUMÉRO 3, et rien d'autre. Sans cette règle, « 3 » renvoyait 75 projets (tout
   // résumé ou toute date contenant un 3) et « pl 3 » en renvoyait 14, parce que
@@ -4387,14 +4388,14 @@ function renderBills(keyword){
   // seuls les projets dont il ou elle est le parrain restent, pas ceux qui le nomment dans leur résumé.
   const parrainDemande = norm(new URLSearchParams(location.search).get('parrain') || '');
   const parParrain = parrainDemande && kw === parrainDemande;
-  const numCherche = (kw.match(/^(?:pl|projet de loi)?\s*(?:n[°ºo]?\s*)?(\d+)$/) || [])[1] ?? null;
+  const numCherche = (kw.match(/^(?:pl|projet de loi|bill)?\s*(?:n[°ºo]?\s*)?(\d+)$/) || [])[1] ?? null;
   const list = bills.filter(b => {
     const quickOk = (billsQuickFilter === 'tous'
       || (billsQuickFilter === 'encours' && (legislatureFinie() ? b.status !== 'sanctionne' : b.status === 'encours'))
       || (billsQuickFilter === 'adoptes' && b.status === 'sanctionne'))
       && (!billsExtras.has('challenges') || ch.some(c => Number(c.bill_id) === b.id))
       && (!billsExtras.has('omnibus') || b.omnibus);
-    const summaryText = ((_resumesFr && _resumesFr[b.id]) || '').replace(/<[^>]+>/g, ' ');
+    const summaryText = [_resumesFr, _resumesEn].map((m) => (m && m[b.id]) || '').join(' ').replace(/<[^>]+>/g, ' ');
     // On cherche dans : le titre, le résumé en clair, la ligne de statut, le nom
     // du parrain, le numéro sous toutes ses écritures, et le PARTI du parrain
     // (sigle + nom complet). Sans le parti, taper « CAQ » ne donnait rien alors
@@ -4402,7 +4403,7 @@ function renderBills(keyword){
     // « pl 3 » est ajouté parce que c'est la notation que le site lui-même
     // affiche sur toutes les cartes ; elle ne trouvait rien.
     const haystack = norm([
-      b.title, summaryText, b.note, b.sponsor,
+      b.title, b.titleEn, b.enBref && b.enBref.fr, b.enBref && b.enBref.en, summaryText, b.note, b.sponsor,
       'projet de loi n° ' + b.num, 'pl ' + b.num, 'pl no ' + b.num,
       partiDuProjet(b),
     ].join(' '));

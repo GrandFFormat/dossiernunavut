@@ -52,6 +52,7 @@ function dictionnaireAnglais() {
 const NOMS_EN = {
   'Accueil': 'Home', 'Projets de loi': 'Bills', 'Ministres et député·e·s': 'Ministers and MLAs', 'Votes': 'Votes',
   'Lexique': 'Glossary', 'Nouvelles lois': 'New laws', 'Les règles': 'The rules', 'Mises à jour du site': 'Site updates',
+  'Bénévoles': 'Volunteers', 'Représentez votre ville': 'Represent your city',
 };
 
 export function construirePagesAnglaises() {
@@ -103,13 +104,14 @@ export function construirePagesAnglaises() {
     $('.fr-txt').remove();
     $('.en-txt').each((_, e) => { $(e).replaceWith($(e).html()); });
     $('#langToggle').text('Français');
-    $('.brand-text > p').text('Who sits, who legislates, who votes what');
+    $('.brand-text > p').text('Who sits, who legislates, who decides what');
     $('.brand-text').attr('aria-label', 'Back to overview');
     $('#mapleFlip').attr('title', 'Go to the federal site: DossierCanada').attr('aria-label', 'Go to the federal site: DossierCanada');
     $('#backToTop').attr('title', 'Back to top').attr('aria-label', 'Back to top');
     $('nav.footer-nav').attr('aria-label', 'Site map');
     $('.ticker-text').html('● DossierNunavut — independent citizen site · real public data&nbsp;&nbsp;&nbsp;');
     $('#accountStatusNote').text('Sign in to sync the ministers, MLAs and bills you follow across devices.');
+    $('#promoEmail').attr({ placeholder: 'Your email', 'aria-label': 'Your email' }); $('#accountEmailInput').attr('placeholder', 'Your email'); $('#promoLienBtn').text('Get the link');
     $('#magicLinkBtn').text('Send me a sign-in link');
     if (en['footer.left']) $('#footerLeft').text(en['footer.left']);
     if (en['footer.right']) $('#footerRight').text(en['footer.right']);

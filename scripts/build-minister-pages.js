@@ -103,7 +103,8 @@ export function construirePagesMinistres() {
     const slug = slugMinistre(m.name);
     const url = `${SITE}/${DOSSIER}/${slug}`;
     const d = deputes.find((x) => norm(x[0]) === norm(m.name));
-    const [, riding, region, , assnatId, mandats] = d ?? [];
+    const [, riding, region, , assnatId, mandats, , , ridingEnglish] = d ?? [];
+    const ridingEn = ridingEnglish || riding;
     const roles = String(m.role).split('·').map((r) => r.trim()).filter(Boolean);
     const rolesEn = String(m.roleEn || '').split('·').map((r) => r.trim()).filter(Boolean);
     const rolesTxt = roles;
@@ -129,7 +130,7 @@ export function construirePagesMinistres() {
     if (w.metiers?.length) { bioFr.push(`Avant ou à côté de la politique : ${w.metiers.join(', ')}.`); bioEn.push(`Occupation outside politics: ${w.metiersEn.join(', ')}.`); }
     if (riding && (bioFr.length || mandats)) {   // seule, la circonscription est déjà écrite plus haut
       bioFr.push(`Représente la circonscription ${/^[AEIOUÉÈ]/i.test(riding) ? 'd’' : 'de '}${riding}${mandats ? `, ${mandats === 1 ? 'premier mandat' : `${mandats}e mandat`}` : ''}.`);
-      bioEn.push(`MLA for ${riding}${mandats ? `, ${mandats === 1 ? 'first term' : `term no. ${mandats}`}` : ''}.`);
+      bioEn.push(`MLA for ${ridingEn}${mandats ? `, ${mandats === 1 ? 'first term' : `term no. ${mandats}`}` : ''}.`);
     }
 
     const ligne = (lbl, val) => `<div class="m-row"><span class="m-label">${lbl}</span><span class="m-val">${val}</span></div>`;
@@ -138,10 +139,11 @@ export function construirePagesMinistres() {
     // La description n'annonce que ce que la page contient ; jamais de coupe dans un titre de ministère.
     const siT = parrains.length || Object.keys(presences).length;
     const court = `${m.name}${riding ? ` (${riding})` : ''}`;
+    const courtEn = `${m.name}${riding ? ` (${ridingEn})` : ''}`;
     const premier = (l) => l.find((t) => t.length <= 165);
     const role0 = roles[0].charAt(0).toLowerCase() + roles[0].slice(1);
     let desc = premier([
-      `${court}, ${role0} : ses fonctions au Conseil exécutif du Nunavut${siT ? ', ses projets de loi et ses votes' : ' et le lien vers sa fiche officielle'}.`,
+      `${court}, ${role0} : ses fonctions au Conseil exécutif du Nunavut${siT ? ' et ses projets de loi' : ' et le lien vers sa fiche officielle'}.`,
       `${court}, ${role0} : ses fonctions au Conseil exécutif et le lien vers sa fiche officielle.`,
       `${court} : ses fonctions au Conseil exécutif du Nunavut et le lien vers sa fiche officielle.`,
     ]);
@@ -168,7 +170,7 @@ export function construirePagesMinistres() {
       <h2>${deux('Fonctions', 'Roles')}</h2>
       <ul class="min-liste">${roles.map((r, i) => `<li>${rolesEn[i] ? deux(esc(r), esc(rolesEn[i])) : esc(r)}</li>`).join('')}</ul>
       <div class="min-faits">
-        ${riding ? ligne(deux('Circonscription', 'Riding'), esc(riding + (region ? ` — ${region}` : ''))) : ''}
+        ${riding ? ligne(deux('Circonscription', 'Riding'), deux(esc(riding), esc(ridingEn))) : ''}
         ${mandats ? ligne(deux('Mandat', 'Term'), deux(mandats === 1 ? '1er' : `${mandats}e`, mandats === 1 ? '1st' : `no. ${mandats}`)) : ''}
       </div>
 
@@ -178,7 +180,7 @@ export function construirePagesMinistres() {
 
       <h2>${deux('Présence aux votes', 'Vote attendance')}</h2>
       ${att ? `<p>${deux(`<b class="presence-pastille ${classePresence(att.rate)}">${att.rate} %</b> des votes nominatifs depuis le ${dateFr(att.depuis)} : ${att.participated} sur ${att.total}, soit ${att.total - att.participated} vote${(att.total - att.participated) > 1 ? 's' : ''} manqué${(att.total - att.participated) > 1 ? 's' : ''} (${LEG}e Assemblée).`, `<b class="presence-pastille ${classePresence(att.rate)}">${att.rate}%</b> of recorded votes since ${dateEn(att.depuis)}: ${att.participated} of ${att.total}, i.e. ${att.total - att.participated} votes missed (${LEG_EN} Legislative Assembly).`)}</p><p class="pr-meta">${deux('S’abstenir compte comme répondre. Un vote manqué peut être une mission officielle, une maladie ou la présidence de la séance : le Hansard n’en donne pas la raison.', 'Abstaining counts as answering. A missed vote can be official travel, an illness or chairing the sitting: Hansard does not give the reason.')}</p>`
-        : `<p><b class="presence-pastille presence-avenir">${deux('Pas encore relevé', 'Not collected yet')}</b> ${deux('Les votes ne sont pas encore relevés par ce site.', 'This site has not collected the votes yet.')}</p>`}
+        : `<p><b class="presence-pastille presence-avenir">${deux('Non affichée', 'Not shown')}</b> ${deux('Les votes lus dans le Hansard ne nomment personne.', 'The votes read in Hansard name no one.')}</p>`}
 
       ${mandats || passees ? `<h2>${deux('Historique', 'History')}</h2>` : ''}
       <p>${mandats ? deux(mandats === 1 ? 'Premier mandat à l\'Assemblée législative.' : `${mandats}e mandat à l\'Assemblée législative.`, mandats === 1 ? 'First term in the Legislative Assembly.' : `Term no. ${mandats} in the Legislative Assembly.`) : ''}${passees ? ` ${deux(`Présence aux votes de la ${historique.courante - 1}e législature : ${esc(passees.rate ?? '')} %.`, `Attendance in the previous Legislature: ${esc(passees.rate ?? '')}%.`)}` : ''}</p>
@@ -230,9 +232,9 @@ export function construirePagesMinistres() {
     // N.-B. (8 nov. 2026) : la page anglaise (scripts/build-en.js). Le texte anglais est déjà dans la fiche.
     const roleEn = rolesEn[0] || 'minister';
     let descEn = premier([
-      `${court}, ${roleEn}: roles on the Executive Council of Nunavut${siT ? ', bills and votes' : ' and a link to the official profile'}.`,
-      `${court}, ${roleEn}: roles on the Executive Council and a link to the official profile.`,
-      `${court}: roles on the Executive Council of Nunavut and a link to the official profile.`,
+      `${courtEn}, ${roleEn}: roles on the Executive Council of Nunavut${siT ? ' and bills' : ' and a link to the official profile'}.`,
+      `${courtEn}, ${roleEn}: roles on the Executive Council and a link to the official profile.`,
+      `${courtEn}: roles on the Executive Council of Nunavut and a link to the official profile.`,
     ]);
     if (descEn.length < 120) descEn += ' On DossierNunavut, an independent citizen site.';
     const urlEn = `${SITE}/en/${DOSSIER}/${slug}`;

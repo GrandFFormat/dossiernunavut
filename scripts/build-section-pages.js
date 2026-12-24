@@ -239,7 +239,7 @@ const PAGES = [
     fichier: 'represente-ta-ville.html', vue: 'represente', onglet: null, url: '/represente-ta-ville',
     donnees: [],
     title: 'Représentez votre ville — DossierNunavut',
-    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierNunavut : comment ça marche, ce que ça coûte et le prix de chaque municipalité.",
+    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierNunavut : comment ça marche, les prix et l’état de chaque municipalité.",
     fil: 'Représentez votre ville', cle: 'fil.rtv', frequence: 'monthly', priorite: '0.6',
   },
   {
@@ -248,7 +248,7 @@ const PAGES = [
     fichier: 'nouvelles-lois.html', siVide: 'lois', vue: 'nouvelles-lois', onglet: 'nouvelles-lois', url: '/nouvelles-lois',
     donnees: [],
     title: "Nouvelles lois du Nunavut, mois par mois — DossierNunavut",
-    desc: "Chaque loi du Nunavut sanctionnée en 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
+    desc: "Les lois sanctionnées du Nunavut : pourquoi leur texte adopté n’est pas encore sur DossierNunavut et où le lire en attendant.",
     fil: "Nouvelles lois", cle: 'fil.nouvelleslois', frequence: 'weekly', priorite: '0.8',
   },
   {
@@ -358,13 +358,13 @@ function jsonLd(page) {
 // Même source que les cartes (les JSON de data/site/) : rien ici n'est rédigé à la main.
 // Ce que dit une liste vide : pourquoi elle l'est, et où aller. commun/dq.js (listeVide) dit la même chose.
 const VIDE = {
-  bills: ['Aucun projet de loi ici pour l’instant. Le site de l’Assemblée législative limite les lectures automatiques et on n’a pas encore pu tout relever. Les projets de loi se consultent sur', 'No bills here yet. The Legislative Assembly’s website limits automated reading and we have not been able to collect everything yet. Bills can be read on'],
-  votes: ['Aucun vote ici pour l’instant. Le site de l’Assemblée législative limite les lectures automatiques et on n’a pas encore pu tout relever. Le compte rendu officiel des débats, le Hansard, se consulte sur', 'No votes here yet. The Legislative Assembly’s website limits automated reading and we have not been able to collect everything yet. Hansard, the official record of debates, can be read on'],
+  bills: ['Aucun projet de loi ici pour l’instant. Les projets de loi se consultent sur', 'No bills here yet. Bills can be read on'],
+  votes: ['Aucun vote nom par nom n’a été trouvé dans les débats lus depuis mai 2026. Le compte rendu officiel des débats, le Hansard, se consulte sur', 'No name-by-name vote was found in the debates we have read since May 2026. Hansard, the official record of debates, can be read on'],
 };
 const vide = (jeu, en) => `<div class="prerendu" data-prerendu="${jeu}">\n      <p class="no-results">${VIDE[jeu][en ? 1 : 0]} ${ASSNAT}.</p>\n    </div>`;
 // Une seule source, l'Assemblée législative (le nom ASSNAT est gardé pour suivre DQ).
 const ASSNAT = '<a href="https://www.assembly.nu.ca/" rel="noopener">assembly.nu.ca</a>';
-const SOURCE_CABINET = '<a href="https://www.assembly.nu.ca/file/chamber-seating-plan" rel="noopener">assembly.nu.ca</a>';   // la liste du Cabinet : c'est de la que viennent les ministres
+const SOURCE_CABINET = '<a href="https://www.assembly.nu.ca/members/mla" rel="noopener">assembly.nu.ca</a>';   // la liste du Cabinet : c'est de la que viennent les ministres
 // Le mot sur JavaScript n'a sa place que là où il y a des filtres ou une recherche.
 const SANS_JS = '<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript>';
 // `jeu` : le fichier de data/site/ dont dépend la liste. commun/dq.js ne retire une liste que si
@@ -441,7 +441,7 @@ function prerendus(valeurs, en = false) {
         ? `The Executive Council of Nunavut has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(LU_LE)}). Official source: ${SOURCE_CABINET}.`
         : `Le Conseil exécutif du Nunavut compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].replace(/^./, (c) => c.toLowerCase()))} (au ${dateFr(LU_LE)}). Source officielle : ${SOURCE_CABINET}.`, !en),
     deputesList: bloc('deputesRaw', en ? 'The rest of the Assembly' : 'Le reste de l’Assemblée',
-      deputes.map((x) => `${ht(x[0])} — ${ht(x[1])}${x[0] === PRESIDENCE ? (en ? ', Speaker of the Assembly' : ', présidence de l’Assemblée') : ''}`),
+      deputes.map((x) => `${ht(x[0])} — ${ht((en && x[8]) || x[1])}${x[0] === PRESIDENCE ? (en ? ', Speaker of the Assembly' : ', présidence de l’Assemblée') : ''}`),
       en ? `The other ${deputes.length} MLAs. Official source: ${ASSNAT}.` : `Les ${deputes.length} autres député·e·s. Source officielle : ${ASSNAT}.`, !en),
     billsList: !bills.length ? vide('bills', en) : bloc('bills', en ? 'Bills' : 'Projets de loi', bills.map((b) => projet(b, en)),
       en ? `The ${bills.length} bills, most recently active first. Full text of each: ${ASSNAT}.` : `Les ${bills.length} projets de loi, du plus récemment actif au plus ancien. Texte intégral de chacun : ${ASSNAT}.`, !en),
@@ -855,8 +855,8 @@ const EN = {
   "/ministres": ["Nunavut ministers and MLAs — DossierNunavut", "Who sits on the Executive Council of Nunavut: each minister and their responsibilities, then the other MLAs. There are no parties."],
   "/projets-de-loi": ["Nunavut bills — DossierNunavut", "Bills before the Legislative Assembly of Nunavut, with their actual stage, the date of each reading and their official summary."],
   "/votes": ["Recorded votes in Nunavut — DossierNunavut", "Recorded votes of the Legislative Assembly of Nunavut: who voted for, against or abstained, name by name, without verdict."],
-  "/represente-ta-ville": ["Represent your city — DossierNunavut", "Put your city council’s decisions in plain language on DossierNunavut: how it works, what it costs and the price for every Nunavut city."],
-  "/nouvelles-lois": ["New laws in Nunavut, month by month — DossierNunavut", "Every Nunavut law given assent in 2026, month by month: what it changes, what is already in force and what is still to come."],
+  "/represente-ta-ville": ["Represent your city — DossierNunavut", "Put your city council’s decisions in plain language on DossierNunavut: how it works, prices and status by municipality."],
+  "/nouvelles-lois": ["New laws in Nunavut, month by month — DossierNunavut", "Nunavut laws that received assent: why their text as passed is not on DossierNunavut yet and where to read it in the meantime."],
   "/lexique": ["Legislative Assembly glossary — DossierNunavut", "First reading, assent, recorded vote, consensus government: the vocabulary of the Legislative Assembly of Nunavut explained simply."],
   "/benevoles": ["Volunteers: bill summaries — DossierNunavut", "Help write plain-language summaries of Nunavut bills, on r/DossierCanada. A Reddit account is all you need to start."],
   "/regles": ["DossierNunavut’s sourcing rules — DossierNunavut", "DossierNunavut’s six sourcing rules: never invented data, primary sources only, no news media, websites’ refusals respected, the official text prevails."],

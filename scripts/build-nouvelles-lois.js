@@ -92,6 +92,7 @@ function puces(id) {
 // deux gris identiques pour deux choses différentes sur la même page serait un piège.
 // Fermé par défaut : la page sert d'abord à montrer ce qui a changé. Le bloc disparaît tout
 // seul quand rien n'est sur la table.
+const lois0 = () => JSON.parse(readFileSync('data/nouvelles-lois.json', 'utf8')).lois.length;
 function aLEtude(bills) {
   const liste = (bills || [])
     .filter((b) => b.status === 'encours')
@@ -101,8 +102,8 @@ function aLEtude(bills) {
   return `    <details class="nl-etude">
       <summary class="nl-etude-h">${deux(`${n} projets sur la table — rien n'a encore changé`, `${n} bills on the table — nothing has changed yet`)}</summary>
       <p class="nl-etude-note">${deux(
-        "Déposés à l'Assemblée, pas encore adoptés. Les lois qui suivent, elles, sont sanctionnées.",
-        'Introduced in the Assembly, not yet passed. The laws below have received assent.')}</p>
+        `Déposés à l’Assemblée, pas encore adoptés.${lois0() ? ' Les lois qui suivent, elles, sont sanctionnées.' : ''}`,
+        `Introduced in the Assembly, not yet passed.${lois0() ? ' The laws below have received assent.' : ''}`)}</p>
 ${liste.some((b) => sujet(b.num)) ? `      <p class="nl-etude-note nl-etude-note2">${deux(
         'Les couleurs regroupent les projets par sujet, selon la loi que chacun crée ou modifie. Ce classement est le nôtre, pas celui de l’Assemblée.',
         'The colours group the bills by subject, based on the act each one creates or amends. This grouping is ours, not the Assembly’s.')}</p>
@@ -145,8 +146,8 @@ export function nouvellesLois(bills) {
 
   // Liste encore vide : on le dit, sans date de lecture ni compteur. Les projets à l'étude restent montrés.
   if (!triees.length) return `<p class="nl-etude-note">${deux(
-    'Aucune loi ici pour l’instant. Le texte des lois adoptées est sur nunavutlegislation.ca, un site qui refuse les outils d’IA : on ne le lit pas. Les projets sanctionnés sont sur la page Projets de loi.',
-    'No laws here yet. The text of laws as passed is on nunavutlegislation.ca, a website that refuses AI tools, so we do not read it. Bills that received assent are on the Bills page.')}</p>
+    `Le texte des lois adoptées n’est pas ici. Il est sur nunavutlegislation.ca, un site qui refuse les outils d’IA : on ne le lit pas. Les projets sanctionnés (${sanctionnes.length}) sont sur la page <a href="/projets-de-loi">Projets de loi</a>.`,
+    `The text of laws as passed is not here. It is on nunavutlegislation.ca, a website that refuses AI tools, so we do not read it. Bills that received assent (${sanctionnes.length}) are on the <a href="/projets-de-loi">Bills</a> page.`)}</p>
 ${aLEtude(bills)}`;
 
   const mois = [...new Set(triees.map((l) => l.sanction.slice(0, 7)))];

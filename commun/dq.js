@@ -69,7 +69,7 @@ async function chargerDonnees(){
       _echecs.add(nom);
     }
   }));
-  deputes = deputesRaw.map(d => ({ name: d[0], riding: d[1], region: d[2], party: d[3], assnatId: d[4], mandats: d[5] ?? null, wiki: d[6] ?? null, role: d[7] ?? null }));
+  deputes = deputesRaw.map(d => ({ name: d[0], riding: d[1], region: d[2], party: d[3], assnatId: d[4], mandats: d[5] ?? null, wiki: d[6] ?? null, role: d[7] ?? null, ridingEn: d[8] ?? null }));
   // N.-B. : la présidence vient des données (deputes.js la lit sur assembly.nu.ca), pas d'une liste écrite à la main.
   for(const d of deputes) if(d.role === 'speaker') presidingRoles[norm(d.name)] = { fr: "Présidence de l’Assemblée législative", en: 'Speaker of the Legislative Assembly' };
   deputeById = new Map(deputes.map(d => [d.assnatId, d]));
@@ -294,9 +294,9 @@ const translations = {
     // Dissolution de la 43e législature (2026-08-27) — à retirer le 17 nov. 2026.
 
     // Lexicon
-    'lex.1.t':"Bill", 'lex.1.d':"The text a minister or an MLA submits to the Assembly to become a law. Only the government can introduce a bill that spends public funds. A bill becomes a real law only once passed and then assented to.",
-    'lex.17.t':"First reading", 'lex.17.d':"The official introduction of the bill in the Assembly. Its title is read, without debate. From then on its text is public and it can move towards second reading.",
-    'lex.18.t':"Committee of the Whole", 'lex.18.d':"The whole Assembly sitting as a committee, to study a bill in a less formal way. The Speaker does not preside over this debate. The bill’s sponsor answers questions.",
+    'lex.1.t':"Bill", 'lex.1.d':"The text a minister or an MLA submits to the Assembly to become a law. Only the government can introduce a bill that spends public funds. A bill becomes a real law only once passed and then assented to. <a href=\"https://www.assembly.nu.ca/about-bills-and-legislation\" target=\"_blank\" rel=\"noopener\">According to the Assembly</a>.",
+    'lex.17.t':"First reading", 'lex.17.d':"The official introduction of the bill in the Assembly. Its title is read, without debate. From then on its text is public and it can move towards second reading. <a href=\"https://www.assembly.nu.ca/about-bills-and-legislation\" target=\"_blank\" rel=\"noopener\">According to the Assembly</a>.",
+    'lex.18.t':"Committee of the Whole", 'lex.18.d':"The whole Assembly sitting as a committee, to study a bill in a less formal way. The Speaker does not preside over this debate. The bill’s sponsor answers questions. <a href=\"https://www.assembly.nu.ca/about-bills-and-legislation\" target=\"_blank\" rel=\"noopener\">According to the Assembly</a>.",
     'lex.2.t':"Second reading", 'lex.2.d':"The Assembly debates the general idea of the bill and votes on whether it accepts it, before studying the details clause by clause.",
     'lex.3.t':"Committee stage", 'lex.3.d':"The stage where the bill is examined closely. After second reading it usually goes to a standing committee, a small group of MLAs who study it clause by clause, may hear from the public and may propose changes. It then comes back before the whole Assembly, sitting as Committee of the Whole.",
     'lex.4.t':"Third reading", 'lex.4.d':"The Assembly's final vote on the bill as a whole, once the committee stage is over.",
@@ -317,7 +317,7 @@ const translations = {
     'pers.g2':"The Commissioner",
     'pers.g3':"The independent offices",
     'pers.1.role':"Speaker of the Legislative Assembly", 'pers.1.desc':"Presides over the debates and keeps order. MLA for South Baffin. The Speaker is chosen by the MLAs, from among themselves.",
-    'pers.2.role':"Deputy Commissioner of Nunavut", 'pers.2.desc':"Gives assent to bills in place of the Commissioner. Eva Aariak’s term ended in 2026, according to Hansard of May 21, 2026. We found no official appointment of a successor. A province has a Lieutenant Governor instead, who represents the King.",
+    'pers.2.role':"Deputy Commissioner of Nunavut", 'pers.2.desc':"Acts for the Commissioner during an absence or a vacancy. Gave assent to bills on June 11, 2026. Eva Aariak’s term ended in 2026, according to Hansard of May 21, 2026. We found no official appointment of a successor. A province has a Lieutenant Governor instead, who represents the King.",
     'pers.2.badge':"Assent to laws",
     'pers.3.role':"Auditor General of Canada", 'pers.3.desc':"The Auditor General of Canada audits the Government of Nunavut and reports to the Assembly. Term from June 8, 2020 to June 7, 2030.",
     'pers.4.role':"Chief Electoral Officer (Elections Nunavut)", 'pers.4.desc':"Runs elections and plebiscites and enforces election laws. The Assembly recommended the appointment on October 24, 2024, for seven years.",
@@ -333,7 +333,7 @@ const translations = {
     'min.sansvotes':"Attendance at votes: not shown, because votes do not name anyone. Official Assembly titles, in English and French.",
     'projhero.vide':"Bills will appear here as soon as the site can collect them. <b>Until then, here are the steps a bill follows.</b>",
     'votehero.vide':"No name-by-name votes here for now. In the Assembly debates we have read since May 2026, votes are taken by a show of hands and Hansard names no one. <b>Here is how to read a vote all the same.</b>",
-    'nlhero.vide':"<b>New laws will appear here as soon as the site can collect them.</b> A law that has received assent is not always in force.",
+    'nlhero.vide':"<b>The site does not present laws as passed yet.</b> A law that has received assent is not always in force.",
     'p404.lien.min':"Who sits on the Executive Council and in the Assembly.",
     'p404.lien.lex':"The Assembly’s jargon, explained.",
     'apropos.sources.vide':"<b style=\"color:var(--ink)\">No data on bills for now.</b>",
@@ -352,7 +352,7 @@ const translations = {
     
     // Where this data comes from
     'apropos.sources.h':"Public sources used here",
-    'apropos.sources.p':"<b style=\"color:var(--ink)\">Bills</b> — <a href=\"https://www.assembly.nu.ca/bills-and-legislation\" target=\"_blank\" rel=\"noopener\">the Assembly’s official list</a>, in English and French: number, title and date of each stage. The Assembly prints titles in capitals; we restored normal case.<br><b style=\"color:var(--ink)\">Bill summaries</b> — the official summary printed at the start of each bill, in both languages, reproduced word for word. None is written by AI.<br><b style=\"color:var(--ink)\">“In short”</b> — the plain-language sentence above each bill is written by an AI from the official summary.<br><b style=\"color:var(--ink)\">Sponsor</b> — the person who moves first reading, according to that sitting’s unedited <a href=\"https://www.assembly.nu.ca/hansard\" target=\"_blank\" rel=\"noopener\">Hansard</a>.<br><b style=\"color:var(--ink)\">Motions</b> — the same Hansard, with the result announced by the Speaker.<br><b style=\"color:var(--ink)\">MLAs and Executive Council</b> — <a href=\"https://www.assembly.nu.ca/members/mla\" target=\"_blank\" rel=\"noopener\">the list of members</a> and each person’s official profile.<br><b style=\"color:var(--ink)\">Commissioner and independent offices</b> — an official source for each person, linked from their card.<br><b style=\"color:var(--ink)\">Laws as passed</b> — nothing for now. The Nunavut legislation website refuses AI tools, so we do not read it. It is open to everyone: <a href=\"https://www.nunavutlegislation.ca/\" target=\"_blank\" rel=\"noopener\">nunavutlegislation.ca</a>.<br><b style=\"color:var(--ink)\">Flags</b> — Wikimedia Commons. <a href=\"https://commons.wikimedia.org/wiki/File:Flag_of_Nunavut.svg\" target=\"_blank\" rel=\"noopener\">Flag of Nunavut</a>, public domain. <a href=\"https://commons.wikimedia.org/wiki/File:Flag_of_the_Franco-Nunavois.svg\" target=\"_blank\" rel=\"noopener\">Franco-Nunavois flag</a> by Marc pasquin, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>. On the home page, the side fields are extended.<br>",
+    'apropos.sources.p':"<b style=\"color:var(--ink)\">Bills</b> — <a href=\"https://www.assembly.nu.ca/bills-and-legislation\" target=\"_blank\" rel=\"noopener\">the Assembly’s official list</a>, in English and French: number, title and date of each stage. The Assembly prints titles in capitals; we restored normal case.<br><b style=\"color:var(--ink)\">Bill summaries</b> — the official summary printed at the start of each bill, in both languages, reproduced word for word. None is written by AI.<br><b style=\"color:var(--ink)\">“In short”</b> — the plain-language sentence above each bill is written by an AI from the official summary.<br><b style=\"color:var(--ink)\">Sponsor</b> — the person who moves first reading, according to that sitting’s unedited <a href=\"https://www.assembly.nu.ca/hansard\" target=\"_blank\" rel=\"noopener\">Hansard</a>.<br><b style=\"color:var(--ink)\">MLAs and Executive Council</b> — <a href=\"https://www.assembly.nu.ca/members/mla\" target=\"_blank\" rel=\"noopener\">the list of members</a> and each person’s official profile.<br><b style=\"color:var(--ink)\">Commissioner and independent offices</b> — an official source for each person, linked from their card.<br><b style=\"color:var(--ink)\">Laws as passed</b> — nothing for now. The Nunavut legislation website refuses AI tools, so we do not read it. It is open to everyone: <a href=\"https://www.nunavutlegislation.ca/\" target=\"_blank\" rel=\"noopener\">nunavutlegislation.ca</a>.<br><b style=\"color:var(--ink)\">Flags</b> — Wikimedia Commons. <a href=\"https://commons.wikimedia.org/wiki/File:Flag_of_Nunavut.svg\" target=\"_blank\" rel=\"noopener\">Flag of Nunavut</a>, public domain. <a href=\"https://commons.wikimedia.org/wiki/File:Flag_of_the_Franco-Nunavois.svg\" target=\"_blank\" rel=\"noopener\">Franco-Nunavois flag</a> by Marc pasquin, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>. On the home page, the side fields are extended.<br>",
 
     // Overview page
     'apercu.composition.sub':"Who sits in which role",
@@ -421,7 +421,7 @@ const translations = {
     'regles.1.h':"No invented data",
     'regles.1.p':"This is rule number one. If a piece of information is missing, the field stays empty or the site says so. We do not guess and we do not fill in.",
     'regles.2.h':"Primary sources only",
-    'regles.2.p':"We cite the institution itself, never someone talking about it: the Legislative Assembly of Nunavut (<a href=\"https://www.assembly.nu.ca/\" target=\"_blank\" rel=\"noopener\">assembly.nu.ca</a>) for MLAs, the Executive Council, bills and motions. The Assembly allows the material on its website to be reproduced. It does not vouch for the accuracy of this copy, does not endorse DossierNunavut and is not affiliated with it.",
+    'regles.2.p':"We cite the institution itself, never someone talking about it: the Legislative Assembly of Nunavut (<a href=\"https://www.assembly.nu.ca/\" target=\"_blank\" rel=\"noopener\">assembly.nu.ca</a>) for MLAs, the Executive Council and bills. The Assembly allows the material on its website to be reproduced. It does not vouch for the accuracy of this copy, does not endorse DossierNunavut and is not affiliated with it. Officeholders of the independent offices come from their own websites, federal websites and the Canadian Parliamentary Review. One exception until we confirm it: municipal populations are read on Wikipedia and the page says so.",
     'regles.3.h':"No news media",
     'regles.3.p':"Nothing is taken from the media.",
     'regles.4.h':"We respect a website's refusal",
@@ -1190,7 +1190,7 @@ function resumeElu(nom, isEn){
     : (dep ? '' : '');
   const morceaux = [
     ministre ? `${nom}, ${role},` : `${nom},`,
-    dep ? (isEn ? `MLA for ${dep.riding}` : `député·e de ${dep.riding}`) : '',
+    dep ? (isEn ? `MLA for ${circ(dep)}` : `député·e de ${dep.riding}`) : '',
     (ministre?.party || dep?.party) ? `(${ministre?.party || dep.party})` : '',
   ].filter(Boolean).join(' ');
   const faits = [
@@ -3399,7 +3399,7 @@ function renderDeputes(filter){
   const ministerNames = new Set(ministers.map(m => norm(m.name.replace(/\s*\([^)]*\)\s*/g,''))));
   const list = deputes.filter(d => !ministerNames.has(norm(d.name)) && (!partyFilter || d.party===partyFilter) && (!f ||
     norm(d.name).includes(f) ||
-    norm(d.riding).includes(f) ||
+    norm(d.riding).includes(f) || norm(d.ridingEn).includes(f) ||
     norm(d.region).includes(f)
   ));
   const el = document.getElementById('deputesList');
@@ -3443,7 +3443,7 @@ function renderDeputes(filter){
             <a class="dep-mail" href="${mailHref}" ${email ? '' : 'target="_blank" rel="noopener"'}>✉ ${mailText}</a>
           </div>
           <div>
-            <div class="dep-riding">${[d.riding, d.region].filter(Boolean).join(' — ')}</div>
+            <div class="dep-riding">${[circ(d), d.region].filter(Boolean).join(' — ')}</div>
             <div class="dep-att">${attNote}</div>
           </div>
           <div class="dep-actions">${partageBouton(d.name)}${wikiBouton(d.name)}${finBouton(d.name)}
@@ -3470,8 +3470,8 @@ function personCard(p){
   // un même pied d'égalité plutôt que de garder le titre de portefeuille.
   const minDep = isMin && p.combined ? resolveDepute(name) : null;
   const subtitle = isMin
-    ? (p.combined ? (minDep ? [minDep.riding, minDep.region].filter(Boolean).join(' — ') : '') : (isEn ? (p.m.roleEn||p.m.role) : p.m.role))
-    : [p.d.riding, p.d.region].filter(Boolean).join(' — ');   // N.-B. : pas de région
+    ? (p.combined ? (minDep ? [circ(minDep), minDep.region].filter(Boolean).join(' — ') : '') : (isEn ? (p.m.roleEn||p.m.role) : p.m.role))
+    : [circ(p.d), p.d.region].filter(Boolean).join(' — ');   // N.-B. : pas de région
   const party = isMin ? p.m.party : p.d.party;
   const email = findDeputeEmail(name);
   const mailHref = email ? 'mailto:'+email : deputesDirectoryUrl;
@@ -3486,7 +3486,7 @@ function personCard(p){
     ? (isEn ? `attendance: ${p.att.rate}% (${p.att.participated}/${p.att.total})` : `présence : ${p.att.rate} % (${p.att.participated}/${p.att.total})`)
     : (isEn ? 'attendance: not available' : 'présence : non disponible');
   const attTitle = presidingNote
-    ? (isEn ? 'The Assembly\'s President and Vice-Presidents referee the debates (nothing to do with the Premier). To stay neutral, they vote little or not at all — so a low or absent vote count does not mean they were absent.' : 'La présidence et les vice-présidences de l\'Assemblée arbitrent les débats (rien à voir avec la ou le premier ministre). Par neutralité, elles votent peu ou pas du tout — un faible taux ou une absence de vote ne veut donc pas dire qu\'elles étaient absentes.')
+    ? (isEn ? 'The Speaker and Deputy Speakers referee the debates (nothing to do with the Premier). To stay neutral, they vote little or not at all — so a low or absent vote count does not mean they were absent.' : 'La présidence et les vice-présidences de l\'Assemblée arbitrent les débats (rien à voir avec la ou le premier ministre). Par neutralité, elles votent peu ou pas du tout — un faible taux ou une absence de vote ne veut donc pas dire qu\'elles étaient absentes.')
     : isEn
     ? 'Share of the recorded votes of the 7th Legislative Assembly in which this MLA appears (for, against or abstaining), counted from the start of the legislature, or from their by-election — an indicator of presence; the Assembly publishes no attendance.'
     : "Part des votes par appel nominal de la 7e Assemblée législative où cette personne apparaît (pour ou contre), comptée depuis le début de la législature, ou depuis son élection partielle — un indicateur de présence ; l'Assemblée ne publie pas d'assiduité.";
@@ -3494,7 +3494,7 @@ function personCard(p){
   // en tête, nom 800 uppercase, portefeuille bleu, puis les faits en rangées
   // étiquette/valeur (circonscription, présence, PL parrainés) et le courriel.
   const dep = isMin ? resolveDepute(name) : p.d;
-  const riding = dep ? dep.riding : (isEn ? 'n/a' : 'n/d');
+  const riding = dep ? circ(dep) : (isEn ? 'n/a' : 'n/d');
   const presidingShort = presidingNote ? '—' : null;
   const attShort = presidingShort ? presidingShort : (p.att ? pastillePresence(p.att.rate, isEn) + presencesPasseesTexte(dep?.assnatId, isEn) : (isEn ? 'n/a' : 'n/d'));
   const labels = isEn
@@ -3626,7 +3626,7 @@ function renderMinistres(filter){
     const ministerNames = new Set(ministers.map(m => norm(m.name.replace(/\s*\([^)]*\)\s*/g,''))));
     const depList = deputes
       .filter(d => !ministerNames.has(norm(d.name)) && (!partyFilter || d.party===partyFilter) && (!f ||
-        norm(d.name).includes(f) || norm(d.riding).includes(f) || norm(d.region).includes(f)))
+        norm(d.name).includes(f) || norm(d.riding).includes(f) || norm(d.ridingEn).includes(f) || norm(d.region).includes(f)))
       .map(d => ({ type:'depute', d, att: attendanceForAssnatId(d.assnatId) }));
     const combined = sortByAttendance([...minList, ...depList], ministresSortMode);
 
@@ -3673,6 +3673,8 @@ function renderComparateurSelects(){
   if([...selB.options].some(o=>o.value===prevB)) selB.value = prevB;
 }
 
+// Le nom de la circonscription dans la langue de la page. d.riding (français) reste la clé des suivis.
+function circ(d){ return (currentLang === 'en' && d.ridingEn) || d.riding; }
 function billsSponsoredBy(ministerName){
   const bareName = norm(ministerName.replace(/\s*\([^)]*\)\s*/g, ''));
   const memeNom = bills.filter(b => b.sponsor && norm(b.sponsor) === bareName);
@@ -3721,7 +3723,7 @@ function renderComparateurTable(){
   const attCell = (att, pres) => pres ? '—' : (att ? pastillePresence(att.rate, isEn) : (isEn ? 'n/a' : 'n/d'));
   const rows = [
     [isEn?'Portfolio':'Portefeuille', isEn?(mA.roleEn||mA.role):mA.role, isEn?(mB.roleEn||mB.role):mB.role],
-    [isEn?'Riding':'Circonscription', depA?depA.riding:'?', depB?depB.riding:'?'],
+    [isEn?'Riding':'Circonscription', depA?circ(depA):'?', depB?circ(depB):'?'],
     [isEn?'Vote attendance':'Présence votes', attCell(attA,presA), attCell(attB,presB)],
     [isEn?'Bills sponsored':'PL parrainés', String(billsA.length), String(billsB.length)],
   ];
@@ -3855,7 +3857,7 @@ function billCard(b, ctx){
   // Le résumé n'est plus dans `b` : il arrive au dépliement (voir resumesProjets).
   const url = isEn ? (b.urlEn||b.url) : b.url;
   const billLabel = isEn ? `Bill ${b.num}` : `PL Nº ${b.num}`;
-  const sponsorLabel = isEn ? 'Sponsor' : 'Parrain';
+  const sponsorLabel = isEn ? 'Sponsor' : 'Parrain ou marraine';
   const pourLabel = isEn ? 'in favour' : 'pour';
   const contreLabel = isEn ? 'opposed' : 'contre';
   const abstLabel = isEn ? 'abstentions' : 'abstention';
@@ -4499,11 +4501,9 @@ function renderBills(keyword){
 function listeVide(jeu){
   const isEn = currentLang === 'en';
   const quoi = jeu === 'votes'
-    ? (isEn ? ['No votes here yet.', 'Hansard, the official record of debates, can be read on'] : ['Aucun vote ici pour l’instant.', 'Le compte rendu officiel des débats, le Hansard, se consulte sur'])
+    ? (isEn ? ['No name-by-name vote was found in the debates we have read since May 2026.', 'Hansard, the official record of debates, can be read on'] : ['Aucun vote nom par nom n’a été trouvé dans les débats lus depuis mai 2026.', 'Le compte rendu officiel des débats, le Hansard, se consulte sur'])
     : (isEn ? ['No bills here yet.', 'Bills can be read on'] : ['Aucun projet de loi ici pour l’instant.', 'Les projets de loi se consultent sur']);
-  return `<p class="no-results">${quoi[0]} ${isEn
-    ? 'The Legislative Assembly’s website limits automated reading and we have not been able to collect everything yet.'
-    : 'Le site de l’Assemblée législative limite les lectures automatiques et on n’a pas encore pu tout relever.'} ${quoi[1]} <a href="https://www.assembly.nu.ca/" rel="noopener">assembly.nu.ca</a>.</p>`;
+  return `<p class="no-results">${quoi[0]} ${quoi[1]} <a href="https://www.assembly.nu.ca/" rel="noopener">assembly.nu.ca</a>.</p>`;
 }
 function renderApercuBills(){
   if(!document.getElementById('apercuBills')) return;   // vue absente de cette page
@@ -5215,7 +5215,7 @@ function renderVotes(keyword){
   const contreLabel = isEn ? 'opposed' : 'contre';
   const abstLabel = isEn ? 'abstentions' : 'abstention';
   const srcNote = isEn ? 'Official source (vote detail page)' : 'Source officielle (page de détail du vote)';
-  const sponsorLabel = isEn ? 'Sponsor' : 'Parrain';
+  const sponsorLabel = isEn ? 'Sponsor' : 'Parrain ou marraine';
 
   const el = document.getElementById('votesList');
   el.innerHTML = list.length ? list.map(v=>{

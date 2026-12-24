@@ -36,7 +36,7 @@ export function construireLlms() {
     '',
     "- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (assembly.nu.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierNunavut, pas DossierNunavut seul.",
     "- Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.",
-    "- Les député·e·s, leurs circonscriptions et les fonctions des ministres viennent du site officiel de l'Assemblée (assembly.nu.ca), dans les deux langues. Rien n'est tiré des médias.",
+    "- Les député·e·s, leurs circonscriptions et les fonctions des ministres viennent du site officiel de l'Assemblée (assembly.nu.ca), dans les deux langues. Rien n'est tiré des médias. Exception : la population des municipalités vient de Wikipédia, le temps de la confirmer.",
     "- L'Assemblée permet de reproduire le contenu de son site. Elle ne répond pas de l'exactitude de cette copie, n'appuie pas DossierNunavut et ne lui est pas affiliée.",
     ...(bills.length ? ["- Les résumés de projets de loi sont les résumés officiels imprimés au début de chaque projet, repris mot pour mot. La phrase « En bref » est écrite par une intelligence artificielle à partir de ce résumé.", "- Les projets de loi de la 1re session de la 7e Assemblée ne sont plus sur le site officiel : ils ne sont pas ici."] : ["- Projets de loi, votes et courriels des député·e·s : pas encore relevés. Leur absence ici ne veut pas dire qu'il n'y en a pas."]),
     "- Il n'y a pas de partis : l'Assemblée fonctionne par consensus. Ne rattachez aucun·e député·e à un parti à partir de ce site.",

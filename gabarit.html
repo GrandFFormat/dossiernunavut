@@ -107,7 +107,7 @@
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
       <div class="brand-title">Dossier<span class="brand-blue">NU</span></div>
-      <p>Qui siège, qui légifère, qui vote quoi</p>
+      <p>Qui siège, qui légifère, qui décide quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
          Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
@@ -281,7 +281,7 @@ function goToFederal(evt){
       </div>
       <a class="ch-more" id="chMoreBtn" role="button" tabindex="0" onclick="showMoreChallenged()" data-i18n="ch.more" style="display:none;">Voir plus →</a>
     </div>
-    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">Les pages de projets de loi les plus visitées des 30 derniers jours. Les visites sont comptées sans témoin et rien n'est gardé sur vous. Ce n'est pas une mesure officielle. Tant qu'il y a peu de visites, les projets les plus récemment actifs complètent la liste, marqués « Récent ».</span></p>
+    <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">Les pages de projets de loi les plus visitées des 30 derniers jours. Les visites sont comptées sans témoin et rien n’est gardé sur vous. Ce n’est pas une mesure officielle. Tant qu’il y a peu de visites, les projets les plus récemment actifs complètent la liste, marqués « Récent ».</span></p>
     <div id="challengedList"></div>
     <p class="nb-agir"><span data-i18n="signales.agir">Pour agir officiellement :</span> <a href="/ministres" data-i18n="signales.depute">écrire à votre député·e</a></p>
     </div>
@@ -315,7 +315,7 @@ function goToFederal(evt){
 <!--SI:bills-->    <div class="nb-boite promo-alertes promo-accueil" id="band-alertes-accueil" role="region" aria-labelledby="promoAccueilTitre">
       <p class="promo-sur" data-i18n="promo.sur">Compte gratuit</p>
       <h2 id="promoAccueilTitre" data-i18n="promo.h">Suivez les projets de loi qui vous touchent</h2>
-      <p class="promo-texte" data-i18n="promo.p">Sans mot de passe : un lien arrive par courriel. Jusqu'à 3 projets suivis dans Mon dossier.</p>
+      <p class="promo-texte" data-i18n="promo.p">Sans mot de passe : un lien arrive par courriel. Jusqu’à 3 projets suivis dans Mon dossier.</p>
       <div class="promo-compte">
         <div id="promoCompte">
           <div class="promo-compte-ligne">
@@ -350,7 +350,7 @@ function goToFederal(evt){
     <div>
     <!-- Le flux RSS (api/feed-data.xml) reprend exactement ces événements ; il est réservé aux
          abonné·e·s depuis le 21 oct. 2026 (adresse personnelle dans Mon dossier). -->
-    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Quoi de neuf</h2><div class="sub" data-i18n="h.quoideneuf.sub">Les dernières motions à l'Assemblée</div><p class="nb-fil" data-i18n="quoideneuf.fil">Les 2 dernières semaines, du plus récent au plus ancien. Cliquez sur une motion pour voir sa source officielle.</p></div></div>
+    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Quoi de neuf</h2><div class="sub" data-i18n="h.quoideneuf.sub">Les dernières motions à l’Assemblée</div><p class="nb-fil" data-i18n="quoideneuf.fil">Les 2 dernières semaines, du plus récent au plus ancien. Cliquez sur une motion pour voir sa source officielle.</p></div></div>
 
     <div id="body-quoideneuf">
     <div id="newsList"></div>
@@ -400,7 +400,7 @@ function goToFederal(evt){
       <h2 class="hero-h1 hero-h1-md">
         <span class="hero-sujet" data-i18n="sujet.ministres">Ministres et député·e·s du Nunavut</span>
         <span data-i18n="minhero.l1">Conseil exécutif</span>
-        <span class="hero-outline" data-i18n="minhero.l2">&amp; toute l'Assemblée.</span>
+        <span class="hero-outline" data-i18n="minhero.l2">&amp; toute l’Assemblée.</span>
       </h2>
       <p class="view-hero-sub" data-i18n="minhero.sub">Les membres du Conseil exécutif, puis les autres député·e·s (<b>plus bas</b>) — <b>une seule recherche pour tout le monde.</b> Il n’y a pas de partis à l’Assemblée du Nunavut.</p>
 
@@ -426,7 +426,7 @@ function goToFederal(evt){
     <div class="band band-white bleed" id="band-composition">
     <div class="section-head" id="sec-composition">
       <div>
-        <h2 data-i18n="h.composition">Composition de l'Assemblée</h2>
+        <h2 data-i18n="h.composition">Composition de l’Assemblée</h2>
       </div>
       <span class="head-note" data-i18n="apercu.composition.sub">Qui siège à quel titre</span>
     </div>
@@ -453,7 +453,7 @@ function goToFederal(evt){
         <li data-i18n="lp.pres"><b>—</b> : la présidence de l’Assemblée*, qui dirige les débats. Un taux ne voudrait rien dire pour elle.</li>
         <li data-i18n="lp.comite">La présidence de l’Assemblée n’a pas de taux. En comité plénier, un·e autre député·e préside : le Hansard ne dit pas toujours si cette personne aurait voté.</li>
         <li data-i18n="lp.nd"><b>n/d</b> : aucun vote enregistré pour cette personne.</li>
-        <li data-i18n="lp.officiel">Ce n'est pas une mesure officielle : l'Assemblée ne publie pas d'assiduité et un vote manqué n'en dit pas la raison.</li>
+        <li data-i18n="lp.officiel">Ce n’est pas une mesure officielle : l’Assemblée ne publie pas d’assiduité et un vote manqué n’en dit pas la raison.</li>
       </ul>
       <p class="lp-asterisque" data-i18n="lp.aster">* La présidence de l’Assemblée n’est pas la même chose que la ou le premier ministre : elle dirige les débats, alors que la ou le premier ministre dirige le gouvernement. <a href="/lexique#role-presidence">Voir la présidence de l’Assemblée dans le Lexique →</a></p>
       <p class="lp-asterisque lp-asterisque-suite" data-i18n="lp.aster2">** Les votes nominatifs sont lus dans le Hansard, séance par séance. La plupart des décisions se prennent sans appel des noms : <b>les taux ci-dessus ne portent que sur les votes nominatifs</b>, pas sur la présence en Chambre.</p>
@@ -467,7 +467,7 @@ function goToFederal(evt){
            d'abord ; un second clic sur la flèche active revient à l'ordre habituel. Remplie par
            updateMinistresSortLabel (commun/dq.js). -->
       <div class="tri-vote-rang"><h2 data-i18n="h.ministres2">Les ministres</h2><!--SI:votes--><span class="tri-vote" id="triVoteMinistres"></span><!--/SI:votes--></div>
-      <span class="head-note"><span id="ministresCount"></span><span data-i18n="min.sub2b"> membres du Conseil exécutif (liste officielle de l’Assemblée)</span><!--SI:votes--><br><span data-i18n="min.legende43">Présence et projets parrainés : la législature en cours seulement. « n/d » et 0 pour qui n'y a pas encore voté ni parrainé de projet.</span><!--/SI:votes--><!--SANS:votes--><br><span data-i18n="min.sansvotes">Présence aux votes : non affichée, parce que les votes ne nomment personne. Titres officiels de l’Assemblée, en français et en anglais.</span><!--/SANS:votes--></span>
+      <span class="head-note"><span id="ministresCount"></span><span data-i18n="min.sub2b"> membres du Conseil exécutif (liste officielle de l’Assemblée)</span><!--SI:votes--><br><span data-i18n="min.legende43">Présence et projets parrainés : la législature en cours seulement. « n/d » et 0 pour qui n’y a pas encore voté ni parrainé de projet.</span><!--/SI:votes--><!--SANS:votes--><br><span data-i18n="min.sansvotes">Présence aux votes : non affichée, parce que les votes ne nomment personne. Titres officiels de l’Assemblée, en français et en anglais.</span><!--/SANS:votes--></span>
     </div>
     <div class="grid" id="ministresGrid"></div>
     <!--PRERENDU:ministresGrid-->
@@ -476,7 +476,7 @@ function goToFederal(evt){
          l'Assemblée nationale du Québec. Les boutons « $ » des fiches sont retirés avec elle (finBouton). -->
 
     <div class="section-head min-group-head" id="deputesTitle">
-      <div><h2 data-i18n="min.restTitle">Le reste de l'Assemblée</h2></div>
+      <div><h2 data-i18n="min.restTitle">Le reste de l’Assemblée</h2></div>
       <span class="head-note" data-i18n="min.restNote">Sans parti : gouvernement de consensus</span>
     </div>
     <div class="grid" id="deputesList"></div>
@@ -513,14 +513,14 @@ function goToFederal(evt){
 
     <!-- Bande légende : le chemin d'un projet (les 3 étapes RÉELLES du site) -->
     <div class="legend-strip bleed">
-      <span class="legend-label" data-i18n="legend.label">Le chemin d'un projet de loi :</span>
+      <span class="legend-label" data-i18n="legend.label">Le chemin d’un projet de loi :</span>
       <span class="legend-chips">
         <span class="bstep" data-i18n="legend.s1">Première lecture</span><span class="legend-arrow">→</span>
         <a class="bstep bstep-lien" href="/lexique#etape-etude" data-i18n="legend.s2">Deuxième lecture et comité</a><span class="legend-arrow">→</span>
         <a class="bstep bstep-lien" href="/lexique#etape-adoption" data-i18n="legend.s3">Troisième lecture / Sanction</a>
       </span>
       <!-- #etapes : les étapes du Lexique, plutôt que le haut de la page (lobbyistes d'abord). -->
-      <a class="legend-link" href="/lexique#etapes" data-i18n="legend.link">C'est quoi ces étapes ? → Lexique</a>
+      <a class="legend-link" href="/lexique#etapes" data-i18n="legend.link">C’est quoi ces étapes ? → Lexique</a>
     </div>
     <!-- Les votes nominaux sont dans chaque carte (« Qui a voté… ») ; la liste complète, motions
          comprises, reste sur /votes (30 oct. 2026). -->
@@ -611,7 +611,7 @@ function goToFederal(evt){
     <div class="view-hero">
       <h1 class="hero-h1 rtv-h1"><span class="fr-txt">Représentez votre ville</span><span class="en-txt">Represent your city</span></h1>
       <p class="view-hero-sub">
-        <span class="fr-txt">DossierNunavut met l’Assemblée législative en langage clair. On peut faire la même chose pour un conseil municipal — ses décisions, ses votes, ses dépenses. <b>Aucune municipalité du Nunavut n'est couverte.</b> Levez la main et la vôtre pourrait être la première. <a class="rtv-lien" href="https://dossierquebec.ca/montreal/" target="_blank" rel="noopener">Voir à quoi ça ressemble, sur la Ville de Montréal →</a></span>
+        <span class="fr-txt">DossierNunavut met l’Assemblée législative en langage clair. On peut faire la même chose pour un conseil municipal — ses décisions, ses votes, ses dépenses. <b>Aucune municipalité du Nunavut n’est couverte.</b> Levez la main et la vôtre pourrait être la première. <a class="rtv-lien" href="https://dossierquebec.ca/montreal/" target="_blank" rel="noopener">Voir à quoi ça ressemble, sur la Ville de Montréal →</a></span>
         <span class="en-txt">DossierNunavut puts the Legislative Assembly in plain language. The same can be done for a city council — its decisions, its votes, its spending. <b>No Nunavut municipality is covered yet.</b> Raise your hand and yours could be the first. <a class="rtv-lien" href="https://dossierquebec.ca/montreal/?lang=en" target="_blank" rel="noopener">See what it looks like, on the City of Montréal →</a></span>
       </p>
     </div>
@@ -628,14 +628,14 @@ function goToFederal(evt){
 
         <details class="rtv-menu" open><summary class="rtv-menu-titre"><span class="fr-txt">Les prix</span><span class="en-txt">Prices</span></summary>
         <p><b><span class="fr-txt">Démarrage : 500 $, une fois.</span><span class="en-txt">Setup: $500, once.</span></b>
-          <span class="fr-txt">On charge les décisions des deux derniers mois. Un conseil ne siège pas du 1<sup>er</sup> au 31 : deux mois garantissent un mois complet, pour que la page ait du contenu dès le premier jour. Les municipalités ne publient pas toutes leurs procès-verbaux de façon moderne et aller les chercher est l'essentiel du travail.</span><span class="en-txt">We load the decisions of the last two months. A council does not sit from the 1st to the 31st: two months guarantee one full month, so the page has content from day one. Not every municipality publishes its minutes in a modern way and digging them out is most of the work.</span></p>
+          <span class="fr-txt">On charge les décisions des deux derniers mois. Un conseil ne siège pas du 1<sup>er</sup> au 31 : deux mois garantissent un mois complet, pour que la page ait du contenu dès le premier jour. Les municipalités ne publient pas toutes leurs procès-verbaux de façon moderne et aller les chercher est l’essentiel du travail.</span><span class="en-txt">We load the decisions of the last two months. A council does not sit from the 1st to the 31st: two months guarantee one full month, so the page has content from day one. Not every municipality publishes its minutes in a modern way and digging them out is most of the work.</span></p>
         <p><b><span class="fr-txt">Ensuite, par mois :</span><span class="en-txt">Then, per month:</span></b></p>
         <table class="rtv-grille">
           <tr><td><span class="fr-txt">Ville de moins de 50 000 habitant·e·s</span><span class="en-txt">City under 50,000 people</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
           <tr><td><span class="fr-txt">De 50 000 à 150 000</span><span class="en-txt">50,000 to 150,000 people</span></td><td><span class="fr-txt">100 $</span><span class="en-txt">$100</span></td></tr>
           <tr><td><span class="fr-txt">De 150 000 à 500 000</span><span class="en-txt">150,000 to 500,000 people</span></td><td><span class="fr-txt">200 $</span><span class="en-txt">$200</span></td></tr>
           <tr><td><span class="fr-txt">De 500 000 à 1 million</span><span class="en-txt">500,000 to 1 million people</span></td><td><span class="fr-txt">300 $</span><span class="en-txt">$300</span></td></tr>
-          <tr><td><span class="fr-txt">Plus d'un million</span><span class="en-txt">Over 1 million people</span></td><td><span class="fr-txt">500 $</span><span class="en-txt">$500</span></td></tr>
+          <tr><td><span class="fr-txt">Plus d’un million</span><span class="en-txt">Over 1 million people</span></td><td><span class="fr-txt">500 $</span><span class="en-txt">$500</span></td></tr>
         </table>
         </details>
 
@@ -673,7 +673,7 @@ function goToFederal(evt){
         </details>
 
         <details class="rtv-menu"><summary class="rtv-menu-titre"><span class="fr-txt">Conditions</span><span class="en-txt">Terms</span></summary>
-        <p><span class="fr-txt">La représentation se prend par blocs de trois mois. Un seul commanditaire par ville. Si plusieurs veulent la même ville, offres sous pli, la meilleure l'emporte.</span><span class="en-txt">Sponsorship is taken in three-month blocks. One sponsor per city. If several want the same city, sealed bids, best offer wins.</span></p>
+        <p><span class="fr-txt">La représentation se prend par blocs de trois mois. Un seul commanditaire par ville. Si plusieurs veulent la même ville, offres sous pli, la meilleure l’emporte.</span><span class="en-txt">Sponsorship is taken in three-month blocks. One sponsor per city. If several want the same city, sealed bids, best offer wins.</span></p>
         <p class="rtv-fondateur"><b><span class="fr-txt">Fondateurs :</span><span class="en-txt">Founders:</span></b> <span class="fr-txt">les premiers commanditaires choisissent trois mois, six mois ou un an, au même prix par mois pour toute la durée.</span><span class="en-txt">the first sponsors choose three months, six months or a year, at the same monthly price for the whole term.</span></p>
         </details>
       </div>
@@ -691,7 +691,7 @@ function goToFederal(evt){
         <label><span><span class="fr-txt">Un mot de plus (facultatif)</span><span class="en-txt">Anything else (optional)</span></span><textarea name="message" rows="4" maxlength="2000"></textarea></label>
         <input name="site_web" class="rtv-pot" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="bill-more"><span class="fr-txt">Lever la main →</span><span class="en-txt">Raise my hand →</span></button>
-        <p class="rtv-note" aria-live="polite"><span class="fr-txt">Pas de parti, de candidat·e ni d'élu·e. Le commanditaire n'a aucun droit de regard sur le contenu.</span><span class="en-txt">No parties, candidates or elected officials. A sponsor has no say over the content.</span></p>
+        <p class="rtv-note" aria-live="polite"><span class="fr-txt">Pas de parti, de candidat·e ni d’élu·e. Le commanditaire n’a aucun droit de regard sur le contenu.</span><span class="en-txt">No parties, candidates or elected officials. A sponsor has no say over the content.</span></p>
       </form>
     </div></div>
   </section>
@@ -705,7 +705,7 @@ function goToFederal(evt){
         <span class="hero-outline" data-i18n="nlhero.l2">mois par mois.</span>
       </h2>
 <!--SI:lois-->      <p class="view-hero-sub" data-i18n="nlhero.sub"><b>Chaque loi du Nunavut sanctionnée en 2026, en quelques phrases.</b> Une loi sanctionnée n’est pas toujours en vigueur : chaque boîte dit ce que le site sait de son entrée en vigueur.</p>
-<!--/SI:lois--><!--SANS:lois-->      <p class="view-hero-sub" data-i18n="nlhero.vide"><b>Les nouvelles lois paraîtront ici dès que le site pourra les relever.</b> Une loi sanctionnée n’est pas toujours en vigueur.</p>
+<!--/SI:lois--><!--SANS:lois-->      <p class="view-hero-sub" data-i18n="nlhero.vide"><b>Le site ne présente pas encore les lois adoptées.</b> Une loi sanctionnée n’est pas toujours en vigueur.</p>
 <!--/SANS:lois-->
     </div>
     <!--PRERENDU:nouvellesLois-->
@@ -746,14 +746,14 @@ function goToFederal(evt){
       <a data-jump="sec-personnes" data-i18n="quicknav.personnes">Qui gravite autour</a>
       <a data-jump="sec-lobby" data-i18n="quicknav.lobby">Lobbyisme</a>
       <a data-jump="sec-lexique" data-i18n="quicknav.lexiqueitem">Lexique</a>
-      <a data-jump="sec-apropos" data-i18n="quicknav.apropos">D'où viennent ces données</a>
+      <a data-jump="sec-apropos" data-i18n="quicknav.apropos">D’où viennent ces données</a>
     </div>
 
-    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Qui gravite autour de l'Assemblée</h2><div class="sub" data-i18n="pers.sub">Les rôles publics à ne pas confondre avec ceux des ministres</div></div></div>
+    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Qui gravite autour de l’Assemblée</h2><div class="sub" data-i18n="pers.sub">Les rôles publics à ne pas confondre avec ceux des ministres</div></div></div>
 
     <div id="body-personnes">
 
-    <div class="role-group-title" data-i18n="pers.g1">À l'intérieur de l'Assemblée</div>
+    <div class="role-group-title" data-i18n="pers.g1">À l’intérieur de l’Assemblée</div>
     <!-- #role-presidence : la légende de la présence aux votes (page Ministres) y renvoie (Martin, 22 sept. 2026).
          Nunavut (24 déc. 2026) : huit postes lus sur une source officielle (Hugette). Commissaire : la gouverneure générale
          liste encore Eva Aariak, mais le Hansard du 21 mai 2026 dit que son mandat a pris fin, et Lew Phillip a sanctionné les
@@ -772,7 +772,7 @@ function goToFederal(evt){
       <div>
         <div class="role" data-i18n="pers.2.role">Commissaire adjoint du Nunavut</div>
         <h3>Lew Phillip</h3>
-        <p data-i18n="pers.2.desc">Donne la sanction aux projets de loi à la place de la ou du commissaire. Le mandat d’Eva Aariak s’est terminé en 2026, selon le Hansard du 21 mai 2026. Nous n’avons pas trouvé de nomination officielle pour la remplacer. Une province a plutôt une lieutenante-gouverneure ou un lieutenant-gouverneur, qui représente le Roi.</p>
+        <p data-i18n="pers.2.desc">Remplace la ou le commissaire en cas d’absence ou de poste vacant. A sanctionné des projets de loi le 11 juin 2026. Le mandat d’Eva Aariak s’est terminé en 2026, selon le Hansard du 21 mai 2026. Nous n’avons pas trouvé de nomination officielle pour la remplacer. Une province a plutôt une lieutenante-gouverneure ou un lieutenant-gouverneur, qui représente le Roi.</p>
         <p class="role-source"><a href="https://www.assembly.nu.ca/hansard" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a> · <a href="https://orders-in-council.canada.ca/attachment.php?attach=45975&lang=en" target="_blank" rel="noopener" data-i18n="pers.2.source2">Nomination →</a></p>
       </div>
       <span class="role-badge" data-i18n="pers.2.badge">Sanction des lois</span>
@@ -828,19 +828,19 @@ function goToFederal(evt){
         <div class="role" data-i18n="pers.8.role">Représentante de l’enfance et de la jeunesse</div>
         <h3>Jane Bates</h3>
         <p data-i18n="pers.8.desc">Aide les jeunes à connaître leurs droits et veille à ce que le gouvernement les respecte. En poste depuis 2019, second mandat en cours.</p>
-        <p class="role-source"><a href="https://rcynu.ca/what-we-do/how-we-help" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a> · <a href="https://rcynu.ca/whats-new/news/new-representative-children-and-youth-appointed" target="_blank" rel="noopener" data-i18n="pers.8.source2">Nomination →</a></p>
+        <p class="role-source"><a href="https://www.rcynu.ca/sites/default/files/RCYO%202025-2026%20Annual%20Report_EN_Web.pdf" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a> · <a href="https://rcynu.ca/whats-new/news/new-representative-children-and-youth-appointed" target="_blank" rel="noopener" data-i18n="pers.8.source2">Nomination →</a></p>
       </div>
       <span class="role-badge" data-i18n="pers.badge.designee">Bureau indépendant</span>
     </div>
 
-    <div class="info-box" data-i18n="pers.info">Ces personnes exercent des fonctions publiques officielles et sont nommées selon un processus prévu par la loi — c'est en cela que l'information ci-dessus est publique. Ça ne veut pas dire que tout ce qui les concerne devient public : je m'en tiens ici à leur fonction officielle, comme pour tout le reste du site.</div>
+    <div class="info-box" data-i18n="pers.info">Ces personnes exercent des fonctions publiques officielles et sont nommées selon un processus prévu par la loi — c’est en cela que l’information ci-dessus est publique. Ça ne veut pas dire que tout ce qui les concerne devient public : je m’en tiens ici à leur fonction officielle, comme pour tout le reste du site.</div>
     </div>
 
     <div class="band band-yellow bleed" id="band-suggest">
       <div class="suggest-inner">
         <div>
           <h2 data-i18n="suggest.h">Un mot vous échappe ?</h2>
-          <p data-i18n="suggest.p">Si vous avez buté sur un terme en lisant un projet de loi ou un vote, d'autres aussi. Suggérez-le sur la page Facebook et il sera ajouté avec une définition en langage clair.</p>
+          <p data-i18n="suggest.p">Si vous avez buté sur un terme en lisant un projet de loi ou un vote, d’autres aussi. Suggérez-le sur la page Facebook et il sera ajouté avec une définition en langage clair.</p>
         </div>
         <a class="suggest-cta" href="https://www.facebook.com/dossierquebec" target="_blank" rel="noopener" data-i18n="suggest.cta">✉ Suggérer un terme</a>
       </div>
@@ -860,17 +860,17 @@ function goToFederal(evt){
       <div class="lexique-item" id="etapes">
         <dt data-i18n="lex.1.t">Projet de loi</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.1.d">Le texte qu’un·e ministre ou un·e député·e soumet à l’Assemblée pour qu’il devienne une loi. Seul le gouvernement peut déposer un projet qui dépense des fonds publics. Un projet devient une vraie loi seulement une fois adopté puis sanctionné.</dd>
+        <dd data-i18n="lex.1.d">Le texte qu’un·e ministre ou un·e député·e soumet à l’Assemblée pour qu’il devienne une loi. Seul le gouvernement peut déposer un projet qui dépense des fonds publics. Un projet devient une vraie loi seulement une fois adopté puis sanctionné. <a href="https://www.assembly.nu.ca/about-bills-and-legislation" target="_blank" rel="noopener">Selon l’Assemblée</a>.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.17.t">Première lecture</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.17.d">Le dépôt officiel du projet de loi à l’Assemblée. On lit son titre, sans débat. À partir de là, son texte est public et il peut avancer vers la deuxième lecture.</dd>
+        <dd data-i18n="lex.17.d">Le dépôt officiel du projet de loi à l’Assemblée. On lit son titre, sans débat. À partir de là, son texte est public et il peut avancer vers la deuxième lecture. <a href="https://www.assembly.nu.ca/about-bills-and-legislation" target="_blank" rel="noopener">Selon l’Assemblée</a>.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.2.t">Deuxième lecture</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.2.d">L'Assemblée débat de l'idée générale du projet de loi et vote pour dire si elle l'accepte, avant d'en étudier le détail article par article.</dd>
+        <dd data-i18n="lex.2.d">L’Assemblée débat de l’idée générale du projet de loi et vote pour dire si elle l’accepte, avant d’en étudier le détail article par article.</dd>
       </div>
       <div class="lexique-item" id="etape-etude">
         <dt data-i18n="lex.3.t">Étude en comité</dt>
@@ -880,12 +880,12 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.18.t">Comité plénier</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.18.d">Toute l’Assemblée réunie en comité, pour étudier un projet de loi de façon plus informelle. La présidence de l’Assemblée ne dirige pas ce débat. La personne qui parraine le projet répond aux questions. En anglais : « Committee of the Whole ».</dd>
+        <dd data-i18n="lex.18.d">Toute l’Assemblée réunie en comité, pour étudier un projet de loi de façon plus informelle. La présidence de l’Assemblée ne dirige pas ce débat. La personne qui parraine le projet répond aux questions. En anglais : « Committee of the Whole ». <a href="https://www.assembly.nu.ca/about-bills-and-legislation" target="_blank" rel="noopener">Selon l’Assemblée</a>.</dd>
       </div>
       <div class="lexique-item" id="etape-adoption">
         <dt data-i18n="lex.4.t">Troisième lecture</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.4.d">Le vote final de l'Assemblée sur l'ensemble du projet de loi, une fois l'étude en comité terminée.</dd>
+        <dd data-i18n="lex.4.d">Le vote final de l’Assemblée sur l’ensemble du projet de loi, une fois l’étude en comité terminée.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.5.t">Sanction</dt>
@@ -895,7 +895,7 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.6.t">Comité</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.6.d">Un groupe plus restreint de député·e·s qui étudie un sujet ou un projet de loi en profondeur, peut entendre des expert·e·s et des citoyen·ne·s, puis fait rapport à l'Assemblée au complet.</dd>
+        <dd data-i18n="lex.6.d">Un groupe plus restreint de député·e·s qui étudie un sujet ou un projet de loi en profondeur, peut entendre des expert·e·s et des citoyen·ne·s, puis fait rapport à l’Assemblée au complet.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.14.t">Mémoire (en comité)</dt>
@@ -903,7 +903,7 @@ function goToFederal(evt){
         <dd data-i18n="lex.14.d">Un texte qu’un organisme, une entreprise ou un·e citoyen·ne soumet à un comité de l’Assemblée pour dire ce qu’il pense d’un projet de loi ou d’un sujet à l’étude : ce qu’il appuie, ce qu’il faudrait changer, ce qui l’inquiète. Les auteur·e·s sont parfois invité·e·s à venir le présenter devant les député·e·s.</dd>
       </div>
       <div class="lexique-item">
-        <dt data-i18n="lex.15.t">Mémoire ou lobbyisme?</dt>
+        <dt data-i18n="lex.15.t">Mémoire ou lobbyisme&nbsp;?</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
         <dd data-i18n="lex.15.d">Les deux cherchent à influencer une décision, pas de la même façon. Le <b>mémoire</b> est une prise de position publique, dans le cadre officiel d’un comité : on sait qui parle et sur quel sujet. Le <b>lobbyisme</b> se fait en privé : rencontres, appels ou courriels auprès d’un·e ministre, d’un cabinet ou de fonctionnaires. Nous n’avons trouvé aucun registre des lobbyistes au Nunavut.</dd>
       </div>
@@ -923,7 +923,7 @@ function goToFederal(evt){
         <dd data-i18n="lex.9.d">La transcription de ce qui a été dit en Chambre, séance par séance. L’Assemblée publie d’abord une version non révisée, surnommée « Blues ». Ce site lit la version anglaise. Le 24 décembre 2026, la séance du 2 novembre 2026 n’était en ligne qu’en inuktitut.</dd>
       </div>
       <div class="lexique-item">
-        <dt data-i18n="lex.10.t">Leader du gouvernement à l’Assemblée</dt>
+        <dt data-i18n="lex.10.t">Leadeur du gouvernement à la Chambre</dt>
         <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
         <dd data-i18n="lex.10.d">La ou le ministre qui organise les travaux du gouvernement à l’Assemblée : quels projets de loi sont appelés et quand.</dd>
       </div>
@@ -948,13 +948,13 @@ function goToFederal(evt){
     <!-- Bande jaune « suggérer un terme » (maquette) — le canal de contact
          existant est la page Facebook : pas de courriel inventé. -->
 
-    <div class="section-head" id="sec-apropos"><div><h2 data-i18n="h.apropos">D'où viennent ces données et comment aller plus loin</h2></div></div>
+    <div class="section-head" id="sec-apropos"><div><h2 data-i18n="h.apropos">D’où viennent ces données et comment aller plus loin</h2></div></div>
 
     <div id="body-apropos">
 
     <div class="bill">
       <h3 data-i18n="apropos.sources.h">Sources publiques utilisées ici</h3>
-<!--SI:bills-->      <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.p"><b style="color:var(--ink)">Projets de loi</b> — <a href="https://www.assembly.nu.ca/fr/bills-and-legislation" target="_blank" rel="noopener">la liste officielle de l’Assemblée</a>, en français et en anglais : numéro, titre et date de chaque étape. L’Assemblée imprime les titres en majuscules, on a remis la casse.<br><b style="color:var(--ink)">Résumés des projets de loi</b> — le résumé officiel imprimé au début de chaque projet de loi, dans les deux langues, repris mot pour mot. Aucun n’est écrit par une IA.<br><b style="color:var(--ink)">« En bref »</b> — la phrase en langage clair au-dessus de chaque projet est écrite par une IA à partir du résumé officiel.<br><b style="color:var(--ink)">Parrain ou marraine</b> — la personne qui propose la première lecture, selon <a href="https://www.assembly.nu.ca/hansard" target="_blank" rel="noopener">le Hansard</a> non révisé de cette séance.<br><b style="color:var(--ink)">Motions</b> — le même Hansard, avec le résultat annoncé par la présidence.<br><b style="color:var(--ink)">Député·e·s et Conseil exécutif</b> — <a href="https://www.assembly.nu.ca/fr/members/mla" target="_blank" rel="noopener">la liste des membres</a> et la fiche officielle de chaque personne.<br><b style="color:var(--ink)">Commissaire et bureaux indépendants</b> — une source officielle pour chaque personne, avec le lien sur sa fiche.<br><b style="color:var(--ink)">Lois adoptées</b> — rien pour l’instant. Le site des lois du Nunavut refuse les outils d’IA, alors on ne le lit pas. Il est ouvert à tout le monde : <a href="https://www.nunavutlegislation.ca/" target="_blank" rel="noopener">nunavutlegislation.ca</a>.<br><b style="color:var(--ink)">Drapeaux</b> — Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Flag_of_Nunavut.svg" target="_blank" rel="noopener">Drapeau du Nunavut</a>, domaine public. <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_Franco-Nunavois.svg" target="_blank" rel="noopener">Drapeau franco-nunavois</a> par Marc pasquin, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Sur l’accueil, les champs de côté sont prolongés.<br></p>
+<!--SI:bills-->      <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.p"><b style="color:var(--ink)">Projets de loi</b> — <a href="https://www.assembly.nu.ca/fr/bills-and-legislation" target="_blank" rel="noopener">la liste officielle de l’Assemblée</a>, en français et en anglais : numéro, titre et date de chaque étape. L’Assemblée imprime les titres en majuscules, on a remis la casse.<br><b style="color:var(--ink)">Résumés des projets de loi</b> — le résumé officiel imprimé au début de chaque projet de loi, dans les deux langues, repris mot pour mot. Aucun n’est écrit par une IA.<br><b style="color:var(--ink)">« En bref »</b> — la phrase en langage clair au-dessus de chaque projet est écrite par une IA à partir du résumé officiel.<br><b style="color:var(--ink)">Parrain ou marraine</b> — la personne qui propose la première lecture, selon <a href="https://www.assembly.nu.ca/hansard" target="_blank" rel="noopener">le Hansard</a> non révisé de cette séance.<br><b style="color:var(--ink)">Député·e·s et Conseil exécutif</b> — <a href="https://www.assembly.nu.ca/fr/members/mla" target="_blank" rel="noopener">la liste des membres</a> et la fiche officielle de chaque personne.<br><b style="color:var(--ink)">Commissaire et bureaux indépendants</b> — une source officielle pour chaque personne, avec le lien sur sa fiche.<br><b style="color:var(--ink)">Lois adoptées</b> — rien pour l’instant. Le site des lois du Nunavut refuse les outils d’IA, alors on ne le lit pas. Il est ouvert à tout le monde : <a href="https://www.nunavutlegislation.ca/" target="_blank" rel="noopener">nunavutlegislation.ca</a>.<br><b style="color:var(--ink)">Drapeaux</b> — Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Flag_of_Nunavut.svg" target="_blank" rel="noopener">Drapeau du Nunavut</a>, domaine public. <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_Franco-Nunavois.svg" target="_blank" rel="noopener">Drapeau franco-nunavois</a> par Marc pasquin, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Sur l’accueil, les champs de côté sont prolongés.<br></p>
 <!--/SI:bills--><!--SANS:bills-->      <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.vide"><b style="color:var(--ink)">Aucune donnée sur les projets de loi pour l’instant.</b></p>
 <!--/SANS:bills-->
     </div>
@@ -985,15 +985,15 @@ function goToFederal(evt){
     <ol class="regles-liste">
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">1</span><span data-i18n="regles.1.h">Jamais de donnée inventée</span></h2>
-        <p data-i18n="regles.1.p">C'est la règle numéro un. Si une information manque, la case reste vide ou le site le dit. On ne devine pas et on ne complète pas.</p>
+        <p data-i18n="regles.1.p">C’est la règle numéro un. Si une information manque, la case reste vide ou le site le dit. On ne devine pas et on ne complète pas.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">2</span><span data-i18n="regles.2.h">Sources primaires seulement</span></h2>
-        <p data-i18n="regles.2.p">On cite l’institution elle-même, jamais quelqu’un qui en parle : l’Assemblée législative du Nunavut (<a href="https://www.assembly.nu.ca/" target="_blank" rel="noopener">assembly.nu.ca</a>) pour les député·e·s, le Conseil exécutif, les projets de loi et les motions. L’Assemblée permet de reproduire le contenu de son site. Elle ne répond pas de l’exactitude de cette copie, n’appuie pas DossierNunavut et ne lui est pas affiliée.</p>
+        <p data-i18n="regles.2.p">On cite l’institution elle-même, jamais quelqu’un qui en parle : l’Assemblée législative du Nunavut (<a href="https://www.assembly.nu.ca/" target="_blank" rel="noopener">assembly.nu.ca</a>) pour les député·e·s, le Conseil exécutif et les projets de loi. L’Assemblée permet de reproduire le contenu de son site. Elle ne répond pas de l’exactitude de cette copie, n’appuie pas DossierNunavut et ne lui est pas affiliée. Les titulaires des bureaux indépendants viennent de leurs propres sites, de sites fédéraux et de la Revue parlementaire canadienne. Une exception, le temps de la confirmer : la population des municipalités est lue sur Wikipédia et la page le dit.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">3</span><span data-i18n="regles.3.h">Aucun média</span></h2>
-        <p data-i18n="regles.3.p">Rien n'est tiré des médias.</p>
+        <p data-i18n="regles.3.p">Rien n’est tiré des médias.</p>
       </li>
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">4</span><span data-i18n="regles.4.h">On respecte les refus des sites</span></h2>
@@ -1008,7 +1008,7 @@ function goToFederal(evt){
         <p data-i18n="regles.9.p">Quand une source est absente ou incomplète, la page le dit et dit pourquoi. Une absence ne doit jamais être lue comme un silence de la personne.</p>
       </li>
     </ol>
-    <p class="regles-suite" data-i18n="regles.suite">Ces règles s'appliquent partout sur le site. Suivez ce qui change dans les <a href="/sources">mises à jour du site</a>. Tout le contenu du site est gratuit.</p>
+    <p class="regles-suite" data-i18n="regles.suite">Ces règles s’appliquent partout sur le site. Suivez ce qui change dans les <a href="/sources">mises à jour du site</a>. Tout le contenu du site est gratuit.</p>
   </section>
 
   <!-- N.-B. (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête. -->
@@ -1048,7 +1048,7 @@ function goToFederal(evt){
       <li data-i18n="benevoles.autres.2"><b>Faites circuler</b> : envoyez la fiche d’un·e ministre ou une page du lexique à quelqu’un qu’elle intéresse.</li>
     </ul>
     <h2 class="benevoles-titre" data-i18n="benevoles.liste.h">Les bénévoles</h2>
-    <p class="regles-suite" data-i18n="benevoles.liste.p">Aucun nom pour l'instant : le premier résumé accepté ouvrira cette liste. Les bénévoles écrivent en leur propre nom et ne parlent pas pour le site. Vous pouvez faire retirer votre nom en tout temps.</p>
+    <p class="regles-suite" data-i18n="benevoles.liste.p">Aucun nom pour l’instant : le premier résumé accepté ouvrira cette liste. Les bénévoles écrivent en leur propre nom et ne parlent pas pour le site. Vous pouvez faire retirer votre nom en tout temps.</p>
   </section>
 
   <!-- LA PAGE 404 (Martin, 6 oct. 2026 : « faut une page drôle 404 », puis : avec le jaune et tout
@@ -1069,7 +1069,7 @@ function goToFederal(evt){
         <span data-i18n="p404.l1">Cette page est morte</span>
         <span class="hero-outline" data-i18n="p404.l2">dans l'œuf.</span>
       </h2>
-      <p class="view-hero-sub" data-i18n="p404.sub">Comme bien des projets de loi : présentée avec de belles intentions, jamais adoptée. <b>Ou alors l'adresse a une faute de frappe, ça arrive même aux légistes.</b></p>
+      <p class="view-hero-sub" data-i18n="p404.sub">Comme bien des projets de loi : présentée avec de belles intentions, jamais adoptée. <b>Ou alors l’adresse a une faute de frappe, ça arrive même aux légistes.</b></p>
     </div>
 
     <div class="p404-carte">
@@ -1092,7 +1092,6 @@ function goToFederal(evt){
 
     <ul class="p404-liens">
 <!--SI:bills-->      <li><a href="/projets-de-loi"><span data-i18n="nav.projets">Projets de loi</span><small data-i18n="p404.lien1">Ceux qui existent pour vrai, résumés en clair.</small></a></li>
-      <li><a href="/votes"><span data-i18n="nav.votes">Votes</span><small data-i18n="p404.lien2">Qui a voté quoi, député·e par député·e.</small></a></li>
 <!--/SI:bills--><!--SANS:bills-->      <li><a href="/ministres"><span data-i18n="nav.ministres">Ministres</span><small data-i18n="p404.lien.min">Qui siège au Conseil exécutif et à l’Assemblée.</small></a></li>
       <li><a href="/lexique"><span data-i18n="nav.lexique">Lexique</span><small data-i18n="p404.lien.lex">Le jargon de l’Assemblée, expliqué.</small></a></li>
 <!--/SANS:bills-->      <li><a href="/"><span data-i18n="p404.accueil">Accueil</span><small data-i18n="p404.lien4">On recommence du début, sans rancune.</small></a></li>
@@ -1171,22 +1170,22 @@ function goToFederal(evt){
         <h2 data-i18n="maj.h">Mises à jour du site</h2>
         <div class="sub" data-i18n="maj.sub">Ce qui a changé sur DossierNunavut, du plus récent au plus ancien</div>
       </div>
-      <a class="bd-back" href="/" data-i18n="bd.back">← Retour à l'aperçu</a>
+      <a class="bd-back" href="/" data-i18n="bd.back">← Retour à l’aperçu</a>
     </div>
     <div class="createur">
       <div class="createur-tete">
         <img class="createur-photo" src="/commun/martin.jpg" width="120" height="120" alt="Martin Archambault">
         <div class="createur-bulle">
-          <span data-i18n="bd.intro1">Bonjour, moi c'est</span>
+          <span data-i18n="bd.intro1">Bonjour, moi c’est</span>
           <strong class="createur-nom">Martin Archambault</strong>
-          <span data-i18n="bd.intro3">et dossiernunavut.ca, c'est votre premier pas vers la démocratie !</span>
+          <span data-i18n="bd.intro3">et dossiernunavut.ca, c’est votre premier pas vers la démocratie !</span>
         </div>
       </div>
       <!-- Le mot de Martin (27 sept. 2026), le même que sur DossierCanada. -->
       <div class="createur-mot">
         <p class="createur-lead" data-i18n="bd.mot1">Si on veut que les gens comprennent la politique, il faut la ramener à leur niveau.</p>
-        <p data-i18n="bd.mot2">Quand j'ai voulu m'y intéresser, en plus de ne pas connaître le jargon, les projets de loi tenaient en deux lignes… et cinquante PDF. Le commun des mortels passait son chemin.</p>
-        <p data-i18n="bd.mot3">J'ai eu l'idée de me servir de l'intelligence artificielle pour, d'abord, analyser tout ça et ensuite le vulgariser. C'est comme ça que DossierQuébec est né, puis DossierNunavut.</p>
+        <p data-i18n="bd.mot2">Quand j’ai voulu m’y intéresser, en plus de ne pas connaître le jargon, les projets de loi tenaient en deux lignes… et cinquante PDF. Le commun des mortels passait son chemin.</p>
+        <p data-i18n="bd.mot3">J’ai eu l’idée de me servir de l’intelligence artificielle pour, d’abord, analyser tout ça et ensuite le vulgariser. C’est comme ça que DossierQuébec est né, puis DossierNunavut.</p>
         <p data-i18n="bd.mot4">J’ai aussi mis à la disposition des gens un lexique qui explique les fondements du jargon politique.</p>
         <!-- Martin (17 déc. 2026) : son profil LinkedIn, sous son mot. rel="me" dit aux
              moteurs et aux IA que la personne du site et celle du profil sont la même. -->
@@ -1257,7 +1256,7 @@ const ministers = [
    ce bloc à la main : relancer `node scrapers/build-frontend-data.js` à la place.
    Les résumés ne sont PAS ici : ils vivent dans data/bills-resumes-{fr,en}.json et se chargent
    au premier dépliement de carte ou à la première recherche.
-   Généré le 2026-12-24T08:50:33.484Z */
+   Généré le 2026-12-24T08:55:07.986Z */
 const bills = [
   {
     "id": 702015,
@@ -1679,19 +1678,18 @@ const historiqueLeg = {"courante":null,"presences":{},"pl":{"7":{"david akeeagok
 /* DEPUTES_DATA_START — généré automatiquement par scrapers/build-deputes-data.js à partir
    de data/deputes.json (voir scrapers/deputes.js). Nom, district et parti sont
    scrapés en direct depuis assembly.nu.ca à chaque exécution.
-   La 5e valeur (ID de fiche) est TOUJOURS null ici : /js/members-index.js n'en donne aucun.
    Le rapprochement avec les votes se fera par le nom plié (cleNom, scrapers/nu-commun.js).
-   [Nom complet, Circonscription, Région (toujours vide ici), Parti, ID de fiche (null), mandats, Wikipédia, rôle]. Ne pas éditer ce bloc à la main.
-   Généré le 2026-12-24T08:50:33.552Z */
+   [Nom complet, Circonscription, Région (toujours vide ici), Parti, ID de fiche (null), mandats, Wikipédia, rôle, circonscription en anglais si elle diffère]. Ne pas éditer ce bloc à la main.
+   Généré le 2026-12-24T08:55:08.058Z */
 const deputesRaw = [
-["Gwen Healey Akearok","Iqaluit-Manirajak","","",1,null,null,null],["David Akeeagok","Iqaluit-Niaqunnguu","","",2,null,null,null],["Hannah Angootealuk","Aivilik","","",3,null,null,null],["Edward Attagutaluk","Aggu","","",4,null,null,null],["Janet Pitsiulaaq Brewster","Iqaluit-Sinaa","","",5,null,null,null],["George Hickes","Iqaluit-Tasiluk","","",6,null,null,null],["Jason Iqaluq","Baie d’Hudson","","",7,null,null,null],["David Joanasie","Baffin Sud","","",8,null,null,"speaker"],["Jamie Kablutsiak","Arviat Sud","","",9,null,null,null],["Gordon Kautuk","Uqqummiut","","",10,null,null,null],["Brian Koonoo","Tununiq","","",11,null,null,null],["Simon Kuliktana","Kugluktuk","","",12,null,null,null],["Cecile Nelvana Lyall","Netsilik","","",13,null,null,null],["John Main","Arviat Nord-Whale Cove","","",14,null,null,null],["Johnny Mike","Pangnirtung","","",15,null,null,null],["Fred Pedersen","Cambridge Bay","","",16,null,null,null],["David Porter","Gjoa Haven","","",17,null,null,null],["Abraham Qammaniq","Amittuq","","",18,null,null,null],["Alexander Sammurtok","Rankin Inlet Nord-Chesterfield Inlet","","",19,null,null,null],["Craig Simailak","Baker Lake","","",20,null,null,null],["Steven Taqtu","Quttiktuq","","",21,null,null,null],["Annie Tattuinee","Rankin Inlet Sud","","",22,null,null,null]
+["Gwen Healey Akearok","Iqaluit-Manirajak","","",1,null,null,null,null],["David Akeeagok","Iqaluit-Niaqunnguu","","",2,null,null,null,null],["Hannah Angootealuk","Aivilik","","",3,null,null,null,null],["Edward Attagutaluk","Aggu","","",4,null,null,null,null],["Janet Pitsiulaaq Brewster","Iqaluit-Sinaa","","",5,null,null,null,null],["George Hickes","Iqaluit-Tasiluk","","",6,null,null,null,null],["Jason Iqaluq","Baie d’Hudson","","",7,null,null,null,"Hudson Bay"],["David Joanasie","Baffin Sud","","",8,null,null,"speaker","South Baffin"],["Jamie Kablutsiak","Arviat Sud","","",9,null,null,null,"Arviat South"],["Gordon Kautuk","Uqqummiut","","",10,null,null,null,null],["Brian Koonoo","Tununiq","","",11,null,null,null,null],["Simon Kuliktana","Kugluktuk","","",12,null,null,null,null],["Cecile Nelvana Lyall","Netsilik","","",13,null,null,null,null],["John Main","Arviat Nord-Whale Cove","","",14,null,null,null,"Arviat North-Whale Cove"],["Johnny Mike","Pangnirtung","","",15,null,null,null,null],["Fred Pedersen","Cambridge Bay","","",16,null,null,null,null],["David Porter","Gjoa Haven","","",17,null,null,null,null],["Abraham Qammaniq","Amittuq","","",18,null,null,null,null],["Alexander Sammurtok","Rankin Inlet Nord-Chesterfield Inlet","","",19,null,null,null,"Rankin Inlet North-Chesterfield Inlet"],["Craig Simailak","Baker Lake","","",20,null,null,null,null],["Steven Taqtu","Quttiktuq","","",21,null,null,null,null],["Annie Tattuinee","Rankin Inlet Sud","","",22,null,null,null,"Rankin Inlet South"]
 ];
 /* DEPUTES_DATA_END */
 
 /* DEPUTE_EMAILS_START — généré automatiquement par scrapers/build-depute-emails-data.js
    à partir de data/deputes-contacts.json (voir scrapers/depute-emails.js). Courriel
    officiel publié par assembly.nu.ca seulement jamais de réseaux sociaux. Ne pas éditer ce bloc à la main.
-   Généré le 2026-12-24T08:50:33.617Z */
+   Généré le 2026-12-24T08:55:08.129Z */
 const deputeEmails = {
   "gwen healey akearok": "ghealeyakearok7@gov.nu.ca",
   "david akeeagok": "dakeeagok7@gov.nu.ca",
@@ -1720,7 +1718,7 @@ const deputeEmails = {
 
 /* NEWS_DATA_START — généré par scrapers/build-news-data.js à partir de data/motions.json
    et data/evenements.json. Ne pas éditer à la main : relancer le build.
-   Généré le 2026-12-24T08:50:33.863Z */
+   Généré le 2026-12-24T08:55:08.347Z */
 const newsItems = [];
 /* NEWS_DATA_END */
 

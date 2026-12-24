@@ -5985,7 +5985,7 @@ function nbSuivisDecorer(){
 // « Les projets les plus consultés » de l'accueil. Aucun témoin et rien sur la personne : un total
 // par projet et par jour. Une fois par projet et par onglet ; ni le site en local ni les robots.
 (function compterVueProjet(){
-  const m = cheminFr().match(/^\/projets-de-loi\/(\d{1,3})-(\d{2})-(\d)(?:\.html)?\/?$/);
+  const m = cheminFr().match(/^\/projets-de-loi\/(\d{1,3})-(\d{1,2})-(\d)(?:\.html)?\/?$/);
   if(!m) return;
   if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
   if(navigator.webdriver || /bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(navigator.userAgent)) return;

@@ -113,6 +113,7 @@ function extraireDonnees() {
   //   billsTitres  ce que la carte d'un vote prend dans un projet de loi : le titre dans les
   //                deux langues et le parrain. 143 projets complets pour ça, c'était 113 ko.
   const derives = {
+    journalAccueil: journalAccueil(),
     stats: {
       ministres: valeurs.ministers.length,
       deputes: valeurs.deputesRaw.length,
@@ -206,7 +207,7 @@ function extraireDonnees() {
 const PAGES = [
   {
     fichier: 'index.html', vue: 'apercu', onglet: 'apercu', url: '/',
-    donnees: ['newsItems', 'petitions', 'apercuBills', 'deputesRaw', 'stats'],
+    donnees: ['newsItems', 'journalAccueil', 'petitions', 'apercuBills', 'deputesRaw', 'stats'],
     title: "L’Assemblée législative du Nunavut en clair — DossierNunavut",
     desc: "Qui siège à l’Assemblée législative du Nunavut : les 22 député·e·s, le Conseil exécutif, les projets de loi et leurs étapes, en langage clair.",
     frequence: 'daily', priorite: '1.0',
@@ -372,6 +373,10 @@ const SANS_JS = '<noscript> Les filtres, la recherche et le détail de chaque fi
 // `jeu` : le fichier de data/site/ dont dépend la liste. commun/dq.js ne retire une liste que si
 // CE fichier est arrivé : si le JSON manque, la version écrite ici reste, et c'est justement le
 // cas où elle sert.
+// Le Journal de l'accueil : les dernières motions, écrites par scrapers/build-news-data.js.
+function journalAccueil() {
+  try { return JSON.parse(readFileSync('data/fil-motions.json', 'utf8')).slice(0, 40); } catch { return []; }
+}
 const bloc = (jeu, etiquette, items, note, filtres = false) =>
   `<div class="prerendu" data-prerendu="${jeu}">\n      <ul aria-label="${esc(etiquette)}">\n${items.map((i) => `        <li>${i}</li>`).join('\n')}\n      </ul>\n      <p class="pr-note">${note}${filtres ? SANS_JS : ''}</p>\n    </div>`;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -434,7 +439,7 @@ function prerendus(valeurs, en = false) {
     apercuBills: !bills.length ? vide('bills', en).replace('data-prerendu="bills"', 'data-prerendu="apercuBills"') : bloc('apercuBills', en ? 'Recently active bills' : 'Projets de loi récemment actifs', bills.slice(0, 4).map((b) => projet(b, en)),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),
     newsList: bloc('newsItems', en ? 'What’s new at the Legislative Assembly' : 'Quoi de neuf à l\'Assemblée législative',
-      [...valeurs.newsItems].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 8)
+      journalAccueil().slice(0, 8)
         .map((n) => `<span class="pr-meta">${ht((en ? n.labelEn : n.label) || d(n.date))} —</span> ${ht(en ? (n.textEn || n.text) : n.text)}`),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),
     ministresGrid: bloc('ministers', en ? 'Executive Council' : 'Conseil exécutif',
@@ -645,7 +650,7 @@ const PRESENTS = {
   bills: valeurs.bills.length > 0,
   votes: valeurs.votes.length > 0,
   lois: JSON.parse(readFileSync('data/nouvelles-lois.json', 'utf8')).lois.length > 0,
-  news: valeurs.newsItems.length > 0,
+  news: journalAccueil().length > 0,
 };
 const conditions = (h) => {
   let s = h;

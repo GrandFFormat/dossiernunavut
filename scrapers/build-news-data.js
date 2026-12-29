@@ -73,7 +73,10 @@ function main() {
     if (!mots.length) return '';
     return mots.join(' ').replace(/[,;:.]+$/, '');
   };
-  for (const m of motions) {
+  const phrases = existsSync('data/motions-enbref.json') ? JSON.parse(readFileSync('data/motions-enbref.json', 'utf-8')).motions : {};
+  for (const lue of motions) {
+    const e = phrases[lue.num];
+    const m = STATUT[lue.statut] || !e?.statut ? lue : { ...lue, statut: e.statut, dateStatut: lue.dateStatut ?? lue.premiereParution };
     const st = STATUT[m.statut];
     if (!st) continue;
     const date = m.statut === 'aDebattre' ? m.premiereParution : m.dateStatut;
@@ -86,7 +89,9 @@ function main() {
       textEn: `Motion ${m.num}${m.auteurEn ? ` (${m.auteurEn})` : ''}, ${st[1]}${sEn ? `: ${sEn}` : ''}`,
       link: m.sourceEn || 'https://www.assembly.nu.ca/hansard',
       guid: `motion-${m.type}-${m.num}-${m.statut}-${date}`,
-      motion: { sourceFr: m.sourceEn || '', sourceEn: m.sourceEn || '', auteur: m.auteurEn || '', texte: m.texteEn || '' },
+      motion: { sourceFr: m.sourceEn || '', sourceEn: m.sourceEn || '', auteur: m.auteurEn || '', texte: e?.texte || m.texteEn || '', date,
+        nom: e ? `Motion ${m.num} · ${e.nom}` : `Motion ${m.num}`, nomEn: e ? `Motion ${m.num} · ${e.nomEn}` : `Motion ${m.num}`,
+        resultat: st[0], resultatEn: st[1], statut: m.statut, bref: e?.fr || '', brefEn: e?.en || '' },
     });
   }
 
@@ -105,6 +110,10 @@ function main() {
     const l = labels(it.date);
     return { date: it.date, label: l.fr, labelEn: l.en, text: it.text, textEn: it.textEn, link: it.link, guid: it.guid, ...(it.motion ? { motion: it.motion } : {}) };
   });
+
+  // Le Journal de l'accueil (28 déc. 2026) : les dernières motions, peu importe leur date. L'Assemblée siège
+  // quelques semaines par année : une fenêtre de 14 jours restait vide presque tout le temps.
+  writeFileSync('data/fil-motions.json', JSON.stringify(retenus.filter((it) => it.motion), null, 1) + '\n');
 
   const html = readFileSync(HTML_PATH, 'utf-8');
   const startIdx = html.indexOf(START_MARKER);

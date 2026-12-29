@@ -105,7 +105,7 @@
      (Barlow, servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
 <link rel="stylesheet" href="/commun/nu.css">
 </head>
-<body data-page="apercu" data-donnees="newsItems,petitions,apercuBills,deputesRaw,stats" class="lang-en">
+<body data-page="apercu" data-donnees="newsItems,journalAccueil,petitions,apercuBills,deputesRaw,stats" class="lang-en">
 <a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Skip to content</a>
 
 <!-- Ticker brutaliste : bande noire défilante — contenu rempli avec les VRAIES
@@ -357,6 +357,39 @@ function goToFederal(evt){
     </div>
     </aside>
     </div>
+
+    <!-- Bande blanche : Quoi de neuf + Pétitions côte à côte (maquette) -->
+    <!-- MASQUÉE (Martin, 17 déc. 2026) : la bande listait les motions des 2 dernières semaines.
+         scrapers/motions.js est resté du code albertain et data/motions.json contient 0 motion :
+         la section s'affichait donc avec sa promesse et une liste vide dessous. Le flux RSS
+         (/feed.xml, réservé aux abonné·e·s) reprend les mêmes événements et reste vide aussi.
+         Le balisage reste en place : build-section-pages exige le repère PRERENDU:newsList.
+         Pour la remettre, retirer le seul mot hidden ci-dessous, une fois la source arrêtée. -->
+    <div class="band band-white bleed" id="band-actu">
+    <div class="actu-grid">
+    <div>
+    <!-- Le flux RSS (api/feed-data.xml) reprend exactement ces événements ; il est réservé aux
+         abonné·e·s depuis le 21 oct. 2026 (adresse personnelle dans Mon dossier). -->
+    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Journal</h2><div class="sub" data-i18n="h.quoideneuf.sub">What actually happened</div><p class="nb-fil" data-i18n="quoideneuf.fil">Motions decided in the Assembly, newest first. Members vote by show of hands, so there is no count. “In short” is our summary. Click a motion to see its source.</p></div></div>
+
+    <div id="body-quoideneuf">
+    <div id="newsList"></div>
+    <div class="prerendu" data-prerendu="newsItems">
+      <ul aria-label="What’s new at the Legislative Assembly">
+        <li><span class="pr-meta">November 5, 2026 —</span> Motion 6-7(2) (Taqtu), carried: Legislative Assembly Appointments and Revocations</li>
+        <li><span class="pr-meta">November 5, 2026 —</span> Motion 7-7(2) (Taqtu), carried: Extended Adjournment</li>
+        <li><span class="pr-meta">October 22, 2026 —</span> Motion 5-7(2) (Porter), carried: Legislative Assembly Appointments</li>
+        <li><span class="pr-meta">June 8, 2026 —</span> Motion 2-7(2) (Taqtu), carried: Extended Adjournment</li>
+        <li><span class="pr-meta">June 8, 2026 —</span> Motion 3-7(2) (Porter), carried: Legislative Assembly Appointments</li>
+      </ul>
+      <p class="pr-note">Official source: <a href="https://www.assembly.nu.ca/" rel="noopener">assembly.nu.ca</a>.</p>
+    </div>
+    </div>
+    </div>
+
+    <!-- N.-B. (Martin, 7 nov. 2026) : pas de bloc Pétitions ; il n'y a pas de pétition en ligne au N.-B. -->
+    </div><!-- /actu-grid -->
+    </div><!-- /band-actu -->
 
 
     <!-- Mission : bande BLEUE pleine largeur en pied de page (maquette) -->

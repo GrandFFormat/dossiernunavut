@@ -18,7 +18,7 @@
 // fonction de rendu tourne APRÈS chargerDonnees(), et celles dont la vue n'est pas sur la page
 // sortent immédiatement (voir les gardes en tête de chacune).
 let ministers = [], bills = [], votes = [], presences = {}, historiqueLeg = {}, deputesRaw = [],
-    deputeEmails = {}, newsItems = [], petitions = [], stats = null, journal = [];
+    deputeEmails = {}, newsItems = [], journalAccueil = [], petitions = [], stats = null, journal = [];
 
 // Dérivés des précédents, recalculés une fois les fichiers arrivés.
 let deputes = [], deputeById = new Map(), voteById = new Map();
@@ -40,6 +40,7 @@ const _remplir = {
   deputesRaw: (v) => { deputesRaw = v; },
   deputeEmails: (v) => { deputeEmails = v; },
   newsItems: (v) => { newsItems = v; },
+  journalAccueil: (v) => { journalAccueil = v; },
   petitions: (v) => { petitions = v; },
   stats: (v) => { stats = v; },
   journal: (v) => { journal = v; },
@@ -175,9 +176,9 @@ const translations = {
     'h.votes':"Registre des votes",
     'h.compte':"Compte",
     
-    'h.quoideneuf':"Quoi de neuf",
-    'h.quoideneuf.sub':"Les dernières motions à l'Assemblée",
-    'quoideneuf.fil':"Les 2 dernières semaines, du plus récent au plus ancien. Cliquez sur une motion pour voir sa source officielle.",
+    'h.quoideneuf':"Journal",
+    'h.quoideneuf.sub':"Ce qui s’est vraiment passé",
+    'quoideneuf.fil':"Les motions décidées à l’Assemblée, de la plus récente à la plus ancienne. Elles se votent à main levée : il n’y a pas de décompte. « En bref » est notre résumé. Cliquez sur une motion pour voir sa source.",
     'h.lexique':"Lexique du jargon parlementaire",
     'h.lexique.sub':"Pour comprendre le reste du site sans avoir fait un cours de science politique",
     'h.personnes':"Qui gravite autour de l'Assemblée",
@@ -200,7 +201,7 @@ const translations = {
   en: {
     'fil.nouvelleslois':"New laws",'nav.nouvelleslois':"Law +",'sujet.nouvelleslois':"New laws of Nunavut",'nlhero.l1':"What changed,",'nlhero.l2':"month by month.",'nlhero.sub':"<b>Every Nunavut law given assent in 2026, in a few sentences.</b> A law that has received assent is not always in force: each box says what the site knows about when it applies.",
     'nav.close':"Close",'nav.villes':"Cities",'nav.rtv':"Represent your city",
-    'signales.agir':"To act officially:",'signales.depute':"write to your MLA",'quoideneuf.fil':"The last 2 weeks, newest first. Click a motion to see its official source.",'nav.apercu':"Overview",'nav.ministres':"Ministers",'nav.projets':"Bills",
+    'signales.agir':"To act officially:",'signales.depute':"write to your MLA",'quoideneuf.fil':"Motions decided in the Assembly, newest first. Members vote by show of hands, so there is no count. “In short” is our summary. Click a motion to see its source.",'nav.apercu':"Overview",'nav.ministres':"Ministers",'nav.projets':"Bills",
     'nav.votes':"Votes",
     'nav.lexique':"Glossary",'nav.personnes':"Who's involved",'nav.apropos':"Where this data comes from",
     'stat.ministres':"Ministers",'stat.projets':"Bills",'stat.votes':"Votes recorded",
@@ -217,8 +218,8 @@ const translations = {
     'h.votes':"Vote registry",
     'h.compte':"Account",
     
-    'h.quoideneuf':"What's new",
-    'h.quoideneuf.sub':"The latest motions in the Assembly",
+    'h.quoideneuf':"Journal",
+    'h.quoideneuf.sub':"What actually happened",
     'h.lexique':"Parliamentary glossary",
     'h.lexique.sub':"To understand the rest of the site without a political science degree",
     'h.personnes':"Who's involved around the Assembly",
@@ -3244,10 +3245,14 @@ function renderNews(){
   // Pagination par JOURNÉES, pas par fenêtres de 7 jours : une seule semaine de
   // fin de session peut contenir 20 événements et remplir tout l'écran. On
   // affiche un nombre fixe de journées, comme les pétitions affichent 3 cartes.
-  const visible = newsItems.slice(0, newsShown);
-  const hasMore = newsItems.length > visible.length;
+  // Le Journal (28 déc. 2026, comme DossierBC) : les dernières motions, peu importe leur date.
+  // Sans ce fichier, on retombe sur celles des 14 derniers jours.
+  const enJournal = journalAccueil.length > 0;
+  const fil = enJournal ? journalAccueil : newsItems;
+  const visible = fil.slice(0, newsShown);
+  const hasMore = fil.length > visible.length;
   const moreBtn = isEn ? "+ Show more" : "+ Voir plus";
-  const noMore = !newsItems.length
+  const noMore = enJournal ? (isEn ? `The ${fil.length} most recent are shown.` : `Les ${fil.length} plus récentes sont affichées.`) : !newsItems.length
     ? (isEn ? 'No motion in the last 2 weeks.' : 'Aucune motion dans les 2 dernières semaines.')
     : (isEn ? 'Only the last 2 weeks are shown.' : 'Seules les 2 dernières semaines sont affichées.');
 
@@ -3267,7 +3272,7 @@ function renderNews(){
     <div class="news-item">
       <div class="news-date">${j.label}</div>
       <div class="news-body">${j.items.map(n => n.motion
-        ? `<details class="nb-motion" name="nb-motions"${n === newsItems[0] ? " open" : ""} ontoggle="motionSeule(this)"><summary>${isEn ? (n.textEn||n.text) : n.text}</summary><div class="nb-motion-corps">${detailMotion(n.motion, isEn)}</div></details>`
+        ? `<details class="nb-motion" name="nb-motions"${!enJournal && n === newsItems[0] ? " open" : ""} ontoggle="motionSeule(this)"><summary>${n.motion.bref ? `<span class="nb-motion-tete">${isEn ? n.motion.nomEn : n.motion.nom} <span class="nb-resultat nb-resultat-${/^adoptee/.test(n.motion.statut) ? 'oui' : n.motion.statut === 'rejetee' ? 'non' : 'autre'}">${isEn ? n.motion.resultatEn : n.motion.resultat}</span>${n.motion.compte ? ` · ${isEn ? n.motion.compteEn : n.motion.compte}` : ''}</span><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${isEn ? n.motion.brefEn : n.motion.bref}` : isEn ? (n.textEn||n.text) : n.text}</summary><div class="nb-motion-corps">${detailMotion(n.motion, isEn)}</div></details>`
         : `<p>${isEn ? (n.textEn||n.text) : n.text}</p>`).join('')}</div>
     </div>
   `).join('') + (hasMore ? `<button class="bill-more" style="margin-top:14px; border:none; cursor:pointer;" onclick="loadMoreNews()">${moreBtn}</button>` : `<div class="no-results">${noMore}</div>`);
@@ -3278,14 +3283,11 @@ function renderNews(){
 function detailMotion(m, isEn){
   const url = isEn ? m.sourceEn : m.sourceFr;
   if(!url) return '';
-  // La source est le compte rendu du jour (Votes and Proceedings, AAAAMMJJ_…_vp.pdf), en anglais seulement.
-  const d = url.match(/\/(\d{4})(\d{2})(\d{2})_\d{4}_\d{2}_vp\.pdf$/i);
-  const quand = d ? new Date(Number(d[1]), Number(d[2]) - 1, Number(d[3])).toLocaleDateString(isEn ? 'en-CA' : 'fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-  const lien = isEn ? `Official record${quand ? ` of ${quand}` : ''} (PDF)` : `Document officiel${quand ? ` du ${quand.replace(/^1 /, '1er ')}` : ''} (PDF, en anglais)`;
+  // La source est le Hansard du jour (« Blues », version provisoire en PDF, en anglais).
+  const quand = m.date ? new Date(m.date + 'T12:00:00').toLocaleDateString(isEn ? 'en-CA' : 'fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 (?!,)/, isEn ? '1 ' : '1er ') : '';
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const auteur = m.auteur ? `<p class="nb-motion-source">${isEn ? 'Moved by' : 'Proposée par'} ${esc(m.auteur)}</p>` : '';
-  const texte = m.texte ? `<p class="nb-motion-texte" lang="en">${esc(m.texte)}</p>` : '';
-  return `${auteur}${texte}<p class="nb-motion-source">${isEn ? 'Source:' : 'Source :'} <a href="${url}" target="_blank" rel="noopener">${lien}</a></p>`;
+  const texte = m.texte ? `<p class="nb-motion-langue">${isEn ? 'Text of the motion, from the Hansard:' : 'Texte de la motion au Hansard, en anglais :'}</p><p class="nb-motion-texte" lang="en">${esc(m.texte).replace(/\n/g, '<br>')}</p>` : '';
+  return `${texte}<p class="nb-motion-source">${isEn ? 'Source:' : 'Source :'} <a href="${esc(url)}" target="_blank" rel="noopener">${isEn ? `Hansard of ${quand} (PDF)` : `Hansard du ${quand} (PDF, en anglais)`} ↗</a></p>`;
 }
 
 // Une seule motion ouverte à la fois, comme les projets de loi (name= le fait déjà dans les navigateurs récents).

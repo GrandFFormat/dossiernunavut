@@ -345,12 +345,12 @@ function goToFederal(evt){
          (/feed.xml, réservé aux abonné·e·s) reprend les mêmes événements et reste vide aussi.
          Le balisage reste en place : build-section-pages exige le repère PRERENDU:newsList.
          Pour la remettre, retirer le seul mot hidden ci-dessous, une fois la source arrêtée. -->
-    <div class="band band-white bleed" id="band-actu" hidden>
+    <div class="band band-white bleed" id="band-actu">
     <div class="actu-grid">
     <div>
     <!-- Le flux RSS (api/feed-data.xml) reprend exactement ces événements ; il est réservé aux
          abonné·e·s depuis le 21 oct. 2026 (adresse personnelle dans Mon dossier). -->
-    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Quoi de neuf</h2><div class="sub" data-i18n="h.quoideneuf.sub">Les dernières motions à l’Assemblée</div><p class="nb-fil" data-i18n="quoideneuf.fil">Les 2 dernières semaines, du plus récent au plus ancien. Cliquez sur une motion pour voir sa source officielle.</p></div></div>
+    <div class="section-head" id="sec-quoideneuf"><div><h2 data-i18n="h.quoideneuf">Journal</h2><div class="sub" data-i18n="h.quoideneuf.sub">Ce qui s’est vraiment passé</div><p class="nb-fil" data-i18n="quoideneuf.fil">Les motions décidées à l’Assemblée, de la plus récente à la plus ancienne. Elles se votent à main levée : il n’y a pas de décompte. « En bref » est notre résumé. Cliquez sur une motion pour voir sa source.</p></div></div>
 
     <div id="body-quoideneuf">
     <div id="newsList"></div>
@@ -1733,7 +1733,7 @@ const deputeEmails = {
 
 /* NEWS_DATA_START — généré par scrapers/build-news-data.js à partir de data/motions.json
    et data/evenements.json. Ne pas éditer à la main : relancer le build.
-   Généré le 2026-12-28T22:12:30.819Z */
+   Généré le 2026-12-29T15:00:00.000Z */
 const newsItems = [];
 /* NEWS_DATA_END */
 

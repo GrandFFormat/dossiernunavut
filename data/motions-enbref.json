@@ -1,0 +1,40 @@
+{
+ "note": "Écrit à la main à partir du Hansard (Blues), relu avant publication. Clé : numéro de la motion. `statut` complète data/motions.json quand le robot n’a pas su lire l’issue (motion 3-7(2) : « The motion is approved »). Le texte de la motion 6-7(2) n’est pas recopié : la version provisoire du Hansard y porte des mots brouillés.",
+ "motions": {
+  "2-7(2)": {
+   "fr": "Suspendre les travaux de l’Assemblée du 11 juin au 22 octobre 2026.",
+   "en": "Adjourn the Assembly from June 11 to October 22, 2026.",
+   "nom": "Ajournement prolongé (motion de Steven Taqtu)",
+   "nomEn": "Extended adjournment (moved by Steven Taqtu)",
+   "texte": "I MOVE, seconded by the Hon. Member for Baker Lake, pursuant to the provisions of Rule 3, that when the House concludes on Thursday, June 11, it shall be adjourned until October 22, 2026."
+  },
+  "3-7(2)": {
+   "statut": "adoptee",
+   "fr": "Nommer cinq membres au comité des règles, de la procédure et des privilèges, Simon Kuliktana au Bureau de régie et des services et Edward Attagutaluk au comité de sélection.",
+   "en": "Appoint five members to the Standing Committee on Rules, Procedures and Privileges, Simon Kuliktana to the Management and Services Board and Edward Attagutaluk to the Striking Committee.",
+   "nom": "Nominations (motion de David Porter)",
+   "nomEn": "Appointments (moved by David Porter)",
+   "texte": "NOW THEREFORE I MOVE, seconded by the Hon. Member for Amittuq, that the following Members be appointed to the Standing Committee on Rules, Procedures and Privileges: Jamie Kablutsiak, Member for Arviat South; Gordon Kautuk, Member for Uqqummiut; Fred Pedersen, Member for Cambridge Bay; the Hon. Craig Simailak, Member for Baker Lake and Steven Taqtu, Member for Quttiktuq;\nAND FURTHER, I move that Simon Kuliktana, Member for Kugluktuk, be appointed to the Management and Services Board;\nAND FURTHER, I move that Edward Attagutaluk, Member for Aggu, be appointed to the Striking Committee."
+  },
+  "5-7(2)": {
+   "fr": "Nommer Jason Iqaluq, qui représente Baie d’Hudson, à trois comités permanents : législation, surveillance du gouvernement et des comptes publics, développement communautaire et économique.",
+   "en": "Appoint Jason Iqaluq, Member for Hudson Bay, to three standing committees: Legislation, Oversight of Government Operations and Public Accounts and Community and Economic Development.",
+   "nom": "Nominations (motion de David Porter)",
+   "nomEn": "Appointments (moved by David Porter)",
+   "texte": "NOW THEREFORE I MOVE, seconded by the Hon. Member for Amittuq, that Jason Iqaluq, Member for Hudson Bay, be appointed to the Standing Committee on Legislation, the Standing Committee on Oversight of Government Operations and Public Accounts and the Standing Committee on Community and Economic Development."
+  },
+  "6-7(2)": {
+   "fr": "Recommander la nomination de Fred Pedersen au Conseil exécutif et mettre fin à ses fonctions à la vice-présidence de l’Assemblée et dans cinq comités. Nommer Jamie Kablutsiak à la vice-présidence de l’Assemblée, Abraham Qammaniq à une vice-présidence du comité plénier et Brian Koonoo à trois comités.",
+   "en": "Recommend that Fred Pedersen be appointed to the Executive Council and end his roles as Deputy Speaker and on five committees. Appoint Jamie Kablutsiak Deputy Speaker, Abraham Qammaniq a Deputy Chairperson of the Committee of the Whole and Brian Koonoo to three committees.",
+   "nom": "Nominations et révocations (motion de Steven Taqtu)",
+   "nomEn": "Appointments and revocations (moved by Steven Taqtu)"
+  },
+  "7-7(2)": {
+   "fr": "Suspendre les travaux de l’Assemblée du 5 novembre 2026 au 25 février 2027.",
+   "en": "Adjourn the Assembly from November 5, 2026, to February 25, 2027.",
+   "nom": "Ajournement prolongé (motion de Steven Taqtu)",
+   "nomEn": "Extended adjournment (moved by Steven Taqtu)",
+   "texte": "I MOVE, seconded by the Honourable Member for Iqaluit-Niaqunnguu, pursuant to the provisions of Rule 3, that when the House concludes today’s sitting, it shall be adjourned until February 25, 2027."
+  }
+ }
+}
